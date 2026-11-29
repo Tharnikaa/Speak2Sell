@@ -107,7 +107,7 @@ export default function App() {
 
         {/* Top Header */}
         <div className="shrink-0">
-          <Header onOpenWelcome={() => setShowWelcomeModal(true)} />
+          <Header onOpenWelcome={() => setShowWelcomeModal(true)} onInstall={installPrompt ? handleInstallClick : null} />
         </div>
 
         {/* Offline Warning Banner */}
@@ -127,6 +127,23 @@ export default function App() {
         {showInstalledToast && (
           <div className="shrink-0 bg-[#2E7D32] text-white px-4 py-2 text-xs font-bold text-center z-30 shadow-xs">
             ✓ Speak_2_Sell installed successfully!
+          </div>
+        )}
+
+        {/* PWA Install Banner (if prompt available) */}
+        {installPrompt && (
+          <div className="shrink-0 bg-[#FFF8E1] border-b-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">📲</span>
+              <span className="text-xs font-bold text-gray-800">Install Speak_2_Sell as an App</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              className="px-3 py-1 rounded-lg bg-[#2E7D32] text-white font-bold text-xs shadow-xs active:scale-95 transition"
+            >
+              Install
+            </button>
           </div>
         )}
 
@@ -167,23 +184,6 @@ export default function App() {
             )}
           </ErrorBoundary>
         </main>
-
-        {/* PWA Install Banner at Bottom */}
-        {installPrompt && (
-          <div className="shrink-0 bg-[#FFF8E1] border-t-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20 shadow-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">📲</span>
-              <span className="text-xs font-bold text-gray-800">Install Speak2Sell App</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleInstallClick}
-              className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-xs shadow-xs active:scale-95 transition"
-            >
-              Install
-            </button>
-          </div>
-        )}
 
         {/* Persistent Bottom Navigation & Controls */}
         {!showWelcomeModal && (
