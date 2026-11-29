@@ -23,6 +23,141 @@ const LOCALE_MAP = {
   en: 'en-IN',
 };
 
+const UI_TEXT = {
+  ta: {
+    heading: 'தயாரிப்பு பட்டியல்',
+    packWeight: '⚖️ எடை / அளவு',
+    current: 'தற்போது',
+    updateWeight: 'எடையைப் புதுப்பி',
+    wisprHint: '🎙️ Wispr Flow அழுத்தி கட்டளையிடவும்',
+    wisprPlaceholder: "உதா. 'தமிழில் தலைப்பு எழுது' அல்லது 'அமேசானில் வெளியிடு'",
+    goBtn: 'செல்',
+    chips: [
+      'தமிழில் விளம்பரம் எழுது',
+      'இந்தியில் மொழிபெயர்',
+      'பட்டியலை உருவாக்கு',
+      'அமேசானில் வெளியிடு',
+    ],
+    confirmPublish: (m) => `${m}-ல் மாதிரி வெளியீட்டை உறுதி செய்கிறீர்களா?`,
+    yesPublish: 'ஆம், வெளியிடு (மாதிரி)',
+    cancel: 'ரத்து செய்',
+    demoBadge: 'மாதிரி முன்னோட்டம்',
+    copy: 'நகலெடு',
+    copied: '✓ நகலெடுக்கப்பட்டது',
+    copyCaption: 'தலைப்பை நகலெடு',
+    copyMsg: 'செய்தியை நகலெடு',
+    listen: '🔊 கேட்க',
+    highlights: 'முக்கிய அம்சங்கள்',
+    description: 'விளக்கம்',
+    hashtags: 'குறிச்சொற்கள்',
+    instaCaption: '📸 Instagram தலைப்பு',
+    whatsappMsg: '💬 WhatsApp செய்தி',
+    publishBtn: (m) => `🚀 ${m}-ல் வெளியிடு (மாதிரி)`,
+    exportJson: '⬇ Export JSON',
+    exportCsv: '⬇ Export CSV',
+    retry: 'மீண்டும் முயற்சி',
+  },
+  hi: {
+    heading: 'उत्पाद लिस्टिंग',
+    packWeight: '⚖️ वजन / मात्रा',
+    current: 'वर्तमान',
+    updateWeight: 'वजन अपडेट करें',
+    wisprHint: '🎙️ Wispr Flow दबाएं और कमांड बोलें',
+    wisprPlaceholder: "जैसे 'हिंदी में कैप्शन लिखें' या 'अमेज़न पर प्रकाशित करें'",
+    goBtn: 'जाएं',
+    chips: [
+      'हिंदी में कैप्शन लिखें',
+      'तेलुगु में अनुवाद करें',
+      'मेरी लिस्टिंग बनाएं',
+      'अमेज़न पर प्रकाशित करें',
+    ],
+    confirmPublish: (m) => `क्या आप ${m} पर डेमो प्रकाशन की पुष्टि करते हैं?`,
+    yesPublish: 'हाँ, प्रकाशित करें (डेमो)',
+    cancel: 'रद्द करें',
+    demoBadge: 'डेमो पूर्वावलोकन',
+    copy: 'कॉपी करें',
+    copied: '✓ कॉपी हो गया',
+    copyCaption: 'कैप्शन कॉपी करें',
+    copyMsg: 'संदेश कॉपी करें',
+    listen: '🔊 सुनें',
+    highlights: 'खास बातें',
+    description: 'विवरण',
+    hashtags: 'हैशटैग',
+    instaCaption: '📸 Instagram कैप्शन',
+    whatsappMsg: '💬 WhatsApp संदेश',
+    publishBtn: (m) => `🚀 ${m} पर प्रकाशित करें (डेमो)`,
+    exportJson: '⬇ Export JSON',
+    exportCsv: '⬇ Export CSV',
+    retry: 'पुनः प्रयास करें',
+  },
+  te: {
+    heading: 'ఉత్పత్తి జాబితా',
+    packWeight: '⚖️ బరువు / పరిమాణం',
+    current: 'ప్రస్తుతం',
+    updateWeight: 'బరువు అప్‌డేట్ చేయండి',
+    wisprHint: '🎙️ Wispr Flow నొక్కి కమాండ్ చెప్పండి',
+    wisprPlaceholder: "ఉదా. 'తెలుగులో క్యాప్షన్ రాయండి' లేదా 'అమెజాన్‌లో ప్రచురించండి'",
+    goBtn: 'వెళ్ళు',
+    chips: [
+      'తెలుగులో క్యాప్షన్ రాయండి',
+      'హిందీలోకి అనువదించండి',
+      'జాబితాను సృష్టించండి',
+      'అమెజాన్‌లో ప్రచురించండి',
+    ],
+    confirmPublish: (m) => `${m} లో డెమో ప్రచురణను నిర్ధారించాలా?`,
+    yesPublish: 'అవును, ప్రచురించు (డెమో)',
+    cancel: 'రద్దు చేయండి',
+    demoBadge: 'డెమో ప్రివ్యూ',
+    copy: 'కాపీ చేయండి',
+    copied: '✓ కాపీ అయింది',
+    copyCaption: 'క్యాప్షన్ కాపీ చేయండి',
+    copyMsg: 'సందేశం కాపీ చేయండి',
+    listen: '🔊 వినండి',
+    highlights: 'ముఖ్యాంశాలు',
+    description: 'వివరణ',
+    hashtags: 'హ్యాష్‌ట్యాగ్‌లు',
+    instaCaption: '📸 Instagram క్యాప్షన్',
+    whatsappMsg: '💬 WhatsApp సందేశం',
+    publishBtn: (m) => `🚀 ${m} లో ప్రచురించండి (డెమో)`,
+    exportJson: '⬇ Export JSON',
+    exportCsv: '⬇ Export CSV',
+    retry: 'మళ్లీ ప్రయత్నించండి',
+  },
+  en: {
+    heading: 'Product Listing',
+    packWeight: '⚖️ Pack Weight / Quantity',
+    current: 'Current',
+    updateWeight: 'Update Weight',
+    wisprHint: '🎙️ Press your Wispr Flow key & speak a command',
+    wisprPlaceholder: "e.g. 'Write a caption in Hindi' or 'Publish on Amazon'",
+    goBtn: 'Go',
+    chips: [
+      'Write a caption in Hindi',
+      'Translate to Telugu',
+      'Make my listing',
+      'Publish on Amazon',
+    ],
+    confirmPublish: (m) => `Confirm simulated publish on ${m} (Demo)?`,
+    yesPublish: 'Yes, Publish (Demo)',
+    cancel: 'Cancel',
+    demoBadge: 'Demo Preview',
+    copy: 'Copy',
+    copied: '✓ Copied',
+    copyCaption: 'Copy Caption',
+    copyMsg: 'Copy Message',
+    listen: '🔊 Listen',
+    highlights: 'Highlights',
+    description: 'Description',
+    hashtags: 'Hashtags',
+    instaCaption: '📸 Instagram Caption',
+    whatsappMsg: '💬 WhatsApp Message',
+    publishBtn: (m) => `🚀 Publish on ${m} (Demo)`,
+    exportJson: '⬇ Export JSON',
+    exportCsv: '⬇ Export CSV',
+    retry: 'Retry',
+  },
+};
+
 function pickBestVoice(language = 'en') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
@@ -158,6 +293,7 @@ export default function ListingCard() {
   } = appState;
 
   const lang = ['ta', 'hi', 'te', 'en'].includes(language) ? language : 'en';
+  const t = UI_TEXT[lang] || UI_TEXT.ta;
   const effectivePhoto = photoUrl || productCard?.photoUrl || listing?.photoUrl || null;
 
   const activeQuantity = Number(productCard?.quantity ?? listing?.quantity) || 1;
@@ -641,10 +777,10 @@ export default function ListingCard() {
             htmlFor="listing-weight-input"
             className="text-sm font-extrabold uppercase tracking-wide text-[#2E7D32]"
           >
-            ⚖️ Pack Weight / Quantity
+            {t.packWeight}
           </label>
           <span className="text-xs font-bold text-gray-600">
-            Current: {activeQuantity} {activeUnit}
+            {t.current}: {activeQuantity} {activeUnit}
           </span>
         </div>
 
@@ -677,7 +813,7 @@ export default function ListingCard() {
             disabled={loading}
             className="flex-1 px-4 py-2.5 rounded-xl bg-[#2E7D32] text-white font-bold text-base min-h-[48px] active:scale-95 transition disabled:opacity-50"
           >
-            Update Weight
+            {t.updateWeight}
           </button>
         </div>
 
@@ -712,7 +848,7 @@ export default function ListingCard() {
       >
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-gray-800">
-            🎙️ Press your Wispr Flow key & speak a command
+            {t.wisprHint}
           </span>
         </div>
         <div className="flex gap-2">
@@ -721,25 +857,20 @@ export default function ListingCard() {
             type="text"
             value={commandInput}
             onChange={(e) => setCommandInput(e.target.value)}
-            placeholder="e.g. 'Write a caption in Hindi' or 'Publish on Amazon'"
+            placeholder={t.wisprPlaceholder}
             className="flex-1 px-3.5 py-3 rounded-xl border-2 border-gray-300 bg-white text-lg focus:outline-none focus:border-[#2E7D32]"
           />
           <button
             type="submit"
             className="px-5 py-3 rounded-xl bg-[#2E7D32] text-white font-bold text-lg min-h-[52px]"
           >
-            Go
+            {t.goBtn}
           </button>
         </div>
 
         {/* Tap fallback chips */}
         <div className="flex flex-wrap gap-2 pt-1">
-          {[
-            'Write a caption in Hindi',
-            'Translate to Telugu',
-            'Make my listing',
-            'Publish on Amazon',
-          ].map((chip) => (
+          {t.chips.map((chip) => (
             <button
               key={chip}
               type="button"
@@ -763,7 +894,7 @@ export default function ListingCard() {
       {confirmingPublish && (
         <div className="p-4 rounded-2xl bg-[#FFF8E1] border-2 border-[#2E7D32] space-y-3 shadow-md">
           <p className="font-bold text-lg text-gray-900">
-            Confirm simulated publish on {marketplace.toUpperCase()} (Demo)?
+            {t.confirmPublish(marketplace.toUpperCase())}
           </p>
           <div className="flex gap-3">
             <button
@@ -771,14 +902,14 @@ export default function ListingCard() {
               onClick={() => executePublish(marketplace)}
               className="flex-1 py-3 rounded-xl bg-[#2E7D32] text-white font-bold text-lg min-h-[50px]"
             >
-              Yes, Publish (Demo)
+              {t.yesPublish}
             </button>
             <button
               type="button"
               onClick={() => setConfirmingPublish(false)}
               className="flex-1 py-3 rounded-xl border-2 border-gray-400 bg-white text-gray-800 font-bold text-lg min-h-[50px]"
             >
-              Cancel
+              {t.cancel}
             </button>
           </div>
         </div>
@@ -820,7 +951,7 @@ export default function ListingCard() {
             onClick={() => generateListing(marketplace, lang)}
             className="px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold"
           >
-            Retry
+            {t.retry}
           </button>
         </div>
       )}
@@ -834,7 +965,7 @@ export default function ListingCard() {
               {listing.marketplace || marketplace} • {listing.category}
             </span>
             <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 font-bold text-xs uppercase border border-gray-300">
-              Demo Preview
+              {t.demoBadge}
             </span>
           </div>
 
@@ -860,7 +991,7 @@ export default function ListingCard() {
                 onClick={() => handleCopy('title', listing.title)}
                 className="shrink-0 px-3.5 py-2 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[44px]"
               >
-                {copiedKey === 'title' ? '✓ Copied' : 'Copy'}
+                {copiedKey === 'title' ? t.copied : t.copy}
               </button>
             </div>
 
@@ -886,7 +1017,7 @@ export default function ListingCard() {
                 }
                 className="px-3.5 py-2 rounded-xl bg-[#FFF8E1] border border-[#F4B400] text-gray-900 font-bold text-sm min-h-[44px]"
               >
-                🔊 Listen
+                {t.listen}
               </button>
             </div>
           </div>
@@ -895,13 +1026,13 @@ export default function ListingCard() {
           {Array.isArray(listing.bullets) && listing.bullets.length > 0 && (
             <div className="space-y-2 border-b pb-4">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-gray-800">Highlights</h4>
+                <h4 className="font-bold text-gray-800">{t.highlights}</h4>
                 <button
                   type="button"
                   onClick={() => handleCopy('bullets', listing.bullets.join('\n• '))}
                   className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
                 >
-                  {copiedKey === 'bullets' ? '✓ Copied' : 'Copy'}
+                  {copiedKey === 'bullets' ? t.copied : t.copy}
                 </button>
               </div>
               <ul className="list-disc list-inside space-y-1.5 text-gray-800">
@@ -917,13 +1048,13 @@ export default function ListingCard() {
           {/* Description */}
           <div className="space-y-2 border-b pb-4">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-gray-800">Description</h4>
+              <h4 className="font-bold text-gray-800">{t.description}</h4>
               <button
                 type="button"
                 onClick={() => handleCopy('description', listing.description)}
                 className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
               >
-                {copiedKey === 'description' ? '✓ Copied' : 'Copy'}
+                {copiedKey === 'description' ? t.copied : t.copy}
               </button>
             </div>
             <p className="text-gray-800 leading-relaxed">{listing.description}</p>
@@ -933,13 +1064,13 @@ export default function ListingCard() {
           {Array.isArray(listing.hashtags) && listing.hashtags.length > 0 && (
             <div className="space-y-2 border-b pb-4">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-gray-800">Hashtags</h4>
+                <h4 className="font-bold text-gray-800">{t.hashtags}</h4>
                 <button
                   type="button"
                   onClick={() => handleCopy('hashtags', listing.hashtags.join(' '))}
                   className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
                 >
-                  {copiedKey === 'hashtags' ? '✓ Copied' : 'Copy'}
+                  {copiedKey === 'hashtags' ? t.copied : t.copy}
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -958,13 +1089,13 @@ export default function ListingCard() {
           {/* Instagram Caption */}
           <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-gray-900">📸 Instagram Caption</h4>
+              <h4 className="font-bold text-gray-900">{t.instaCaption}</h4>
               <button
                 type="button"
                 onClick={() => handleCopy('instagram', listing.instagramCaption)}
                 className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-sm min-h-[42px]"
               >
-                {copiedKey === 'instagram' ? '✓ Copied' : 'Copy Caption'}
+                {copiedKey === 'instagram' ? t.copied : t.copyCaption}
               </button>
             </div>
             <p className="text-gray-800 leading-relaxed">{listing.instagramCaption}</p>
@@ -973,13 +1104,13 @@ export default function ListingCard() {
           {/* WhatsApp Message */}
           <div className="p-3.5 rounded-xl bg-green-50 border border-green-200 space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-[#2E7D32]">💬 WhatsApp Message</h4>
+              <h4 className="font-bold text-[#2E7D32]">{t.whatsappMsg}</h4>
               <button
                 type="button"
                 onClick={() => handleCopy('whatsapp', listing.whatsappMessage)}
                 className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-sm min-h-[42px]"
               >
-                {copiedKey === 'whatsapp' ? '✓ Copied' : 'Copy Message'}
+                {copiedKey === 'whatsapp' ? t.copied : t.copyMsg}
               </button>
             </div>
             <p className="text-gray-800 leading-relaxed">{listing.whatsappMessage}</p>
@@ -992,8 +1123,7 @@ export default function ListingCard() {
               onClick={() => setConfirmingPublish(true)}
               className="w-full py-4 px-6 rounded-2xl bg-[#F4B400] text-gray-900 font-extrabold text-xl shadow-md min-h-[60px] flex items-center justify-center gap-2 active:scale-98 transition"
             >
-              <span>🚀</span>
-              <span>Publish on {marketplace.toUpperCase()} (Demo)</span>
+              <span>{t.publishBtn(marketplace.toUpperCase())}</span>
             </button>
 
             <div className="grid grid-cols-2 gap-3">
@@ -1002,14 +1132,14 @@ export default function ListingCard() {
                 onClick={handleExportJSON}
                 className="py-3.5 px-4 rounded-xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-base min-h-[52px]"
               >
-                ⬇ Export JSON
+                {t.exportJson}
               </button>
               <button
                 type="button"
                 onClick={handleExportCSV}
                 className="py-3.5 px-4 rounded-xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-base min-h-[52px]"
               >
-                ⬇ Export CSV
+                {t.exportCsv}
               </button>
             </div>
           </div>

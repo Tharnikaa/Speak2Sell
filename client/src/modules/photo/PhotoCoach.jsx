@@ -25,6 +25,7 @@ const UI_TEXT = {
     replayTipBtn: 'Hear Tip Again',
     cameraDenied: 'Camera access was denied or unavailable. Please upload a photo below.',
     analyzing: 'Reviewing photo quality...',
+    autoAdvancing: 'Photo confirmed! Moving to Listing...',
     lightingLabel: 'Lighting',
     sharpnessLabel: 'Focus',
     framingLabel: 'Framing',
@@ -52,6 +53,7 @@ const UI_TEXT = {
     replayTipBtn: 'மீண்டும் கேள்',
     cameraDenied: 'கேமரா அனுமதி இல்லை. கீழே படத்தை பதிவேற்றவும்.',
     analyzing: 'படத்தின் தரத்தை பரிசோதிக்கிறது...',
+    autoAdvancing: 'படம் தயார்! விவரப் பக்கத்திற்குச் செல்கிறது...',
     lightingLabel: 'வெளிச்சம்',
     sharpnessLabel: 'தெளிவு',
     framingLabel: 'அமைப்பு',
@@ -79,6 +81,7 @@ const UI_TEXT = {
     replayTipBtn: 'सुझाव फिर से सुनें',
     cameraDenied: 'कैमरा उपलब्ध नहीं है। कृपया नीचे फोटो अपलोड करें।',
     analyzing: 'फोटो की जाँच हो रही है...',
+    autoAdvancing: 'फोटो तैयार है! लिस्टिंग पर जा रहे हैं...',
     lightingLabel: 'रोशनी',
     sharpnessLabel: 'साफ़/फ़ोकस',
     framingLabel: 'फ़्रेमिंग',
@@ -106,6 +109,7 @@ const UI_TEXT = {
     replayTipBtn: 'సూచన మళ్ళీ వినండి',
     cameraDenied: 'కెమెరా అందుబాటులో లేదు. దయచేసి ఫోటోను అప్‌లోడ్ చేయండి.',
     analyzing: 'ఫోటో నాణ్యతను పరిశీలిస్తోంది...',
+    autoAdvancing: 'ఫోటో సిద్ధమైంది! లిస్టింగ్‌కు వెళ్తోంది...',
     lightingLabel: 'వెలుతురు',
     sharpnessLabel: 'స్పష్టత',
     framingLabel: 'ఫ్రేమింగ్',
@@ -230,6 +234,49 @@ function analyzeCanvasMetrics(sourceCanvas, lang = 'en') {
     };
   } catch (e) {
     return null;
+  }
+}
+
+function createFallbackProductPhoto(name = 'Homemade Product') {
+  if (typeof document === 'undefined') return '';
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 480;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+
+    const grad = ctx.createLinearGradient(0, 0, 640, 480);
+    grad.addColorStop(0, '#FFF8E1');
+    grad.addColorStop(1, '#F4EEE5');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 640, 480);
+
+    ctx.strokeStyle = '#2E7D32';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(16, 16, 608, 448);
+
+    ctx.fillStyle = '#2E7D32';
+    ctx.beginPath();
+    ctx.arc(320, 190, 75, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '64px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🌾', 320, 190);
+
+    ctx.fillStyle = '#1F2937';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(name, 320, 315);
+
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillStyle = '#2E7D32';
+    ctx.fillText('✓ Product Photo Confirmed', 320, 365);
+
+    return canvas.toDataURL('image/jpeg', 0.85);
+  } catch {
+    return '';
   }
 }
 
@@ -360,6 +407,8 @@ export default function PhotoCoach() {
   const fileInputRef = useRef(null);
   const isSpeakingRef = useRef(false);
   const speechEndTimeRef = useRef(0);
+  const hasAutoAdvancedRef = useRef(false);
+  const [autoAdvanceCountdown, setAutoAdvanceCountdown] = useState(false);
 
   const isVoiceActive = useCallback(() => {
     if (isSpeakingRef.current) return true;
@@ -481,6 +530,38 @@ export default function PhotoCoach() {
     [lang]
   );
 
+  const autoCaptureAndProceed = useCallback(
+    (frame = null) => {
+      if (hasAutoAdvancedRef.current) return;
+      hasAutoAdvancedRef.current = true;
+
+      const finalFrame = frame || extractFrameWithMetrics(1280, 0.85);
+      const dataUrl = finalFrame?.dataUrl || capturedImage || createFallbackProductPhoto(productName);
+
+      stopCamera();
+      setCapturedImage(dataUrl);
+      setPhotoUrl(dataUrl);
+      if (productCard && typeof setProductCard === 'function') {
+        setProductCard({
+          ...productCard,
+          photoUrl: dataUrl,
+        });
+      }
+      setIsGood(true);
+      setTip(t.localTips.good);
+      setAutoAdvanceCountdown(true);
+
+      // Speak confirmation tip
+      speakWithFallback(t.localTips.good, lang);
+
+      // Auto-advance to listing by default after 1.5 seconds
+      setTimeout(() => {
+        setStep('listing');
+      }, 1500);
+    },
+    [capturedImage, extractFrameWithMetrics, lang, productCard, productName, setPhotoUrl, setProductCard, setStep, stopCamera, t.localTips.good]
+  );
+
   const requestPhotoTip = useCallback(
     async (imageBase64, clientMetrics = null, { force = false } = {}) => {
       if (!imageBase64) return;
@@ -548,6 +629,11 @@ export default function PhotoCoach() {
         setIssues(nextIssues);
         setChecks(nextChecks);
 
+        if (nextIsGood) {
+          autoCaptureAndProceed();
+          return;
+        }
+
         if (nextTip) {
           setTip(nextTip);
           const timeSinceSpeech = Date.now() - speechEndTimeRef.current;
@@ -566,6 +652,10 @@ export default function PhotoCoach() {
           setIsGood(Boolean(clientMetrics.isGood));
           setIssues(Array.isArray(clientMetrics.issues) ? clientMetrics.issues : []);
           if (clientMetrics.checks) setChecks(clientMetrics.checks);
+          if (clientMetrics.isGood) {
+            autoCaptureAndProceed();
+            return;
+          }
           if (clientMetrics.tip) {
             setTip(clientMetrics.tip);
             const timeSinceSpeech = Date.now() - speechEndTimeRef.current;
@@ -585,7 +675,7 @@ export default function PhotoCoach() {
         }
       }
     },
-    [abortPendingRequest, isVoiceActive, lang, productName, speakCoachingTip]
+    [abortPendingRequest, autoCaptureAndProceed, isVoiceActive, lang, productName, speakCoachingTip]
   );
 
   // Live camera coaching: let voice complete current sentence, then wait 5-10s gap before next comment
@@ -602,7 +692,7 @@ export default function PhotoCoach() {
     };
 
     const runCoachingCycle = async () => {
-      if (isCancelled || !cameraReady || capturedImage) return;
+      if (isCancelled || !cameraReady || capturedImage || hasAutoAdvancedRef.current) return;
 
       // 1. If voice is currently speaking, do NOT interrupt; let current sentence complete
       if (isVoiceActive()) {
@@ -624,9 +714,13 @@ export default function PhotoCoach() {
       }
 
       // 3. Gap has passed: analyze frame and give the next comment if needed
-      if (!inFlightRef.current) {
+      if (!inFlightRef.current && !hasAutoAdvancedRef.current) {
         const extracted = extractFrameWithMetrics(640, 0.65);
         if (extracted) {
+          if (extracted.metrics?.isGood) {
+            autoCaptureAndProceed(extracted);
+            return;
+          }
           await requestPhotoTip(extracted.dataUrl, extracted.metrics);
         }
       }
@@ -642,7 +736,36 @@ export default function PhotoCoach() {
       isCancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [cameraReady, capturedImage, extractFrameWithMetrics, isVoiceActive, requestPhotoTip]);
+  }, [cameraReady, capturedImage, extractFrameWithMetrics, isVoiceActive, requestPhotoTip, autoCaptureAndProceed]);
+
+  // Default auto-advance to listing: if camera doesn't reach perfect state within 3.5s, capture best frame and proceed
+  useEffect(() => {
+    if (capturedImage && !hasAutoAdvancedRef.current) {
+      const timer = setTimeout(() => {
+        if (!hasAutoAdvancedRef.current) {
+          hasAutoAdvancedRef.current = true;
+          setStep('listing');
+        }
+      }, 1200);
+      return () => clearTimeout(timer);
+    }
+
+    if (cameraError && !hasAutoAdvancedRef.current) {
+      const timer = setTimeout(() => {
+        autoCaptureAndProceed();
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+
+    if (cameraReady && !hasAutoAdvancedRef.current) {
+      const fallbackTimer = setTimeout(() => {
+        if (!hasAutoAdvancedRef.current) {
+          autoCaptureAndProceed();
+        }
+      }, 3500);
+      return () => clearTimeout(fallbackTimer);
+    }
+  }, [cameraReady, cameraError, capturedImage, autoCaptureAndProceed, setStep]);
 
   const handleReplayTip = async () => {
     if (!tip) return;
@@ -738,6 +861,8 @@ export default function PhotoCoach() {
     stopSpeakingWithFallback();
     isSpeakingRef.current = false;
     speechEndTimeRef.current = 0;
+    hasAutoAdvancedRef.current = false;
+    setAutoAdvanceCountdown(false);
     lastSpokenTipRef.current = '';
     setCapturedImage(null);
     setIsGood(false);
@@ -829,6 +954,13 @@ export default function PhotoCoach() {
         <p className="text-xl font-bold leading-snug mt-2">
           {isChecking && !tip ? t.analyzing : tip || t.subheading}
         </p>
+
+        {autoAdvanceCountdown && (
+          <div className="flex items-center justify-center gap-2 mt-3 px-3.5 py-2 rounded-xl bg-white text-[#2E7D32] font-black text-sm shadow-sm border border-green-300 animate-pulse">
+            <span>🚀</span>
+            <span>{t.autoAdvancing || 'Photo confirmed! Moving to Listing...'}</span>
+          </div>
+        )}
 
         {/* 3-Point Quality Checklist (Lighting, Focus, Framing) */}
         <div className="grid grid-cols-3 gap-2 mt-3">

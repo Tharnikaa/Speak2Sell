@@ -32,10 +32,59 @@ const LANGUAGES = [
   },
 ];
 
+const WELCOME_TEXT = {
+  ta: {
+    badge: 'குரல் வழி விற்பனை',
+    desc: 'சுயஉதவிக்குழுக்கள், பெண் உற்பத்தியாளர்கள் மற்றும் விவசாயிகளுக்காக உருவாக்கப்பட்டது. உங்கள் தயாரிப்பைப் பற்றி பேசினாலே போதும் — புகைப்படமும் பட்டியல் விவரங்களும் தானாக தயாராகும்.',
+    chooseTitle: 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்',
+    langCount: '4 மொழிகள்',
+    startVoice: 'குரல் மூலம் தொடங்கவும்',
+    demoTitle: 'மாதிரி முறை (உடனே பார்க்க)',
+    demoDesc: 'புகைப்பட வழிகாட்டி மற்றும் பட்டியல் திரைகளை உடனே பார்க்க "வீட்டில் செய்த ராகி மாவு" ஏற்றப்படுகிறது.',
+    runDemo: 'மாதிரியைத் தொடங்கு',
+    demoBadge: 'மாதிரி',
+  },
+  hi: {
+    badge: 'बोलकर बेचना',
+    desc: 'स्वयं सहायता समूहों, महिला गृह-उत्पादकों और किसानों के लिए तैयार। बस अपने उत्पाद के बारे में बोलें — फोटो और लिस्टिंग अपने आप बन जाएंगे।',
+    chooseTitle: 'अपनी भाषा चुनें',
+    langCount: '4 भाषाएं',
+    startVoice: 'बोलकर शुरू करें',
+    demoTitle: 'डेमो मोड (तुरंत देखें)',
+    demoDesc: 'फोटो कोच और लिस्टिंग तुरंत जांचने के लिए "घर का बना रागी आटा" पहले से लोड किया गया है।',
+    runDemo: 'डेमो चलाएं',
+    demoBadge: 'डेमो',
+  },
+  te: {
+    badge: 'వాయిస్ ద్వారా విక్రయం',
+    desc: 'మహిళా ఉత్పత్తిదారులు, రైతులు మరియు స్వయం సహాయక సంఘాల సభ్యుల కోసం రూపొందించబడింది. మీరు తయారుచేసే దాని గురించి మాట్లాడండి — మేము ఫోటోలు మరియు జాబితాలను సృష్టిస్తాము.',
+    chooseTitle: 'మీ భాషను ఎంచుకోండి',
+    langCount: '4 భాషలు',
+    startVoice: 'వాయిస్‌తో ప్రారంభించండి',
+    demoTitle: 'డెమో మోడ్ (త్వరిత సమీక్ష)',
+    demoDesc: 'ఫోటో కోచ్ మరియు లిస్టింగ్‌ను వెంటనే పరీక్షించడానికి "ఇంట్లో తయారుచేసిన రాగి పిండి" ప్రీ-ఫిల్ చేయబడింది.',
+    runDemo: 'డెమో నడపండి',
+    demoBadge: 'డెమో',
+  },
+  en: {
+    badge: 'Voice-First Selling',
+    desc: "Designed for women home-producers, farmers, and SHG members. Simply speak what you make — we'll create your photos and listings.",
+    chooseTitle: 'Choose Your Language',
+    langCount: '4 Languages',
+    startVoice: 'Start with Voice',
+    demoTitle: 'Demo Mode (Quick Review)',
+    demoDesc: 'Loads pre-filled "Homemade ragi flour" to test Photo Coach & Listing immediately.',
+    runDemo: 'Run Demo',
+    demoBadge: 'Demo',
+  },
+};
+
 export default function WelcomeScreen({ onContinue }) {
   const { language, setLanguage, loadDemoProduct, setHasSeenWelcome } = useApp();
 
-  const currentLang = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
+  const lang = ['ta', 'hi', 'te', 'en'].includes(language) ? language : 'ta';
+  const currentLang = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
+  const t = WELCOME_TEXT[lang] || WELCOME_TEXT.ta;
 
   const handleSelectLanguage = (code) => {
     setLanguage(code);
@@ -62,7 +111,7 @@ export default function WelcomeScreen({ onContinue }) {
 
         <div className="space-y-1">
           <span className="inline-block px-3 py-1 rounded-full bg-[#2E7D32] text-white text-xs font-bold uppercase tracking-wider">
-            Voice-First Selling
+            {t.badge}
           </span>
           <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
             Speak<span className="text-[#2E7D32]">_2_</span><span className="text-[#F4B400]">Sell</span>
@@ -74,7 +123,7 @@ export default function WelcomeScreen({ onContinue }) {
         </p>
 
         <p className="text-sm text-gray-600">
-          Designed for women home-producers, farmers, and SHG members. Simply speak what you make — we'll create your photos and listings.
+          {t.desc}
         </p>
       </div>
 
@@ -82,10 +131,10 @@ export default function WelcomeScreen({ onContinue }) {
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-lg font-extrabold text-gray-900">
-            Choose Your Language / மொழியைத் தேர்ந்தெடுக்கவும்
+            {t.chooseTitle}
           </h3>
           <span className="text-xs font-bold text-[#2E7D32] bg-green-50 px-2 py-1 rounded-md border border-green-200">
-            4 Languages
+            {t.langCount}
           </span>
         </div>
 
@@ -128,20 +177,20 @@ export default function WelcomeScreen({ onContinue }) {
           className="w-full py-4 px-6 rounded-2xl bg-[#2E7D32] text-white font-extrabold text-xl shadow-md min-h-[62px] flex items-center justify-center gap-2 hover:bg-[#256628] active:scale-98 transition"
         >
           <span>🎙️</span>
-          <span>Start with Voice</span>
+          <span>{t.startVoice}</span>
         </button>
 
         {/* Demo Mode Quick Access */}
         <div className="p-4 rounded-2xl bg-white border-2 border-dashed border-[#F4B400] flex items-center justify-between gap-3 shadow-xs">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-gray-900 text-sm">Demo Mode (Quick Review)</span>
+              <span className="font-bold text-gray-900 text-sm">{t.demoTitle}</span>
               <span className="px-2 py-0.5 rounded-full bg-[#FFF8E1] border border-[#F4B400] text-gray-900 text-[10px] font-extrabold uppercase">
-                Demo
+                {t.demoBadge}
               </span>
             </div>
             <p className="text-xs text-gray-600">
-              Loads pre-filled "Homemade ragi flour" to test Photo Coach & Listing immediately.
+              {t.demoDesc}
             </p>
           </div>
           <button
@@ -149,7 +198,7 @@ export default function WelcomeScreen({ onContinue }) {
             onClick={handleStartDemo}
             className="px-3.5 py-2.5 rounded-xl bg-[#F4B400] text-gray-900 font-bold text-sm min-h-[46px] shrink-0 active:scale-95 transition shadow-xs"
           >
-            Run Demo
+            {t.runDemo}
           </button>
         </div>
       </div>

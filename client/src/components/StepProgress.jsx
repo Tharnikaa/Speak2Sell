@@ -1,24 +1,34 @@
 import React from 'react';
 import { useApp } from '../context/AppState.jsx';
 
-const STEPS = [
-  { id: 'voice', label: 'Speak', icon: '🎙️', short: '1' },
-  { id: 'photo', label: 'Photo', icon: '📷', short: '2' },
-  { id: 'listing', label: 'Listing', icon: '📝', short: '3' },
-  { id: 'dashboard', label: 'Insights', icon: '📊', short: '4' },
+const STEP_DEFINITIONS = [
+  { id: 'voice', icon: '🎙️', short: '1' },
+  { id: 'photo', icon: '📷', short: '2' },
+  { id: 'listing', icon: '📝', short: '3' },
+  { id: 'dashboard', icon: '📊', short: '4' },
 ];
 
-export default function StepProgress() {
-  const { step, setStep, productCard } = useApp();
+const STEP_LABELS = {
+  ta: { voice: 'பேசுதல்', photo: 'புகைப்படம்', listing: 'பட்டியல்', dashboard: 'புள்ளிவிவரம்', aria: 'முன்னேற்றம்' },
+  hi: { voice: 'बोलें', photo: 'फोटो', listing: 'लिस्टिंग', dashboard: 'डैशबोर्ड', aria: 'प्रगति' },
+  te: { voice: 'మాట్లాడండి', photo: 'ఫోటో', listing: 'జాబితా', dashboard: 'వివరాలు', aria: 'పురోగతి' },
+  en: { voice: 'Speak', photo: 'Photo', listing: 'Listing', dashboard: 'Insights', aria: 'Progress' },
+};
 
-  const currentIndex = STEPS.findIndex((s) => s.id === step);
+export default function StepProgress() {
+  const { step, setStep, language } = useApp();
+
+  const lang = ['ta', 'hi', 'te', 'en'].includes(language) ? language : 'ta';
+  const labels = STEP_LABELS[lang] || STEP_LABELS.ta;
+  const currentIndex = STEP_DEFINITIONS.findIndex((s) => s.id === step);
 
   return (
-    <nav aria-label="Progress" className="w-full max-w-md mx-auto px-4 pt-3 pb-1 shrink-0">
+    <nav aria-label={labels.aria} className="w-full max-w-md mx-auto px-4 pt-3 pb-1 shrink-0">
       <div className="grid grid-cols-4 gap-1.5 p-1.5 bg-white rounded-2xl border-2 border-amber-100 shadow-xs">
-        {STEPS.map((s, index) => {
+        {STEP_DEFINITIONS.map((s, index) => {
           const isActive = step === s.id;
           const isCompleted = index < currentIndex;
+          const label = labels[s.id] || s.id;
 
           return (
             <button
@@ -37,7 +47,7 @@ export default function StepProgress() {
                 {isCompleted && !isActive ? '✓' : s.icon}
               </span>
               <span className="text-[12px] font-bold tracking-tight text-center leading-tight">
-                {s.label}
+                {label}
               </span>
             </button>
           );

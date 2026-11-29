@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppState.jsx';
 
 export default function VoicePlaceholder() {
@@ -11,6 +11,14 @@ export default function VoicePlaceholder() {
   } = useApp();
 
   const [inputVal, setInputVal] = useState('');
+
+  // If productCard is confirmed, auto proceed to photo by default
+  useEffect(() => {
+    if (productCard?.status === 'confirmed') {
+      const timer = setTimeout(() => setStep('photo'), 1200);
+      return () => clearTimeout(timer);
+    }
+  }, [productCard?.status, setStep]);
 
   const handleSimulateConfirm = () => {
     const confirmedCard = {

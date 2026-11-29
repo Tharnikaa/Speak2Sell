@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 
 const AppContext = createContext(null);
 
-const STORAGE_KEY = 'speak2sell_app_state_v1';
+const STORAGE_KEY = 'speak2sell_app_state_v2';
 
 export const VALID_LANGUAGES = ['ta', 'hi', 'te', 'en'];
 export const VALID_STEPS = ['voice', 'photo', 'listing', 'dashboard'];
@@ -12,9 +12,9 @@ export const INITIAL_PRODUCT_CARD = {
   language: 'ta',
   name: '',
   category: '',
-  quantity: 1,
-  unit: 'kg',
-  price: 0,
+  quantity: null,
+  unit: null,
+  price: null,
   currency: 'INR',
   ingredients: [],
   location: '',
@@ -74,6 +74,12 @@ function loadInitialState() {
       ...(parsed?.productCard || {}),
       language: validLanguage,
     };
+
+    if (mergedProductCard.status === 'collecting' && !mergedProductCard.name) {
+      mergedProductCard.quantity = null;
+      mergedProductCard.unit = null;
+      mergedProductCard.price = null;
+    }
 
     return {
       language: validLanguage,

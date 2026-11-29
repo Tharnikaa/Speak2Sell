@@ -21,7 +21,8 @@ const STRINGS = {
       'வணக்கம்! உங்கள் பொருளை விற்பனைக்கு சேர்க்க நான் உதவுகிறேன். முதலில் உங்கள் பொருளின் பெயரைச் சொல்லுங்கள்.',
     tapToStart: 'தொடங்க தட்டவும்',
     summaryTitle: 'பொருள் விவரம்',
-    doneOfSix: '{n} / 6 முடிந்தது',
+    doneOfSix: '{n} / 5 முடிந்தது',
+    doneOfFive: '{n} / 5 முடிந்தது',
     confirmedBadge: 'உறுதி செய்யப்பட்டது',
     fields: {
       name: 'பொருள் பெயர்',
@@ -72,7 +73,8 @@ const STRINGS = {
       'नमस्ते! मैं आपके उत्पाद की जानकारी जोड़ने में मदद करूंगी। सबसे पहले अपने उत्पाद का नाम बताइए।',
     tapToStart: 'शुरू करने के लिए दबाएं',
     summaryTitle: 'उत्पाद विवरण',
-    doneOfSix: '{n} / 6 पूरा',
+    doneOfSix: '{n} / 5 पूरा',
+    doneOfFive: '{n} / 5 पूरा',
     confirmedBadge: 'पक्का हो गया',
     fields: {
       name: 'उत्पाद का नाम',
@@ -123,7 +125,8 @@ const STRINGS = {
       'నమస్కారం! మీ ఉత్పత్తి వివరాలు జోడించడంలో నేను సహాయం చేస్తాను. ముందుగా మీ ఉత్పత్తి పేరు చెప్పండి.',
     tapToStart: 'ప్రారంభించడానికి నొక్కండి',
     summaryTitle: 'ఉత్పత్తి వివరాలు',
-    doneOfSix: '{n} / 6 పూర్తయింది',
+    doneOfSix: '{n} / 5 పూర్తయింది',
+    doneOfFive: '{n} / 5 పూర్తయింది',
     confirmedBadge: 'నిర్ధారించబడింది',
     fields: {
       name: 'ఉత్పత్తి పేరు',
@@ -174,7 +177,8 @@ const STRINGS = {
       'Namaste! I will help you list your product for sale. First, please tell me your product name.',
     tapToStart: 'Tap to start',
     summaryTitle: 'Product Details',
-    doneOfSix: '{n} of 6 done',
+    doneOfSix: '{n} of 5 done',
+    doneOfFive: '{n} of 5 done',
     confirmedBadge: 'Confirmed',
     fields: {
       name: 'Product name',
@@ -262,10 +266,9 @@ function isCardComplete(card) {
 function countCompletedFields(card) {
   let count = 0;
   if (card.name) count++;
-  if (card.quantity > 0) count++;
-  if (card.unit) count++;
+  if (card.quantity > 0 || card.unit) count++;
   if (card.price > 0) count++;
-  if (card.ingredients.length > 0) count++;
+  if (card.ingredients && card.ingredients.length > 0) count++;
   if (card.location) count++;
   return count;
 }
@@ -281,7 +284,7 @@ function buildPlainProductSummary(card) {
 }
 
 function storageKeyFor(cardId) {
-  return `s2s_voice_history_${cardId}`;
+  return `s2s_voice_history_v2_${cardId}`;
 }
 
 function readStoredMessages(cardId) {
@@ -313,7 +316,7 @@ function LanguageSwitcher({ currentLanguage, onSelect, ariaLabel }) {
     <div
       role="group"
       aria-label={ariaLabel}
-      className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+      className="grid grid-cols-2 gap-1.5 shrink-0"
     >
       {SUPPORTED_LANGUAGES.map((lang) => {
         const active = currentLanguage === lang.code;
@@ -323,9 +326,9 @@ function LanguageSwitcher({ currentLanguage, onSelect, ariaLabel }) {
             type="button"
             onClick={() => onSelect(lang.code)}
             aria-pressed={active}
-            className={`min-h-[48px] px-3 py-2 rounded-xl text-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40 ${
+            className={`min-h-[38px] px-2.5 py-1 rounded-xl text-xs sm:text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40 active:scale-95 text-center ${
               active
-                ? 'bg-[#2E7D32] text-white shadow-sm'
+                ? 'bg-[#2E7D32] text-white shadow-xs'
                 : 'bg-[#F4B400]/20 text-gray-900 border border-[#F4B400] hover:bg-[#F4B400]/35'
             }`}
           >
@@ -338,7 +341,6 @@ function LanguageSwitcher({ currentLanguage, onSelect, ariaLabel }) {
 }
 
 function ProductSummary({ card, strings }) {
-  const doneCount = countCompletedFields(card);
   const confirmed = card.status === 'confirmed';
 
   const rows = [
@@ -361,49 +363,51 @@ function ProductSummary({ card, strings }) {
     {
       key: 'ingredients',
       label: strings.fields.ingredients,
-      value: card.ingredients.length > 0 ? card.ingredients.join(', ') : null,
+      value: card.ingredients && card.ingredients.length > 0 ? card.ingredients.join(', ') : null,
     },
     { key: 'location', label: strings.fields.location, value: card.location },
   ];
 
+  const doneCount = rows.filter((r) => Boolean(r.value)).length;
+
   return (
     <section
       aria-label={strings.summaryTitle}
-      className={`rounded-2xl border-2 p-4 bg-white shadow-sm ${
+      className={`rounded-2xl border-2 p-3 sm:p-3.5 bg-white shadow-xs ${
         confirmed ? 'border-[#2E7D32]' : 'border-[#F4B400]/60'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 className="text-lg font-bold text-gray-900">{strings.summaryTitle}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 className="text-base sm:text-lg font-bold text-gray-900">{strings.summaryTitle}</h2>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full text-base font-semibold bg-[#F4B400] text-gray-900">
-            {strings.doneOfSix.replace('{n}', String(doneCount))}
+          <span className="px-2.5 py-0.5 rounded-full text-sm font-semibold bg-[#F4B400] text-gray-900">
+            {(strings.doneOfFive || strings.doneOfSix).replace('{n}', String(doneCount))}
           </span>
           {confirmed && (
-            <span className="px-3 py-1 rounded-full text-base font-semibold bg-[#2E7D32] text-white">
+            <span className="px-2.5 py-0.5 rounded-full text-sm font-semibold bg-[#2E7D32] text-white">
               {strings.confirmedBadge}
             </span>
           )}
         </div>
       </div>
 
-      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-lg">
+      <dl className="grid grid-cols-2 gap-1.5 text-base">
         {rows.map((row) => {
           const filled = Boolean(row.value);
           return (
             <div
               key={row.key}
-              className="flex items-start gap-2 rounded-xl bg-gray-50 px-3 py-2"
+              className="flex items-start gap-1.5 rounded-xl bg-gray-50 px-2.5 py-1.5 min-w-0"
             >
               <span
                 aria-hidden="true"
-                className={`mt-0.5 font-bold ${filled ? 'text-[#2E7D32]' : 'text-gray-400'}`}
+                className={`mt-0.5 font-bold text-sm ${filled ? 'text-[#2E7D32]' : 'text-gray-400'}`}
               >
                 {filled ? '✓' : '—'}
               </span>
               <div className="min-w-0">
-                <dt className="text-sm font-medium text-gray-600">{row.label}</dt>
-                <dd className="text-lg font-semibold text-gray-900 break-words">
+                <dt className="text-xs font-medium text-gray-500 truncate">{row.label}</dt>
+                <dd className="text-sm sm:text-base font-semibold text-gray-900 truncate">
                   {filled ? row.value : '—'}
                 </dd>
               </div>
@@ -419,7 +423,7 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
   if (message.role === 'user') {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#F4B400]/30 border border-[#F4B400] px-4 py-3 text-lg text-gray-900 shadow-sm">
+        <div className="max-w-[90%] rounded-2xl bg-[#F4B400]/25 border border-[#F4B400] px-3.5 py-2.5 text-base text-gray-900 shadow-xs">
           <span className="sr-only">{strings.youLabel}: </span>
           <p className="whitespace-pre-wrap break-words">{message.text}</p>
         </div>
@@ -432,9 +436,9 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
     const isCopied = copiedId === message.id;
     return (
       <div className="flex justify-start">
-        <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-white border-2 border-[#2E7D32] px-4 py-3 text-lg text-gray-900 shadow-sm">
+        <div className="max-w-[92%] rounded-2xl bg-white border-2 border-[#2E7D32] px-3.5 py-2.5 text-base text-gray-900 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="text-base font-bold text-[#2E7D32]">
+            <span className="text-sm font-bold text-[#2E7D32]">
               {strings.translationLabel} ({langName})
             </span>
             <div className="flex items-center gap-2">
@@ -442,7 +446,7 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
                 type="button"
                 onClick={() => onReplayTranslation(message)}
                 aria-label={`${strings.replay} (${langName})`}
-                className="min-h-[48px] px-3 py-1.5 rounded-xl border border-[#2E7D32] text-base font-semibold text-[#2E7D32] hover:bg-[#2E7D32]/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+                className="min-h-[40px] px-2.5 py-1 rounded-xl border border-[#2E7D32] text-sm font-semibold text-[#2E7D32] hover:bg-[#2E7D32]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40"
               >
                 🔊 {strings.replay}
               </button>
@@ -450,7 +454,7 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
                 type="button"
                 onClick={() => onCopy(message)}
                 aria-label={`${strings.copy} (${langName})`}
-                className="min-h-[48px] px-3 py-1.5 rounded-xl bg-[#F4B400] text-base font-semibold text-gray-900 hover:bg-[#F4B400]/85 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+                className="min-h-[40px] px-2.5 py-1 rounded-xl bg-[#F4B400] text-sm font-semibold text-gray-900 hover:bg-[#F4B400]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40"
               >
                 {isCopied ? strings.copied : strings.copy}
               </button>
@@ -465,14 +469,14 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
   if (message.role === 'error') {
     return (
       <div className="flex justify-start" role="alert">
-        <div className="max-w-[90%] rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-3 text-lg text-gray-900 shadow-sm space-y-3">
-          <p className="font-medium text-red-900">{message.text}</p>
+        <div className="max-w-[92%] rounded-2xl border-2 border-red-400 bg-red-50 px-3.5 py-2.5 text-base text-gray-900 shadow-xs space-y-2">
+          <p className="font-medium text-red-900 text-sm sm:text-base">{message.text}</p>
           {message.retryText && (
             <button
               type="button"
               disabled={disabled}
               onClick={() => onRetry(message)}
-              className="min-h-[48px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-lg font-semibold hover:bg-[#256628] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+              className="min-h-[40px] px-4 py-1.5 rounded-xl bg-[#2E7D32] text-white text-sm font-semibold hover:bg-[#256628] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40"
             >
               {strings.retry}
             </button>
@@ -483,16 +487,11 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
   }
 
   return (
-    <div className="flex justify-start items-end gap-2">
-      <div
-        aria-hidden="true"
-        className="w-10 h-10 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shrink-0 font-bold text-lg"
-      >
-        S
-      </div>
-      <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-white border-l-4 border-l-[#2E7D32] border border-gray-200 px-4 py-3 text-lg text-gray-900 shadow-sm">
+    <div className="flex justify-start">
+      <div className="relative overflow-hidden max-w-[90%] rounded-2xl bg-white border border-gray-200 pl-4 pr-3.5 py-2.5 text-base text-gray-900 shadow-xs">
+        <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2E7D32]" aria-hidden="true" />
         <span className="sr-only">{strings.assistantLabel}: </span>
-        <p className="whitespace-pre-wrap break-words">{message.text}</p>
+        <p className="whitespace-pre-wrap break-words leading-relaxed">{message.text}</p>
       </div>
     </div>
   );
@@ -657,6 +656,18 @@ function VoiceChat() {
     el.style.height = 'auto';
     el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
   }, [input]);
+
+  // Once speak part is confirmed, proceed to photo automatically by default
+  useEffect(() => {
+    if (card?.status === 'confirmed' && !pendingNavTimerRef.current) {
+      const timer = setTimeout(() => {
+        if (mountedRef.current && card?.status === 'confirmed') {
+          navigateSafely('photo', null);
+        }
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [card?.status]);
 
   const focusInput = () => {
     setTimeout(() => {
@@ -975,21 +986,21 @@ function VoiceChat() {
       return;
     }
 
-    if (!navDest && newlyConfirmed) {
+    if (!navDest && (newlyConfirmed || nextCard.status === 'confirmed')) {
       navDest = 'photo';
     }
 
     if (navDest) {
       navCancelledRef.current = false;
       const maxWait = new Promise((resolve) => {
-        pendingNavTimerRef.current = setTimeout(resolve, 6000);
+        pendingNavTimerRef.current = setTimeout(resolve, 3000);
       });
       await Promise.race([speechPromise, maxWait]);
       if (pendingNavTimerRef.current) {
         clearTimeout(pendingNavTimerRef.current);
         pendingNavTimerRef.current = null;
       }
-      if (mountedRef.current && !navCancelledRef.current && seq === reqSeqRef.current) {
+      if (mountedRef.current && !navCancelledRef.current) {
         navigateSafely(navDest, navCmd);
       }
     }
@@ -1020,30 +1031,30 @@ function VoiceChat() {
 
   return (
     <div className="w-full flex-1 bg-[#FFFDF7] text-gray-900 flex flex-col">
-      <div className="w-full max-w-md mx-auto flex-1 flex flex-col px-3 py-4 gap-4">
-        <header className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <h1 className="text-2xl font-extrabold text-gray-900">{strings.title}</h1>
-              <p className="text-lg text-gray-700">{strings.subtitle}</p>
-            </div>
+      <div className="w-full max-w-md mx-auto flex-1 flex flex-col px-2.5 sm:px-3 py-2.5 sm:py-3 gap-2.5">
+        <header className="flex items-center justify-between gap-3">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight">{strings.title}</h1>
+            <p className="text-sm sm:text-base text-gray-700 leading-snug mt-0.5">{strings.subtitle}</p>
           </div>
-          <LanguageSwitcher
-            currentLanguage={language}
-            onSelect={handleLanguageChange}
-            ariaLabel={strings.langGroupLabel}
-          />
+          <div className="shrink-0">
+            <LanguageSwitcher
+              currentLanguage={language}
+              onSelect={handleLanguageChange}
+              ariaLabel={strings.langGroupLabel}
+            />
+          </div>
         </header>
 
         <ProductSummary card={card} strings={strings} />
 
         {card.status === 'confirmed' && (
-          <div className="rounded-2xl border-2 border-[#2E7D32] bg-[#2E7D32]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-lg font-bold text-[#2E7D32]">{strings.confirmedBanner}</p>
+          <div className="rounded-2xl border-2 border-[#2E7D32] bg-[#2E7D32]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pulse">
+            <p className="text-lg font-bold text-[#2E7D32]">✓ {strings.confirmedBanner} — Moving to photo...</p>
             <button
               type="button"
               onClick={handleNextPhotoNow}
-              className="min-h-[56px] px-6 py-3 rounded-xl bg-[#2E7D32] text-white text-lg font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+              className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40 shrink-0"
             >
               {strings.nextPhoto} →
             </button>
@@ -1062,24 +1073,20 @@ function VoiceChat() {
         <main
           aria-label={strings.chatLogLabel}
           aria-live="polite"
-          className="flex-1 min-h-[220px] max-h-[45vh] overflow-y-auto rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 space-y-3 shadow-inner"
+          className="flex-1 min-h-[110px] max-h-[38vh] overflow-y-auto rounded-2xl border border-gray-200 bg-[#FAF8F5] p-2.5 sm:p-3 space-y-2 shadow-inner"
         >
-          <div className="flex justify-start items-end gap-2">
-            <div
-              aria-hidden="true"
-              className="w-10 h-10 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shrink-0 font-bold text-lg"
-            >
-              S
-            </div>
-            <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-white border-l-4 border-l-[#2E7D32] border border-gray-200 px-4 py-3 text-lg text-gray-900 shadow-sm space-y-3">
-              <p>{strings.greeting}</p>
+          <div className="w-full">
+            <div className="relative overflow-hidden w-full rounded-2xl bg-white border border-gray-200 pl-4 pr-3.5 py-3 text-base text-gray-900 shadow-xs space-y-2.5">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2E7D32]" aria-hidden="true" />
+              <p className="whitespace-pre-wrap break-words leading-relaxed">{strings.greeting}</p>
               {!hasStarted && messages.length === 0 && (
                 <button
                   type="button"
                   onClick={handleTapStart}
-                  className="min-h-[56px] w-full sm:w-auto px-6 py-3 rounded-xl bg-[#2E7D32] text-white text-lg font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+                  className="w-full min-h-[44px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40 shadow-xs active:scale-95 transition flex items-center justify-center gap-2"
                 >
-                  🔊 {strings.tapToStart}
+                  <span>🔊</span>
+                  <span>{strings.tapToStart}</span>
                 </button>
               )}
             </div>
@@ -1099,14 +1106,8 @@ function VoiceChat() {
           ))}
 
           {uiStatus === 'thinking' && (
-            <div className="flex justify-start items-center gap-2">
-              <div
-                aria-hidden="true"
-                className="w-10 h-10 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shrink-0 font-bold text-lg"
-              >
-                S
-              </div>
-              <div className="rounded-2xl bg-gray-100 px-4 py-3 text-lg font-medium text-gray-700 flex items-center gap-2">
+            <div className="flex justify-start items-center">
+              <div className="rounded-2xl bg-gray-100 px-4 py-2.5 text-base font-medium text-gray-700 flex items-center gap-2">
                 <span className="inline-flex gap-1" aria-hidden="true">
                   <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
                   <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
@@ -1135,9 +1136,9 @@ function VoiceChat() {
           onChipSend={(text) => sendMessage(text)}
         />
 
-        <section className="rounded-2xl border-2 border-[#F4B400] bg-white p-3 sm:p-4 shadow-sm space-y-2">
-          <p className="text-base font-bold text-gray-900">{strings.wisprHint}</p>
-          <p className="text-base text-gray-700">{strings.wisprSubhint}</p>
+        <section className="rounded-2xl border-2 border-[#F4B400] bg-white p-2.5 sm:p-3 shadow-xs space-y-1.5">
+          <p className="text-sm sm:text-base font-bold text-gray-900">{strings.wisprHint}</p>
+          <p className="text-xs sm:text-sm text-gray-600">{strings.wisprSubhint}</p>
 
           <div className="flex flex-col sm:flex-row gap-2 items-stretch">
             <textarea
@@ -1149,14 +1150,14 @@ function VoiceChat() {
               onKeyDown={handleKeyDown}
               placeholder={strings.inputPlaceholder}
               aria-label={strings.inputLabel}
-              className="flex-1 min-h-[56px] w-full resize-none rounded-xl border-2 border-gray-300 bg-white px-4 py-3 text-lg text-gray-900 placeholder:text-gray-500 focus-visible:outline-none focus-visible:border-[#2E7D32] focus-visible:ring-4 focus-visible:ring-[#2E7D32]/30"
+              className="flex-1 min-h-[48px] w-full resize-none rounded-xl border-2 border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-none focus-visible:border-[#2E7D32] focus-visible:ring-2 focus-visible:ring-[#2E7D32]/30"
             />
             <button
               type="button"
               disabled={uiStatus === 'thinking' || !input.trim()}
               onClick={() => sendMessage()}
               aria-label={strings.send}
-              className="min-h-[56px] sm:min-w-[120px] px-6 py-3 rounded-xl bg-[#2E7D32] text-white text-lg font-bold hover:bg-[#256628] disabled:bg-gray-300 disabled:text-gray-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+              className="min-h-[48px] sm:min-w-[100px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] disabled:bg-gray-300 disabled:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40 active:scale-95 transition"
             >
               {uiStatus === 'thinking' ? strings.sending : strings.send}
             </button>
