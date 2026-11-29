@@ -1,0 +1,745 @@
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useApp } from '../../context/AppState.jsx';
+import * as speakLib from '../../lib/speak.js';
+
+const MARKETPLACES = [
+  { id: 'amazon', label: 'Amazon' },
+  { id: 'flipkart', label: 'Flipkart' },
+  { id: 'meesho', label: 'Meesho' },
+  { id: 'generic', label: 'Generic' },
+];
+
+const LANG_NAMES = {
+  ta: 'Tamil',
+  hi: 'Hindi',
+  te: 'Telugu',
+  en: 'English',
+};
+
+const LOCALE_MAP = {
+  ta: 'ta-IN',
+  hi: 'hi-IN',
+  te: 'te-IN',
+  en: 'en-IN',
+};
+
+function speakWithFallback(text, language = 'en') {
+  if (!text) return;
+  try {
+    if (typeof speakLib?.speak === 'function') {
+      speakLib.speak(text, language);
+      return;
+    }
+  } catch (e) {
+    // Fallback below
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const targetLocale = LOCALE_MAP[language] || 'en-IN';
+      utterance.lang = targetLocale;
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      // Ignore
+    }
+  }
+}
+
+function parseLanguageFromText(text) {
+  const lower = text.toLowerCase();
+  if (lower.includes('tamil') || lower.includes('தமிழ்') || /\bta\b/.test(lower)) return 'ta';
+  if (lower.includes('hindi') || lower.includes('हिंदी') || /\bhi\b/.test(lower)) return 'hi';
+  if (lower.includes('telugu') || lower.includes('తెలుగు') || /\bte\b/.test(lower)) return 'te';
+  if (lower.includes('english') || /\ben\b/.test(lower)) return 'en';
+  return null;
+}
+
+function parseMarketplaceFromText(text) {
+  const lower = text.toLowerCase();
+  if (lower.includes('amazon')) return 'amazon';
+  if (lower.includes('flipkart')) return 'flipkart';
+  if (lower.includes('meesho')) return 'meesho';
+  if (lower.includes('generic')) return 'generic';
+  return null;
+}
+
+export default function ListingCard() {
+  const appState = useApp() || {};
+  const {
+    language = 'en',
+    setLanguage = () => {},
+    productCard = {},
+    photoUrl,
+    listing,
+    setListing = () => {},
+    setStep = () => {},
+  } = appState;
+
+  const lang = ['ta', 'hi', 'te', 'en'].includes(language) ? language : 'en';
+  const effectivePhoto = photoUrl || productCard?.photoUrl || listing?.photoUrl || null;
+
+  const [marketplace, setMarketplace] = useState(listing?.marketplace || 'amazon');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [copiedKey, setCopiedKey] = useState('');
+  const [commandInput, setCommandInput] = useState('');
+  const [commandStatus, setCommandStatus] = useState('');
+  const [confirmingPublish, setConfirmingPublish] = useState(false);
+  const [publishBanner, setPublishBanner] = useState(
+    listing?.published ? listing?.publishNote || 'Demo: simulated publish' : ''
+  );
+
+  const commandInputRef = useRef(null);
+
+  const generateListing = useCallback(
+    async (targetMarketplace = marketplace, targetLang = lang) => {
+      setLoading(true);
+      setError('');
+      setCommandStatus('');
+
+      try {
+        const cardWithPhoto = {
+          id: productCard?.id || 'p1',
+          language: targetLang,
+          name: productCard?.name || 'Homemade ragi flour',
+          category: productCard?.category || 'Grains & Flour',
+          quantity: productCard?.quantity ?? 1,
+          unit: productCard?.unit || 'kg',
+          price: productCard?.price ?? 80,
+          currency: productCard?.currency || 'INR',
+          ingredients: Array.isArray(productCard?.ingredients)
+            ? productCard.ingredients
+            : ['ragi'],
+          location: productCard?.location || 'Madurai',
+          photoUrl: effectivePhoto,
+          status: productCard?.status || 'confirmed',
+        };
+
+        const res = await fetch('/api/listing', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productCard: cardWithPhoto,
+            language: targetLang,
+            marketplace: targetMarketplace,
+          }),
+        });
+
+        if (!res.ok) throw new Error(`Failed to generate listing (${res.status})`);
+        const data = await res.json();
+
+        const nextListing = {
+          ...data,
+          photoUrl: effectivePhoto || data?.photoUrl || null,
+          marketplace: targetMarketplace,
+          language: targetLang,
+        };
+
+        setListing(nextListing);
+        if (!nextListing.published) {
+          setPublishBanner('');
+        }
+      } catch (err) {
+        setError('Could not generate listing. Tap Retry to try again.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [effectivePhoto, lang, marketplace, productCard, setListing]
+  );
+
+  // Auto-generate on mount if no listing exists or if marketplace/language changed
+  useEffect(() => {
+    generateListing(marketplace, lang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [marketplace, lang]);
+
+  const handleCopy = async (key, text) => {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(''), 2000);
+    } catch (e) {
+      // Fallback textarea copy
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(''), 2000);
+    }
+  };
+
+  const translateText = async (text, targetLanguage) => {
+    if (!text) return text;
+    const res = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, targetLanguage }),
+    });
+    if (!res.ok) throw new Error('Translate API unavailable');
+    const data = await res.json();
+    return data?.text || text;
+  };
+
+  const translateEntireListing = async (targetLang) => {
+    if (!listing) return;
+    setLoading(true);
+    setCommandStatus(`Translating listing to ${LANG_NAMES[targetLang] || targetLang}...`);
+
+    try {
+      const [title, description, instagramCaption, whatsappMessage, ...bullets] =
+        await Promise.all([
+          translateText(listing.title, targetLang),
+          translateText(listing.description, targetLang),
+          translateText(listing.instagramCaption, targetLang),
+          translateText(listing.whatsappMessage, targetLang),
+          ...(Array.isArray(listing.bullets)
+            ? listing.bullets.map((b) => translateText(b, targetLang))
+            : []),
+        ]);
+
+      const updated = {
+        ...listing,
+        title,
+        description,
+        bullets: bullets.length ? bullets : listing.bullets,
+        instagramCaption,
+        whatsappMessage,
+        language: targetLang,
+      };
+      setListing(updated);
+      setLanguage(targetLang);
+      setCommandStatus(`Translated to ${LANG_NAMES[targetLang] || targetLang}.`);
+    } catch (err) {
+      // Fallback: regenerate listing directly in targetLang via /api/listing
+      setLanguage(targetLang);
+      await generateListing(marketplace, targetLang);
+      setCommandStatus(`Generated listing in ${LANG_NAMES[targetLang] || targetLang}.`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const translateCaptionOnly = async (targetLang) => {
+    if (!listing) return;
+    setLoading(true);
+    setCommandStatus(`Writing caption in ${LANG_NAMES[targetLang] || targetLang}...`);
+    try {
+      const [instagramCaption, whatsappMessage] = await Promise.all([
+        translateText(listing.instagramCaption, targetLang),
+        translateText(listing.whatsappMessage, targetLang),
+      ]);
+      const updated = {
+        ...listing,
+        instagramCaption,
+        whatsappMessage,
+      };
+      setListing(updated);
+      setCommandStatus(`Updated caption in ${LANG_NAMES[targetLang] || targetLang}.`);
+      speakWithFallback(instagramCaption, targetLang);
+    } catch (err) {
+      await generateListing(marketplace, targetLang);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const executePublish = async (targetMarket = marketplace) => {
+    if (!listing) return;
+    setConfirmingPublish(false);
+    setLoading(true);
+    try {
+      const listingToPublish = { ...listing, marketplace: targetMarket };
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ listing: listingToPublish }),
+      });
+      const data = await res.json();
+      const bannerMsg = data?.message || 'Demo: simulated publish';
+      const updated = {
+        ...listingToPublish,
+        published: true,
+        publishNote: 'Demo: simulated publish',
+      };
+      setListing(updated);
+      setPublishBanner(`Demo: simulated publish (${ bannerMsg })`);
+      speakWithFallback(bannerMsg, lang);
+    } catch (err) {
+      setPublishBanner('Demo: simulated publish — listing prepared and ready to publish');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVoiceCommandSubmit = async (e) => {
+    if (e) e.preventDefault();
+    const raw = commandInput.trim();
+    if (!raw) return;
+
+    const lower = raw.toLowerCase();
+    setCommandInput('');
+
+    // If user is confirming a pending publish with "yes"
+    if (
+      confirmingPublish &&
+      (/\byes\b/.test(lower) ||
+        lower.includes('confirm') ||
+        lower.includes('हाँ') ||
+        lower.includes('ஆம்') ||
+        lower.includes('అవును'))
+    ) {
+      await executePublish(marketplace);
+      return;
+    }
+
+    // 1. Retake photo
+    if (lower.includes('retake') || lower.includes('photo')) {
+      setStep('photo');
+      return;
+    }
+
+    // 2. Insights / dashboard
+    if (lower.includes('insight') || lower.includes('dashboard') || lower.includes('selling')) {
+      setStep('dashboard');
+      return;
+    }
+
+    // 3. Caption command ("write a caption in Hindi")
+    if (lower.includes('caption')) {
+      const targetLang = parseLanguageFromText(lower) || lang;
+      await translateCaptionOnly(targetLang);
+      return;
+    }
+
+    // 4. Translate command ("translate to Telugu")
+    if (lower.includes('translate')) {
+      const targetLang = parseLanguageFromText(lower) || 'te';
+      await translateEntireListing(targetLang);
+      return;
+    }
+
+    // 5. Publish command ("publish on Amazon") — asks confirmation per rule 0.6
+    if (lower.includes('publish')) {
+      const targetMarket = parseMarketplaceFromText(lower) || marketplace;
+      if (targetMarket !== marketplace) {
+        setMarketplace(targetMarket);
+      }
+      setConfirmingPublish(true);
+      const confirmPrompt = `Ready to publish on ${targetMarket.toUpperCase()} (Demo)? Tap Yes or say Yes to confirm.`;
+      setCommandStatus(confirmPrompt);
+      speakWithFallback(confirmPrompt, lang);
+      return;
+    }
+
+    // 6. Make listing / switch marketplace ("make my listing")
+    if (lower.includes('listing') || parseMarketplaceFromText(lower)) {
+      const targetMarket = parseMarketplaceFromText(lower) || marketplace;
+      const targetLang = parseLanguageFromText(lower) || lang;
+      setMarketplace(targetMarket);
+      await generateListing(targetMarket, targetLang);
+      return;
+    }
+
+    setCommandStatus(
+      `Try saying: "Translate to Telugu", "Write a caption in Hindi", or "Publish on Amazon".`
+    );
+  };
+
+  const handleExportJSON = () => {
+    if (!listing) return;
+    const exportPayload = { ...listing };
+    const blob = new Blob([JSON.stringify(exportPayload, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(listing.title || 'listing').toLowerCase().replace(/[^a-z0-9]+/g, '_')}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportCSV = () => {
+    if (!listing) return;
+    const headers = [
+      'Marketplace',
+      'Title',
+      'Price',
+      'Currency',
+      'Category',
+      'Bullets',
+      'Description',
+      'Hashtags',
+      'InstagramCaption',
+      'WhatsAppMessage',
+      'Language',
+      'PublishNote',
+    ];
+    const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const row = [
+      listing.marketplace,
+      listing.title,
+      listing.price,
+      listing.currency,
+      listing.category,
+      (listing.bullets || []).join(' | '),
+      listing.description,
+      (listing.hashtags || []).join(' '),
+      listing.instagramCaption,
+      listing.whatsappMessage,
+      listing.language,
+      listing.publishNote || 'Demo: simulated publish',
+    ].map(escapeCSV);
+
+    const csvContent = `${headers.join(',')}\n${row.join(',')}`;
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(listing.title || 'listing').toLowerCase().replace(/[^a-z0-9]+/g, '_')}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-[18px] text-gray-900">
+      {/* Marketplace Selector */}
+      <div>
+        <label className="block text-sm font-bold uppercase tracking-wide text-gray-600 mb-2">
+          Select Marketplace
+        </label>
+        <div className="grid grid-cols-4 gap-2">
+          {MARKETPLACES.map((m) => {
+            const active = marketplace === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setMarketplace(m.id)}
+                className={`py-3 px-2 rounded-xl font-bold text-base min-h-[48px] border-2 transition ${
+                  active
+                    ? 'bg-[#2E7D32] text-white border-[#2E7D32] shadow-sm'
+                    : 'bg-white text-gray-800 border-gray-300 hover:border-[#F4B400]'
+                }`}
+              >
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Wispr Flow Voice Command Bar */}
+      <form
+        onSubmit={handleVoiceCommandSubmit}
+        className="p-3.5 rounded-2xl bg-[#FFF8E1] border-2 border-[#F4B400] space-y-2.5"
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-bold text-gray-800">
+            🎙️ Press your Wispr Flow key & speak a command
+          </span>
+        </div>
+        <div className="flex gap-2">
+          <input
+            ref={commandInputRef}
+            type="text"
+            value={commandInput}
+            onChange={(e) => setCommandInput(e.target.value)}
+            placeholder="e.g. 'Write a caption in Hindi' or 'Publish on Amazon'"
+            className="flex-1 px-3.5 py-3 rounded-xl border-2 border-gray-300 bg-white text-lg focus:outline-none focus:border-[#2E7D32]"
+          />
+          <button
+            type="submit"
+            className="px-5 py-3 rounded-xl bg-[#2E7D32] text-white font-bold text-lg min-h-[52px]"
+          >
+            Go
+          </button>
+        </div>
+
+        {/* Tap fallback chips */}
+        <div className="flex flex-wrap gap-2 pt-1">
+          {[
+            'Write a caption in Hindi',
+            'Translate to Telugu',
+            'Make my listing',
+            'Publish on Amazon',
+          ].map((chip) => (
+            <button
+              key={chip}
+              type="button"
+              onClick={() => {
+                setCommandInput(chip);
+                setTimeout(() => commandInputRef.current?.form?.requestSubmit(), 20);
+              }}
+              className="px-3 py-1.5 rounded-xl bg-white border border-[#F4B400] text-sm font-semibold text-gray-800 active:scale-95"
+            >
+              {chip}
+            </button>
+          ))}
+        </div>
+
+        {commandStatus && (
+          <p className="text-base font-semibold text-[#2E7D32] pt-1">{commandStatus}</p>
+        )}
+      </form>
+
+      {/* Explicit Confirmation Modal/Banner for Publish (Ground Rule 0.6) */}
+      {confirmingPublish && (
+        <div className="p-4 rounded-2xl bg-[#FFF8E1] border-2 border-[#2E7D32] space-y-3 shadow-md">
+          <p className="font-bold text-lg text-gray-900">
+            Confirm simulated publish on {marketplace.toUpperCase()} (Demo)?
+          </p>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={() => executePublish(marketplace)}
+              className="flex-1 py-3 rounded-xl bg-[#2E7D32] text-white font-bold text-lg min-h-[50px]"
+            >
+              Yes, Publish (Demo)
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmingPublish(false)}
+              className="flex-1 py-3 rounded-xl border-2 border-gray-400 bg-white text-gray-800 font-bold text-lg min-h-[50px]"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Simulated Publish Success Banner */}
+      {publishBanner && (
+        <div
+          role="alert"
+          className="p-4 rounded-2xl bg-[#2E7D32] text-white font-bold text-lg shadow-md flex items-center justify-between"
+        >
+          <span>✓ {publishBanner}</span>
+          <span className="px-2.5 py-1 rounded-lg bg-white text-[#2E7D32] text-xs font-extrabold uppercase">
+            Demo
+          </span>
+        </div>
+      )}
+
+      {/* Loading Skeleton */}
+      {loading && (
+        <div className="p-5 rounded-2xl border-2 border-gray-200 bg-white space-y-4 animate-pulse">
+          <div className="w-full h-48 bg-gray-200 rounded-xl" />
+          <div className="h-7 bg-gray-200 rounded w-3/4" />
+          <div className="h-6 bg-gray-200 rounded w-1/3" />
+          <div className="space-y-2">
+            <div className="h-4 bg-gray-200 rounded w-full" />
+            <div className="h-4 bg-gray-200 rounded w-5/6" />
+            <div className="h-4 bg-gray-200 rounded w-4/6" />
+          </div>
+        </div>
+      )}
+
+      {/* Error State */}
+      {error && !loading && (
+        <div className="p-4 rounded-2xl bg-red-50 border-2 border-red-400 text-red-900 space-y-3">
+          <p className="font-bold">{error}</p>
+          <button
+            type="button"
+            onClick={() => generateListing(marketplace, lang)}
+            className="px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Main Listing Card */}
+      {!loading && listing && (
+        <div className="rounded-2xl border-2 border-gray-200 bg-white shadow-md overflow-hidden space-y-5 p-4">
+          {/* Top Badges */}
+          <div className="flex items-center justify-between">
+            <span className="px-3 py-1 rounded-full bg-[#F4B400] text-gray-900 font-bold text-sm uppercase">
+              {listing.marketplace || marketplace} • {listing.category}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 font-bold text-xs uppercase border border-gray-300">
+              Demo Preview
+            </span>
+          </div>
+
+          {/* Product Photo */}
+          {effectivePhoto && (
+            <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
+              <img
+                src={effectivePhoto}
+                alt={listing.title}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          )}
+
+          {/* Title & Price */}
+          <div className="space-y-2 border-b pb-4">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="text-2xl font-extrabold text-gray-900 leading-snug">
+                {listing.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => handleCopy('title', listing.title)}
+                className="shrink-0 px-3.5 py-2 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[44px]"
+              >
+                {copiedKey === 'title' ? '✓ Copied' : 'Copy'}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="text-2xl font-extrabold text-[#2E7D32]">
+                ₹{listing.price}{' '}
+                <span className="text-base font-medium text-gray-600">
+                  ({listing.currency || 'INR'})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  speakWithFallback(
+                    `${listing.title}. Price ${listing.price} rupees. ${listing.description}`,
+                    listing.language || lang
+                  )
+                }
+                className="px-3.5 py-2 rounded-xl bg-[#FFF8E1] border border-[#F4B400] text-gray-900 font-bold text-sm min-h-[44px]"
+              >
+                🔊 Listen
+              </button>
+            </div>
+          </div>
+
+          {/* Bullets */}
+          {Array.isArray(listing.bullets) && listing.bullets.length > 0 && (
+            <div className="space-y-2 border-b pb-4">
+              <div className="flex items-center justify-between">
+                <h4 className="font-bold text-gray-800">Highlights</h4>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('bullets', listing.bullets.join('\n• '))}
+                  className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
+                >
+                  {copiedKey === 'bullets' ? '✓ Copied' : 'Copy'}
+                </button>
+              </div>
+              <ul className="list-disc list-inside space-y-1.5 text-gray-800">
+                {listing.bullets.map((b, i) => (
+                  <li key={i} className="leading-relaxed">
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Description */}
+          <div className="space-y-2 border-b pb-4">
+            <div className="flex items-center justify-between">
+              <h4 className="font-bold text-gray-800">Description</h4>
+              <button
+                type="button"
+                onClick={() => handleCopy('description', listing.description)}
+                className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
+              >
+                {copiedKey === 'description' ? '✓ Copied' : 'Copy'}
+              </button>
+            </div>
+            <p className="text-gray-800 leading-relaxed">{listing.description}</p>
+          </div>
+
+          {/* Hashtags */}
+          {Array.isArray(listing.hashtags) && listing.hashtags.length > 0 && (
+            <div className="space-y-2 border-b pb-4">
+              <div className="flex items-center justify-between">
+                <h4 className="font-bold text-gray-800">Hashtags</h4>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('hashtags', listing.hashtags.join(' '))}
+                  className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
+                >
+                  {copiedKey === 'hashtags' ? '✓ Copied' : 'Copy'}
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {listing.hashtags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className="px-3 py-1 rounded-full bg-[#FFF8E1] border border-[#F4B400] text-gray-900 font-semibold text-base"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Instagram Caption */}
+          <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
+            <div className="flex items-center justify-between">
+              <h4 className="font-bold text-gray-900">📸 Instagram Caption</h4>
+              <button
+                type="button"
+                onClick={() => handleCopy('instagram', listing.instagramCaption)}
+                className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-sm min-h-[42px]"
+              >
+                {copiedKey === 'instagram' ? '✓ Copied' : 'Copy Caption'}
+              </button>
+            </div>
+            <p className="text-gray-800 leading-relaxed">{listing.instagramCaption}</p>
+          </div>
+
+          {/* WhatsApp Message */}
+          <div className="p-3.5 rounded-xl bg-green-50 border border-green-200 space-y-2">
+            <div className="flex items-center justify-between">
+              <h4 className="font-bold text-[#2E7D32]">💬 WhatsApp Message</h4>
+              <button
+                type="button"
+                onClick={() => handleCopy('whatsapp', listing.whatsappMessage)}
+                className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-sm min-h-[42px]"
+              >
+                {copiedKey === 'whatsapp' ? '✓ Copied' : 'Copy Message'}
+              </button>
+            </div>
+            <p className="text-gray-800 leading-relaxed">{listing.whatsappMessage}</p>
+          </div>
+
+          {/* Export & Simulated Publish Buttons */}
+          <div className="pt-2 space-y-3">
+            <button
+              type="button"
+              onClick={() => setConfirmingPublish(true)}
+              className="w-full py-4 px-6 rounded-2xl bg-[#F4B400] text-gray-900 font-extrabold text-xl shadow-md min-h-[60px] flex items-center justify-center gap-2 active:scale-98 transition"
+            >
+              <span>🚀</span>
+              <span>Publish on {marketplace.toUpperCase()} (Demo)</span>
+            </button>
+
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={handleExportJSON}
+                className="py-3.5 px-4 rounded-xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-base min-h-[52px]"
+              >
+                ⬇ Export JSON
+              </button>
+              <button
+                type="button"
+                onClick={handleExportCSV}
+                className="py-3.5 px-4 rounded-xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-base min-h-[52px]"
+              >
+                ⬇ Export CSV
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
