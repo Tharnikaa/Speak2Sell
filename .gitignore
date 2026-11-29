@@ -1,0 +1,11 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+dist/
+
+# Temporary local verification scratch files
+.module1-scratch/
