@@ -16,10 +16,7 @@ export default function Header({ onOpenWelcome, onInstall }) {
     <header className="bg-white border-b-2 border-amber-100 px-4 py-3 shrink-0 z-30 shadow-xs">
       <div className="max-w-md mx-auto flex items-center justify-between gap-2">
         {/* Logo and Brand */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-[#2E7D32] flex items-center justify-center text-white text-xl shadow-xs shrink-0 border border-green-700">
-            🌾
-          </div>
+        <div className="flex items-center gap-2">
           <div>
             <div className="flex items-center gap-1.5">
               <h1 className="text-xl font-extrabold tracking-tight text-gray-900 leading-tight">
@@ -39,20 +36,6 @@ export default function Header({ onOpenWelcome, onInstall }) {
 
         {/* Right side controls: Language pill & Demo quick-toggle */}
         <div className="flex items-center gap-1.5">
-          {/* PWA Install Button if available */}
-          {onInstall && (
-            <button
-              type="button"
-              onClick={onInstall}
-              title="Install App"
-              aria-label="Install App"
-              className="px-2.5 py-1.5 rounded-xl border-2 border-[#2E7D32] bg-green-50 text-[#2E7D32] text-xs font-bold min-h-[40px] flex items-center gap-1 active:scale-95 transition"
-            >
-              <span>📲</span>
-              <span className="hidden xs:inline">Install</span>
-            </button>
-          )}
-
           {/* Language Selector Dropdown / Pill */}
           <div className="relative">
             <button
