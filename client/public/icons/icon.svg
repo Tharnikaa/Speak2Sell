@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#388E3C"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <linearGradient id="turmericGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#F4B400"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle Background -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#leafGrad)"/>
+
+  <!-- Wheat grain stalks and Voice symbol -->
+  <g transform="translate(256, 230)" fill="url(#turmericGrad)">
+    <!-- Central Microphone/Spike Body -->
+    <rect x="-32" y="-100" width="64" height="130" rx="32"/>
+
+    <!-- Left Grains -->
+    <ellipse cx="-56" cy="-80" rx="28" ry="16" transform="rotate(-30, -56, -80)"/>
+    <ellipse cx="-64" cy="-30" rx="28" ry="16" transform="rotate(-25, -64, -30)"/>
+    <ellipse cx="-60" cy="20" rx="28" ry="16" transform="rotate(-20, -60, 20)"/>
+
+    <!-- Right Grains -->
+    <ellipse cx="56" cy="-80" rx="28" ry="16" transform="rotate(30, 56, -80)"/>
+    <ellipse cx="64" cy="-30" rx="28" ry="16" transform="rotate(25, 64, -30)"/>
+    <ellipse cx="60" cy="20" rx="28" ry="16" transform="rotate(20, 60, 20)"/>
+
+    <!-- Voice Sound Waves / Cradle -->
+    <path d="M -70, -20 A 70,70 0 0,0 70,-20" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+    
+    <!-- Base Stem -->
+    <rect x="-8" y="50" width="16" height="60" fill="#FFFFFF"/>
+    <rect x="-48" y="105" width="96" height="18" rx="9" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Brand Label Ribbon -->
+  <rect x="64" y="380" width="384" height="64" rx="20" fill="#FFFFFF" opacity="0.95"/>
+  <text x="256" y="424" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="34" fill="#1B5E20">
+    Speak<tspan fill="#F4B400">_2_</tspan>Sell
+  </text>
+</svg>

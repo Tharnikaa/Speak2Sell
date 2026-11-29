@@ -1,0 +1,1155 @@
+{
+  "demo": true,
+  "disclaimer": "Demo data: sample sales for demonstration only",
+  "period": "Last 30 Days (November 2026)",
+  "totals": {
+    "totalRevenue": 38980,
+    "totalOrders": 311,
+    "totalViews": 5630,
+    "overallConversionRate": 5.5
+  },
+  "products": [
+    {
+      "id": "p1",
+      "name": "Homemade ragi flour",
+      "category": "Grains & Flour",
+      "unitPrice": 80,
+      "totalViews": 1820,
+      "totalOrders": 142,
+      "totalRevenue": 11360,
+      "conversionRate": 7.8,
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-02",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-03",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-04",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-05",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-06",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-07",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-08",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-09",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-10",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-11",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-12",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-13",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-14",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-15",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-16",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-17",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-18",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-19",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-20",
+          "views": 61,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-21",
+          "views": 60,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-22",
+          "views": 60,
+          "orders": 5,
+          "revenue": 400
+        },
+        {
+          "date": "2026-11-23",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-24",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-25",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-26",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-27",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-28",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-29",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        },
+        {
+          "date": "2026-11-30",
+          "views": 60,
+          "orders": 4,
+          "revenue": 320
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Mango pickle",
+      "category": "Pickles & Preserves",
+      "unitPrice": 150,
+      "totalViews": 980,
+      "totalOrders": 64,
+      "totalRevenue": 9600,
+      "conversionRate": 6.5,
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "views": 33,
+          "orders": 3,
+          "revenue": 450
+        },
+        {
+          "date": "2026-11-02",
+          "views": 33,
+          "orders": 3,
+          "revenue": 450
+        },
+        {
+          "date": "2026-11-03",
+          "views": 33,
+          "orders": 3,
+          "revenue": 450
+        },
+        {
+          "date": "2026-11-04",
+          "views": 33,
+          "orders": 3,
+          "revenue": 450
+        },
+        {
+          "date": "2026-11-05",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-06",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-07",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-08",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-09",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-10",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-11",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-12",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-13",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-14",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-15",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-16",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-17",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-18",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-19",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-20",
+          "views": 33,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-21",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-22",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-23",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-24",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-25",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-26",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-27",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-28",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-29",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        },
+        {
+          "date": "2026-11-30",
+          "views": 32,
+          "orders": 2,
+          "revenue": 300
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Homemade turmeric powder",
+      "category": "Spices & Masalas",
+      "unitPrice": 120,
+      "totalViews": 760,
+      "totalOrders": 45,
+      "totalRevenue": 5400,
+      "conversionRate": 5.9,
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-02",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-03",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-04",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-05",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-06",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-07",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-08",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-09",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-10",
+          "views": 26,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-11",
+          "views": 25,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-12",
+          "views": 25,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-13",
+          "views": 25,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-14",
+          "views": 25,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-15",
+          "views": 25,
+          "orders": 2,
+          "revenue": 240
+        },
+        {
+          "date": "2026-11-16",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-17",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-18",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-19",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-20",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-21",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-22",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-23",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-24",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-25",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-26",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-27",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-28",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-29",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        },
+        {
+          "date": "2026-11-30",
+          "views": 25,
+          "orders": 1,
+          "revenue": 120
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Millet dosa mix",
+      "category": "Ready Mixes",
+      "unitPrice": 90,
+      "totalViews": 1450,
+      "totalOrders": 22,
+      "totalRevenue": 1980,
+      "conversionRate": 1.5,
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-02",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-03",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-04",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-05",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-06",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-07",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-08",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-09",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-10",
+          "views": 49,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-11",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-12",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-13",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-14",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-15",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-16",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-17",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-18",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-19",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-20",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-21",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-22",
+          "views": 48,
+          "orders": 1,
+          "revenue": 90
+        },
+        {
+          "date": "2026-11-23",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-24",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-25",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-26",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-27",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-28",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-29",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        },
+        {
+          "date": "2026-11-30",
+          "views": 48,
+          "orders": 0,
+          "revenue": 0
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "Homemade honey",
+      "category": "Honey & Sweeteners",
+      "unitPrice": 280,
+      "totalViews": 620,
+      "totalOrders": 38,
+      "totalRevenue": 10640,
+      "conversionRate": 6.1,
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-02",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-03",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-04",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-05",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-06",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-07",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-08",
+          "views": 21,
+          "orders": 2,
+          "revenue": 560
+        },
+        {
+          "date": "2026-11-09",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-10",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-11",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-12",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-13",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-14",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-15",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-16",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-17",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-18",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-19",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-20",
+          "views": 21,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-21",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-22",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-23",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-24",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-25",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-26",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-27",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-28",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-29",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        },
+        {
+          "date": "2026-11-30",
+          "views": 20,
+          "orders": 1,
+          "revenue": 280
+        }
+      ]
+    }
+  ],
+  "dailyAggregated": [
+    {
+      "date": "2026-11-01",
+      "views": 190,
+      "orders": 13,
+      "revenue": 1740
+    },
+    {
+      "date": "2026-11-02",
+      "views": 190,
+      "orders": 13,
+      "revenue": 1740
+    },
+    {
+      "date": "2026-11-03",
+      "views": 190,
+      "orders": 13,
+      "revenue": 1740
+    },
+    {
+      "date": "2026-11-04",
+      "views": 190,
+      "orders": 13,
+      "revenue": 1740
+    },
+    {
+      "date": "2026-11-05",
+      "views": 190,
+      "orders": 12,
+      "revenue": 1590
+    },
+    {
+      "date": "2026-11-06",
+      "views": 190,
+      "orders": 12,
+      "revenue": 1590
+    },
+    {
+      "date": "2026-11-07",
+      "views": 190,
+      "orders": 12,
+      "revenue": 1590
+    },
+    {
+      "date": "2026-11-08",
+      "views": 190,
+      "orders": 12,
+      "revenue": 1590
+    },
+    {
+      "date": "2026-11-09",
+      "views": 190,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-10",
+      "views": 190,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-11",
+      "views": 188,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-12",
+      "views": 188,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-13",
+      "views": 188,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-14",
+      "views": 188,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-15",
+      "views": 188,
+      "orders": 11,
+      "revenue": 1310
+    },
+    {
+      "date": "2026-11-16",
+      "views": 188,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-17",
+      "views": 188,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-18",
+      "views": 188,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-19",
+      "views": 188,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-20",
+      "views": 188,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-21",
+      "views": 185,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-22",
+      "views": 185,
+      "orders": 10,
+      "revenue": 1190
+    },
+    {
+      "date": "2026-11-23",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-24",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-25",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-26",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-27",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-28",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-29",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    },
+    {
+      "date": "2026-11-30",
+      "views": 185,
+      "orders": 8,
+      "revenue": 1020
+    }
+  ]
+}
