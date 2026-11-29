@@ -1,4 +1,4 @@
-﻿const LANG_MAP = {
+const LANG_MAP = {
   ta: 'ta-IN',
   hi: 'hi-IN',
   te: 'te-IN',

@@ -190,6 +190,7 @@ export function AppProvider({ children }) {
   const resetProduct = useCallback(() => {
     const blankCard = {
       ...INITIAL_PRODUCT_CARD,
+      id: `p-${Date.now().toString(36)}`,
       language,
     };
     setProductCardState(blankCard);
