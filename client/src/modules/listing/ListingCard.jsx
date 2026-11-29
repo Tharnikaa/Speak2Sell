@@ -95,12 +95,62 @@ function parseMarketplaceFromText(text) {
   return null;
 }
 
+const WEIGHT_UNITS = ['g', 'kg', 'ml', 'l', 'pack', 'dozen', 'pcs'];
+
+const WEIGHT_PRESETS = [
+  { quantity: 100, unit: 'g', label: '100 g' },
+  { quantity: 250, unit: 'g', label: '250 g' },
+  { quantity: 500, unit: 'g', label: '500 g' },
+  { quantity: 1, unit: 'kg', label: '1 kg' },
+  { quantity: 2, unit: 'kg', label: '2 kg' },
+  { quantity: 500, unit: 'ml', label: '500 ml' },
+  { quantity: 1, unit: 'l', label: '1 l' },
+  { quantity: 1, unit: 'pack', label: '1 pack' },
+];
+
+function parseWeightFromText(text) {
+  const lower = String(text || '').toLowerCase();
+  const match = lower.match(
+    /(\d+(?:\.\d+)?)\s*(kg|kilograms?|kilogram|g|gm|gms|grams?|gram|ml|milliliters?|l|ltr|liters?|litres?|packs?|packets?|dozens?|pcs|pieces?)\b/i
+  );
+  if (!match) return null;
+  const quantity = Number(match[1]);
+  if (!Number.isFinite(quantity) || quantity <= 0) return null;
+  const rawUnit = match[2].toLowerCase();
+  let unit = 'kg';
+  if (rawUnit.startsWith('kg') || rawUnit.startsWith('kilo')) unit = 'kg';
+  else if (rawUnit.startsWith('g')) unit = 'g';
+  else if (rawUnit.startsWith('ml') || rawUnit.startsWith('milli')) unit = 'ml';
+  else if (rawUnit.startsWith('l')) unit = 'l';
+  else if (rawUnit.startsWith('pack')) unit = 'pack';
+  else if (rawUnit.startsWith('doz')) unit = 'dozen';
+  else if (rawUnit.startsWith('pc') || rawUnit.startsWith('piece')) unit = 'pcs';
+  return { quantity, unit };
+}
+
+function replaceWeightInText(text, oldQty, oldUnit, newQty, newUnit) {
+  if (!text || typeof text !== 'string') return text;
+  const newLabel = `${newQty} ${newUnit}`;
+  const oldLabel = `${oldQty} ${oldUnit}`;
+  let updated = text;
+  if (oldQty && oldUnit) {
+    const escapedOldUnit = String(oldUnit).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`\\b${oldQty}\\s*${escapedOldUnit}\\b`, 'gi');
+    updated = updated.replace(regex, newLabel);
+  }
+  if (updated === text && /\(\d+(?:\.\d+)?\s*[a-zA-Z]+\)/.test(updated)) {
+    updated = updated.replace(/\(\d+(?:\.\d+)?\s*[a-zA-Z]+\)/, `(${newLabel})`);
+  }
+  return updated;
+}
+
 export default function ListingCard() {
   const appState = useApp() || {};
   const {
     language = 'en',
     setLanguage = () => {},
     productCard = {},
+    setProductCard = () => {},
     photoUrl,
     listing,
     setListing = () => {},
@@ -110,7 +160,14 @@ export default function ListingCard() {
   const lang = ['ta', 'hi', 'te', 'en'].includes(language) ? language : 'en';
   const effectivePhoto = photoUrl || productCard?.photoUrl || listing?.photoUrl || null;
 
+  const activeQuantity = Number(productCard?.quantity ?? listing?.quantity) || 1;
+  const activeUnit = String(productCard?.unit || listing?.unit || 'kg').trim() || 'kg';
+
   const [marketplace, setMarketplace] = useState(listing?.marketplace || 'amazon');
+  const [weightInput, setWeightInput] = useState(String(activeQuantity));
+  const [unitInput, setUnitInput] = useState(
+    WEIGHT_UNITS.includes(activeUnit) ? activeUnit : 'kg'
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [copiedKey, setCopiedKey] = useState('');
@@ -123,11 +180,25 @@ export default function ListingCard() {
 
   const commandInputRef = useRef(null);
 
+  useEffect(() => {
+    setWeightInput(String(activeQuantity));
+    setUnitInput(WEIGHT_UNITS.includes(activeUnit) ? activeUnit : 'kg');
+  }, [activeQuantity, activeUnit]);
+
   const generateListing = useCallback(
-    async (targetMarketplace = marketplace, targetLang = lang) => {
+    async (targetMarketplace = marketplace, targetLang = lang, weightOverride = null) => {
       setLoading(true);
       setError('');
       setCommandStatus('');
+
+      const nextQuantity =
+        weightOverride?.quantity !== undefined
+          ? Number(weightOverride.quantity)
+          : Number(productCard?.quantity ?? listing?.quantity) || 1;
+      const nextUnit =
+        weightOverride?.unit !== undefined
+          ? String(weightOverride.unit).trim()
+          : String(productCard?.unit || listing?.unit || 'kg').trim() || 'kg';
 
       try {
         const cardWithPhoto = {
@@ -135,8 +206,8 @@ export default function ListingCard() {
           language: targetLang,
           name: productCard?.name || 'Homemade ragi flour',
           category: productCard?.category || 'Grains & Flour',
-          quantity: productCard?.quantity ?? 1,
-          unit: productCard?.unit || 'kg',
+          quantity: nextQuantity,
+          unit: nextUnit,
           price: productCard?.price ?? 80,
           currency: productCard?.currency || 'INR',
           ingredients: Array.isArray(productCard?.ingredients)
@@ -162,6 +233,8 @@ export default function ListingCard() {
 
         const nextListing = {
           ...data,
+          quantity: nextQuantity,
+          unit: nextUnit,
           photoUrl: effectivePhoto || data?.photoUrl || null,
           marketplace: targetMarketplace,
           language: targetLang,
@@ -177,7 +250,81 @@ export default function ListingCard() {
         setLoading(false);
       }
     },
-    [effectivePhoto, lang, marketplace, productCard, setListing]
+    [effectivePhoto, lang, listing?.quantity, listing?.unit, marketplace, productCard, setListing]
+  );
+
+  const applyWeightChange = useCallback(
+    async (rawQty, rawUnit) => {
+      const parsedQty = Number(rawQty);
+      if (!Number.isFinite(parsedQty) || parsedQty <= 0) {
+        setCommandStatus('Please enter a valid weight greater than 0.');
+        return;
+      }
+      const cleanUnit = String(rawUnit || unitInput || 'kg').trim() || 'kg';
+      const oldQty = activeQuantity;
+      const oldUnit = activeUnit;
+
+      setWeightInput(String(parsedQty));
+      setUnitInput(cleanUnit);
+
+      if (typeof setProductCard === 'function') {
+        setProductCard((prev) => ({
+          ...(prev || {}),
+          quantity: parsedQty,
+          unit: cleanUnit,
+        }));
+      }
+
+      if (listing) {
+        const patchedListing = {
+          ...listing,
+          quantity: parsedQty,
+          unit: cleanUnit,
+          title: replaceWeightInText(listing.title, oldQty, oldUnit, parsedQty, cleanUnit),
+          description: replaceWeightInText(
+            listing.description,
+            oldQty,
+            oldUnit,
+            parsedQty,
+            cleanUnit
+          ),
+          bullets: Array.isArray(listing.bullets)
+            ? listing.bullets.map((b) =>
+                replaceWeightInText(b, oldQty, oldUnit, parsedQty, cleanUnit)
+              )
+            : listing.bullets,
+          instagramCaption: replaceWeightInText(
+            listing.instagramCaption,
+            oldQty,
+            oldUnit,
+            parsedQty,
+            cleanUnit
+          ),
+          whatsappMessage: replaceWeightInText(
+            listing.whatsappMessage,
+            oldQty,
+            oldUnit,
+            parsedQty,
+            cleanUnit
+          ),
+        };
+        setListing(patchedListing);
+      }
+
+      await generateListing(marketplace, lang, { quantity: parsedQty, unit: cleanUnit });
+      setCommandStatus(`Updated weight to ${parsedQty} ${cleanUnit}.`);
+    },
+    [
+      activeQuantity,
+      activeUnit,
+      generateListing,
+      lang,
+      listing,
+      marketplace,
+      setListing,
+      setProductCard,
+      unitInput,
+    ]
   );
 
   // Auto-generate on mount if no listing exists or if marketplace/language changed
@@ -329,6 +476,13 @@ export default function ListingCard() {
       return;
     }
 
+    // 0. Weight / quantity customization command (e.g. "500 g", "change weight to 250 grams")
+    const parsedWeight = parseWeightFromText(lower);
+    if (parsedWeight) {
+      await applyWeightChange(parsedWeight.quantity, parsedWeight.unit);
+      return;
+    }
+
     // 1. Retake photo
     if (lower.includes('retake') || lower.includes('photo')) {
       setStep('photo');
@@ -378,13 +532,17 @@ export default function ListingCard() {
     }
 
     setCommandStatus(
-      `Try saying: "Translate to Telugu", "Write a caption in Hindi", or "Publish on Amazon".`
+      `Try saying: "Change weight to 500 g", "Translate to Telugu", or "Publish on Amazon".`
     );
   };
 
   const handleExportJSON = () => {
     if (!listing) return;
-    const exportPayload = { ...listing };
+    const exportPayload = {
+      ...listing,
+      quantity: listing.quantity ?? activeQuantity,
+      unit: listing.unit || activeUnit,
+    };
     const blob = new Blob([JSON.stringify(exportPayload, null, 2)], {
       type: 'application/json',
     });
@@ -401,6 +559,8 @@ export default function ListingCard() {
     const headers = [
       'Marketplace',
       'Title',
+      'Quantity',
+      'Unit',
       'Price',
       'Currency',
       'Category',
@@ -416,6 +576,8 @@ export default function ListingCard() {
     const row = [
       listing.marketplace,
       listing.title,
+      listing.quantity ?? activeQuantity,
+      listing.unit || activeUnit,
       listing.price,
       listing.currency,
       listing.category,
@@ -439,7 +601,7 @@ export default function ListingCard() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-[18px] text-gray-900">
+    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-[16px] text-gray-900">
       {/* Marketplace Selector */}
       <div>
         <label className="block text-sm font-bold uppercase tracking-wide text-gray-600 mb-2">
@@ -465,6 +627,83 @@ export default function ListingCard() {
           })}
         </div>
       </div>
+
+      {/* Weight / Pack Size Customization Bar */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          applyWeightChange(weightInput, unitInput);
+        }}
+        className="p-3.5 rounded-2xl bg-white border-2 border-[#2E7D32] shadow-xs space-y-2.5"
+      >
+        <div className="flex items-center justify-between">
+          <label
+            htmlFor="listing-weight-input"
+            className="text-sm font-extrabold uppercase tracking-wide text-[#2E7D32]"
+          >
+            ⚖️ Pack Weight / Quantity
+          </label>
+          <span className="text-xs font-bold text-gray-600">
+            Current: {activeQuantity} {activeUnit}
+          </span>
+        </div>
+
+        <div className="flex gap-2">
+          <input
+            id="listing-weight-input"
+            type="number"
+            step="any"
+            min="0.01"
+            value={weightInput}
+            onChange={(e) => setWeightInput(e.target.value)}
+            placeholder="e.g. 500"
+            aria-label="Weight or quantity"
+            className="w-28 px-3 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-lg font-bold text-gray-900 focus:outline-none focus:border-[#2E7D32]"
+          />
+          <select
+            value={unitInput}
+            onChange={(e) => setUnitInput(e.target.value)}
+            aria-label="Weight unit"
+            className="px-3 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-lg font-bold text-gray-900 focus:outline-none focus:border-[#2E7D32]"
+          >
+            {WEIGHT_UNITS.map((u) => (
+              <option key={u} value={u}>
+                {u}
+              </option>
+            ))}
+          </select>
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex-1 px-4 py-2.5 rounded-xl bg-[#2E7D32] text-white font-bold text-base min-h-[48px] active:scale-95 transition disabled:opacity-50"
+          >
+            Update Weight
+          </button>
+        </div>
+
+        {/* Quick Weight Preset Chips */}
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
+          {WEIGHT_PRESETS.map((preset) => {
+            const isSelected =
+              Number(activeQuantity) === preset.quantity && activeUnit === preset.unit;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                disabled={loading}
+                onClick={() => applyWeightChange(preset.quantity, preset.unit)}
+                className={`px-3 py-1 rounded-xl text-sm font-bold border transition active:scale-95 ${
+                  isSelected
+                    ? 'bg-[#2E7D32] text-white border-[#2E7D32]'
+                    : 'bg-[#FAF7F2] text-gray-800 border-gray-300 hover:border-[#F4B400]'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+      </form>
 
       {/* Wispr Flow Voice Command Bar */}
       <form
@@ -625,18 +864,23 @@ export default function ListingCard() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="text-2xl font-extrabold text-[#2E7D32]">
-                ₹{listing.price}{' '}
-                <span className="text-base font-medium text-gray-600">
-                  ({listing.currency || 'INR'})
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="text-2xl font-extrabold text-[#2E7D32]">
+                  ₹{listing.price}{' '}
+                  <span className="text-base font-medium text-gray-600">
+                    ({listing.currency || 'INR'})
+                  </span>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-green-50 border border-green-300 text-[#2E7D32] font-bold text-sm">
+                  ⚖️ {listing.quantity ?? activeQuantity} {listing.unit || activeUnit}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() =>
                   speakWithFallback(
-                    `${listing.title}. Price ${listing.price} rupees. ${listing.description}`,
+                    `${listing.title}. Weight ${listing.quantity ?? activeQuantity} ${listing.unit || activeUnit}. Price ${listing.price} rupees. ${listing.description}`,
                     listing.language || lang
                   )
                 }

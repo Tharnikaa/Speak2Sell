@@ -95,17 +95,26 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4EEE5] flex flex-col justify-start items-center p-0 sm:py-6 selection:bg-[#F4B400]">
+    <div className="h-[100dvh] w-full bg-[#E5DDD0] flex justify-center items-center p-0 sm:p-4 overflow-hidden selection:bg-[#F4B400]">
       {/* Mobile-first App Shell Frame */}
-      <div className="w-full sm:max-w-md min-h-screen sm:min-h-[844px] bg-[#FAF7F2] sm:rounded-3xl shadow-xl flex flex-col overflow-hidden border-0 sm:border sm:border-amber-200 relative">
+      <div className="w-full sm:max-w-[430px] h-full sm:h-[94vh] sm:max-h-[896px] bg-[#FAF7F2] sm:rounded-[38px] shadow-2xl flex flex-col overflow-hidden border-0 sm:border-[8px] sm:border-gray-800 relative">
+        {/* Mobile Speaker / Camera Notch (Desktop View) */}
+        <div className="hidden sm:flex justify-center items-center pt-2 pb-1 bg-white shrink-0 z-40 select-none">
+          <div className="w-24 h-3.5 bg-gray-900 rounded-full flex items-center justify-end px-2 gap-1.5 shadow-inner">
+            <div className="w-2 h-2 rounded-full bg-gray-800 border border-gray-700"></div>
+          </div>
+        </div>
+
         {/* Top Header */}
-        <Header onOpenWelcome={() => setShowWelcomeModal(true)} onInstall={installPrompt ? handleInstallClick : null} />
+        <div className="shrink-0">
+          <Header onOpenWelcome={() => setShowWelcomeModal(true)} onInstall={installPrompt ? handleInstallClick : null} />
+        </div>
 
         {/* Offline Warning Banner */}
         {isOffline && (
           <div
             role="status"
-            className="bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center justify-between shadow-xs z-30"
+            className="shrink-0 bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center justify-between shadow-xs z-30"
           >
             <span className="flex items-center gap-1.5">
               <span>📡</span>
@@ -116,14 +125,14 @@ export default function App() {
 
         {/* PWA Installed Success Toast */}
         {showInstalledToast && (
-          <div className="bg-[#2E7D32] text-white px-4 py-2 text-xs font-bold text-center z-30 shadow-xs">
+          <div className="shrink-0 bg-[#2E7D32] text-white px-4 py-2 text-xs font-bold text-center z-30 shadow-xs">
             ✓ Speak_2_Sell installed successfully!
           </div>
         )}
 
         {/* PWA Install Banner (if prompt available) */}
         {installPrompt && (
-          <div className="bg-[#FFF8E1] border-b-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20">
+          <div className="shrink-0 bg-[#FFF8E1] border-b-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20">
             <div className="flex items-center gap-2">
               <span className="text-lg">📲</span>
               <span className="text-xs font-bold text-gray-800">Install Speak_2_Sell as an App</span>
@@ -140,7 +149,7 @@ export default function App() {
 
         {/* Demo Mode Notice Banner if Active */}
         {isDemoMode && (
-          <div className="bg-[#FFF8E1] border-b border-[#F4B400] px-4 py-1.5 flex items-center justify-between text-xs font-bold text-gray-800">
+          <div className="shrink-0 bg-[#FFF8E1] border-b border-[#F4B400] px-4 py-1.5 flex items-center justify-between text-xs font-bold text-gray-800">
             <span className="flex items-center gap-1.5">
               <span>🌾</span>
               <span>Demo Mode: Homemade Ragi Flour</span>
@@ -156,15 +165,17 @@ export default function App() {
         )}
 
         {/* 4-Step Progress Indicator */}
-        <StepProgress />
+        <div className="shrink-0">
+          <StepProgress />
+        </div>
 
-        {/* Main Step Content Area wrapped in Error Boundary */}
-        <main className="flex-1 flex flex-col overflow-y-auto">
+        {/* Main Step Content Area wrapped in Error Boundary with internal scroll */}
+        <main className="flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain">
           <ErrorBoundary key={step} onReset={() => setStep('voice')}>
             {showWelcomeModal ? (
               <WelcomeScreen onContinue={() => setShowWelcomeModal(false)} />
             ) : (
-              <div className="flex-1 pb-24">
+              <div className="flex-1 pb-6">
                 {step === 'voice' && (VoiceChat ? <VoiceChat /> : <VoicePlaceholder />)}
                 {step === 'photo' && <PhotoCoach />}
                 {step === 'listing' && <ListingCard />}
@@ -176,7 +187,7 @@ export default function App() {
 
         {/* Persistent Bottom Navigation & Controls */}
         {!showWelcomeModal && (
-          <footer className="sticky bottom-0 bg-white/95 backdrop-blur-xs border-t-2 border-amber-100 px-4 py-3 z-20 shadow-md">
+          <footer className="shrink-0 bg-white/95 backdrop-blur-xs border-t-2 border-amber-100 px-4 py-3 z-20 shadow-md">
             <div className="flex items-center justify-between gap-3">
               {/* Back Button */}
               {step !== 'voice' ? (

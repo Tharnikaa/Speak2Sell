@@ -10,13 +10,17 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body, #root {
+  height: 100%;
   margin: 0;
   padding: 0;
-  min-height: 100vh;
-  background-color: #FAF7F2;
+  overflow: hidden;
+}
+
+body {
+  background-color: #E8E2D5;
   color: #1F2937;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 /* Ensure accessible minimum touch target size */

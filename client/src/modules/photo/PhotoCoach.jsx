@@ -14,63 +14,224 @@ const UI_TEXT = {
     heading: 'Photo Coach',
     subheading: 'Point your camera at the product. I will guide you by voice.',
     startingCamera: 'Opening camera...',
-    perfectBadge: 'Perfect, take it!',
+    perfectBadge: 'Photo looks great!',
     coachingBadge: 'Live Photo Coach',
-    captureBtn: 'Take Photo',
+    captureBtn: 'Take Photo & Review',
     uploadBtn: 'Upload Photo Instead',
     skipBtn: 'Skip Photo',
     usePhotoBtn: 'Use this photo',
-    retakeBtn: 'Retake',
+    retakeBtn: 'Retake Photo',
+    recheckBtn: 'Re-check Photo',
     replayTipBtn: 'Hear Tip Again',
     cameraDenied: 'Camera access was denied or unavailable. Please upload a photo below.',
-    analyzing: 'Checking photo...',
+    analyzing: 'Reviewing photo quality...',
+    lightingLabel: 'Lighting',
+    sharpnessLabel: 'Focus',
+    framingLabel: 'Framing',
+    localTips: {
+      good: 'Great lighting and clear focus — ready to use!',
+      too_dark: 'Too dark. Move near a window or turn on more light.',
+      too_bright: 'Too much glare. Tilt slightly away from direct light.',
+      blurry: 'Slightly blurry. Hold steady and tap to focus.',
+      low_contrast: 'Place the product on a plain contrasting background.',
+      framing: 'Center the product so it is clearly visible in the frame.',
+    },
   },
   ta: {
     heading: 'புகைப்பட வழிகாட்டி',
     subheading: 'பொருளை கேமராவில் காட்டுங்கள். நான் குரல் மூலம் வழிகாட்டுவேன்.',
     startingCamera: 'கேமரா திறக்கிறது...',
-    perfectBadge: 'மிக அருமை, புகைப்படம் எடுக்கவும்!',
+    perfectBadge: 'மிக அருமை, படம் தயார்!',
     coachingBadge: 'நேரடி வழிகாட்டி',
     captureBtn: 'புகைப்படம் எடு',
     uploadBtn: 'படத்தை பதிவேற்றவும்',
     skipBtn: 'தவிர்',
     usePhotoBtn: 'இந்தப் படத்தைப் பயன்படுத்து',
     retakeBtn: 'மீண்டும் எடு',
+    recheckBtn: 'மீண்டும் சரிபார்',
     replayTipBtn: 'மீண்டும் கேள்',
     cameraDenied: 'கேமரா அனுமதி இல்லை. கீழே படத்தை பதிவேற்றவும்.',
-    analyzing: 'பரிசோதிக்கிறது...',
+    analyzing: 'படத்தின் தரத்தை பரிசோதிக்கிறது...',
+    lightingLabel: 'வெளிச்சம்',
+    sharpnessLabel: 'தெளிவு',
+    framingLabel: 'அமைப்பு',
+    localTips: {
+      good: 'படம் மிக அருமையாக உள்ளது, இதைப் பயன்படுத்தலாம்!',
+      too_dark: 'வெளிச்சம் குறைவாக உள்ளது. நல்ல வெளிச்சத்தில் படம் எடுக்கவும்.',
+      too_bright: 'வெளிச்சம் அதிகமாக உள்ளது. நேரடி வெளிச்சத்தை குறைக்கவும்.',
+      blurry: 'படம் மங்கலாக உள்ளது. போனை அசைக்காமல் பிடித்து எடுக்கவும்.',
+      low_contrast: 'பொருளை எளிய பின்னணியில் வைக்கவும்.',
+      framing: 'பொருளை கேமராவின் நடுவில் வைக்கவும்.',
+    },
   },
   hi: {
     heading: 'फोटो कोच',
     subheading: 'कैमरा अपने उत्पाद की ओर रखें। मैं बोलकर मदद करूँगी।',
     startingCamera: 'कैमरा खुल रहा है...',
-    perfectBadge: 'बहुत बढ़िया, फोटो ले लें!',
+    perfectBadge: 'बहुत बढ़िया, फोटो तैयार है!',
     coachingBadge: 'लाइव फोटो कोच',
-    captureBtn: 'फोटो लें',
+    captureBtn: 'फोटो लें और जांचें',
     uploadBtn: 'फोटो अपलोड करें',
     skipBtn: 'आगे बढ़ें (Skip)',
     usePhotoBtn: 'यह फोटो इस्तेमाल करें',
     retakeBtn: 'दोबारा लें',
+    recheckBtn: 'फिर से जांचें',
     replayTipBtn: 'सुझाव फिर से सुनें',
     cameraDenied: 'कैमरा उपलब्ध नहीं है। कृपया नीचे फोटो अपलोड करें।',
     analyzing: 'फोटो की जाँच हो रही है...',
+    lightingLabel: 'रोशनी',
+    sharpnessLabel: 'साफ़/फ़ोकस',
+    framingLabel: 'फ़्रेमिंग',
+    localTips: {
+      good: 'फोटो बहुत अच्छी और साफ है, इसे इस्तेमाल करें!',
+      too_dark: 'रोशनी कम है। खिड़की के पास या अच्छी रोशनी में फोटो लें।',
+      too_bright: 'रोशनी बहुत तेज है। सीधी चमक से थोड़ा हटकर फोटो लें।',
+      blurry: 'फोटो धुंधली है। फोन को स्थिर पकड़कर फोटो लें।',
+      low_contrast: 'उत्पाद के पीछे सादा बैकग्राउंड रखें।',
+      framing: 'उत्पाद को कैमरे के बीच में रखें।',
+    },
   },
   te: {
     heading: 'ఫోటో కోచ్',
     subheading: 'కెమెరాను మీ ఉత్పత్తి వైపు ఉంచండి. నేను వాయిస్ ద్వారా సూచనలు ఇస్తాను.',
     startingCamera: 'కెమెరా తెరుచుకుంటోంది...',
-    perfectBadge: 'చాలా బాగుంది, ఫోటో తీయండి!',
+    perfectBadge: 'చాలా బాగుంది, ఫోటో సిద్ధం!',
     coachingBadge: 'లైవ్ ఫోటో కోచ్',
-    captureBtn: 'ఫోటో తీయండి',
+    captureBtn: 'ఫోటో తీసి పరిశీలించండి',
     uploadBtn: 'ఫోటో అప్‌లోడ్ చేయండి',
     skipBtn: 'దాటవేయి (Skip)',
     usePhotoBtn: 'ఈ ఫోటోను ఉపయోగించండి',
     retakeBtn: 'మళ్ళీ తీయండి',
+    recheckBtn: 'మళ్ళీ తనిఖీ చేయండి',
     replayTipBtn: 'సూచన మళ్ళీ వినండి',
     cameraDenied: 'కెమెరా అందుబాటులో లేదు. దయచేసి ఫోటోను అప్‌లోడ్ చేయండి.',
-    analyzing: 'ఫోటోను పరిశీలిస్తోంది...',
+    analyzing: 'ఫోటో నాణ్యతను పరిశీలిస్తోంది...',
+    lightingLabel: 'వెలుతురు',
+    sharpnessLabel: 'స్పష్టత',
+    framingLabel: 'ఫ్రేమింగ్',
+    localTips: {
+      good: 'ఫోటో చాలా బాగుంది, దీనిని ఉపయోగించవచ్చు!',
+      too_dark: 'వెలుతురు తక్కువగా ఉంది. మంచి లైటింగ్‌లో తీయండి.',
+      too_bright: 'వెలుతురు ఎక్కువగా ఉంది. నేరుగా పడే మెరుపును తగ్గించండి.',
+      blurry: 'ఫోటో మసకగా ఉంది. ఫోన్‌ను కదలకుండా పట్టుకుని తీయండి.',
+      low_contrast: 'సాధారణ బ్యాక్‌గ్రౌండ్‌లో ఉత్పత్తిని ఉంచండి.',
+      framing: 'ఉత్పత్తిని కెమెరా మధ్యలో ఉంచండి.',
+    },
   },
 };
+
+/**
+ * Fast client-side canvas quality analysis (<5ms) for instant, deterministic
+ * lighting, sharpness, and framing checks.
+ */
+function analyzeCanvasMetrics(sourceCanvas, lang = 'en') {
+  const t = UI_TEXT[lang] || UI_TEXT.en;
+  try {
+    const sampleSize = 96;
+    const tmp = document.createElement('canvas');
+    tmp.width = sampleSize;
+    tmp.height = sampleSize;
+    const ctx = tmp.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(sourceCanvas, 0, 0, sampleSize, sampleSize);
+    const { data } = ctx.getImageData(0, 0, sampleSize, sampleSize);
+
+    const lum = new Float32Array(sampleSize * sampleSize);
+    let sum = 0;
+    for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+      const l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      lum[p] = l;
+      sum += l;
+    }
+
+    const totalPixels = lum.length;
+    const brightness = sum / totalPixels;
+
+    let varSum = 0;
+    for (let p = 0; p < totalPixels; p++) {
+      const diff = lum[p] - brightness;
+      varSum += diff * diff;
+    }
+    const contrast = Math.sqrt(varSum / totalPixels);
+
+    // Edge gradient sharpness & center vs outer subject ratio
+    let gradSum = 0;
+    let gradCount = 0;
+    let centerGradSum = 0;
+    let centerGradCount = 0;
+
+    const minC = Math.floor(sampleSize * 0.2);
+    const maxC = Math.ceil(sampleSize * 0.8);
+
+    for (let y = 1; y < sampleSize - 1; y++) {
+      for (let x = 1; x < sampleSize - 1; x++) {
+        const idx = y * sampleSize + x;
+        const gx = Math.abs(lum[idx + 1] - lum[idx - 1]);
+        const gy = Math.abs(lum[idx + sampleSize] - lum[idx - sampleSize]);
+        const g = (gx + gy) * 0.5;
+        gradSum += g;
+        gradCount++;
+        if (x >= minC && x <= maxC && y >= minC && y <= maxC) {
+          centerGradSum += g;
+          centerGradCount++;
+        }
+      }
+    }
+
+    const sharpness = gradCount > 0 ? gradSum / gradCount : 15;
+    const centerSharpness = centerGradCount > 0 ? centerGradSum / centerGradCount : sharpness;
+    const centerScore = sharpness > 0 ? centerSharpness / sharpness : 1;
+
+    const checks = {
+      lighting: 'ok',
+      sharpness: 'ok',
+      framing: 'ok',
+    };
+    const issues = [];
+    let primaryKey = null;
+
+    if (brightness < 55) {
+      checks.lighting = 'bad';
+      issues.push('Low lighting');
+      primaryKey = 'too_dark';
+    } else if (brightness > 235) {
+      checks.lighting = 'bad';
+      issues.push('Overexposed / glare');
+      primaryKey = 'too_bright';
+    }
+
+    if (sharpness < 7) {
+      checks.sharpness = 'bad';
+      issues.push('Slightly blurry');
+      if (!primaryKey) primaryKey = 'blurry';
+    }
+
+    if (contrast < 18) {
+      checks.framing = 'bad';
+      issues.push('Low contrast background');
+      if (!primaryKey) primaryKey = 'low_contrast';
+    } else if (centerScore < 0.55) {
+      checks.framing = 'warn';
+      issues.push('Center product in frame');
+      if (!primaryKey) primaryKey = 'framing';
+    }
+
+    const isGood = issues.length === 0;
+    const tip = isGood ? t.localTips.good : t.localTips[primaryKey] || t.localTips.too_dark;
+
+    return {
+      brightness: Number(brightness.toFixed(1)),
+      contrast: Number(contrast.toFixed(1)),
+      sharpness: Number(sharpness.toFixed(1)),
+      centerScore: Number(centerScore.toFixed(2)),
+      checks,
+      issues,
+      isGood,
+      tip,
+    };
+  } catch (e) {
+    return null;
+  }
+}
 
 function pickBestVoice(language = 'en') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
@@ -97,34 +258,67 @@ function pickBestVoice(language = 'en') {
   return matching[0];
 }
 
-function speakWithFallback(text, language = 'en') {
-  if (!text) return;
+const COACHING_SPEECH_GAP_MS = 8000; // 8 seconds gap between completed voice comment and next comment (5-10s)
+
+async function speakWithFallback(text, language = 'en') {
+  if (!text) return { spoken: false, reason: 'empty' };
   try {
     if (typeof speakLib?.speak === 'function') {
-      speakLib.speak(text, language);
-      return;
+      return await speakLib.speak(text, language);
     }
   } catch (e) {
     // Fallback to browser speechSynthesis below
   }
 
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      const targetLocale = LOCALE_MAP[language] || 'en-IN';
-      utterance.lang = targetLocale;
-      utterance.rate = 0.95;
-      const match = pickBestVoice(language);
-      if (match) {
-        utterance.voice = match;
-        utterance.lang = match.lang;
+    return new Promise((resolve) => {
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const targetLocale = LOCALE_MAP[language] || 'en-IN';
+        utterance.lang = targetLocale;
+        utterance.rate = 0.95;
+        const match = pickBestVoice(language);
+        if (match) {
+          utterance.voice = match;
+          utterance.lang = match.lang;
+        }
+
+        let settled = false;
+        let watchdog = null;
+        let resumeTicker = null;
+
+        const settle = (result) => {
+          if (settled) return;
+          settled = true;
+          if (watchdog) clearTimeout(watchdog);
+          if (resumeTicker) clearInterval(resumeTicker);
+          utterance.onend = null;
+          utterance.onerror = null;
+          resolve(result);
+        };
+
+        const maxDuration = Math.max(4000, Math.min(20000, text.length * 150 + 3000));
+        watchdog = setTimeout(() => settle({ spoken: true, reason: 'timeout' }), maxDuration);
+
+        resumeTicker = setInterval(() => {
+          try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          } catch {
+            // Ignore
+          }
+        }, 1500);
+
+        utterance.onend = () => settle({ spoken: true });
+        utterance.onerror = (err) => settle({ spoken: false, reason: err?.error || 'error' });
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        resolve({ spoken: false, reason: 'error' });
       }
-      window.speechSynthesis.speak(utterance);
-    } catch (err) {
-      // Ignore TTS autoplay errors
-    }
+    });
   }
+  return { spoken: false, reason: 'unsupported' };
 }
 
 function stopSpeakingWithFallback() {
@@ -159,16 +353,57 @@ export default function PhotoCoach() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const inFlightRef = useRef(false);
+  const abortControllerRef = useRef(null);
+  const requestSeqRef = useRef(0);
   const lastSpokenTipRef = useRef('');
+  const lastMetricsRef = useRef(null);
   const fileInputRef = useRef(null);
+  const isSpeakingRef = useRef(false);
+  const speechEndTimeRef = useRef(0);
+
+  const isVoiceActive = useCallback(() => {
+    if (isSpeakingRef.current) return true;
+    if (typeof speakLib?.isSpeaking === 'function' && speakLib.isSpeaking()) return true;
+    if (typeof window !== 'undefined' && window.speechSynthesis?.speaking) return true;
+    return false;
+  }, []);
+
+  const speakCoachingTip = useCallback(
+    async (text, language) => {
+      if (!text) return;
+      try {
+        isSpeakingRef.current = true;
+        await speakWithFallback(text, language);
+      } catch {
+        // Ignore speech failure
+      } finally {
+        isSpeakingRef.current = false;
+        speechEndTimeRef.current = Date.now();
+      }
+    },
+    []
+  );
 
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState(false);
   const [tip, setTip] = useState('');
   const [isGood, setIsGood] = useState(false);
   const [issues, setIssues] = useState([]);
+  const [checks, setChecks] = useState({
+    lighting: 'ok',
+    sharpness: 'ok',
+    framing: 'ok',
+  });
   const [isChecking, setIsChecking] = useState(false);
   const [capturedImage, setCapturedImage] = useState(photoUrl || null);
+
+  const abortPendingRequest = useCallback(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    inFlightRef.current = false;
+  }, []);
 
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
@@ -217,34 +452,62 @@ export default function PhotoCoach() {
       startCamera();
     }
     return () => {
+      abortPendingRequest();
       stopCamera();
       stopSpeakingWithFallback();
     };
-  }, [capturedImage, startCamera, stopCamera]);
+  }, [capturedImage, startCamera, stopCamera, abortPendingRequest]);
 
-  const extractDownscaledFrame = useCallback((maxDim = 640, quality = 0.6) => {
-    const video = videoRef.current;
-    if (!video || !video.videoWidth || !video.videoHeight) return null;
+  const extractFrameWithMetrics = useCallback(
+    (maxDim = 640, quality = 0.65) => {
+      const video = videoRef.current;
+      if (!video || !video.videoWidth || !video.videoHeight) return null;
 
-    const vw = video.videoWidth;
-    const vh = video.videoHeight;
-    const scale = Math.min(1, maxDim / Math.max(vw, vh));
-    const width = Math.round(vw * scale);
-    const height = Math.round(vh * scale);
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const scale = Math.min(1, maxDim / Math.max(vw, vh));
+      const width = Math.round(vw * scale);
+      const height = Math.round(vh * scale);
 
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(video, 0, 0, width, height);
-    return canvas.toDataURL('image/jpeg', quality);
-  }, []);
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const metrics = analyzeCanvasMetrics(canvas, lang);
+      return { dataUrl, metrics };
+    },
+    [lang]
+  );
 
   const requestPhotoTip = useCallback(
-    async (imageBase64) => {
-      if (!imageBase64 || inFlightRef.current) return;
+    async (imageBase64, clientMetrics = null, { force = false } = {}) => {
+      if (!imageBase64) return;
+      if (inFlightRef.current && !force) return;
+
+      if (force) {
+        abortPendingRequest();
+      }
+
+      const seq = ++requestSeqRef.current;
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
       inFlightRef.current = true;
       setIsChecking(true);
+
+      // Apply instant local check feedback right away so UI feels responsive
+      if (clientMetrics) {
+        lastMetricsRef.current = clientMetrics;
+        if (clientMetrics.checks) {
+          setChecks(clientMetrics.checks);
+        }
+        if (force) {
+          setIsGood(Boolean(clientMetrics.isGood));
+          setIssues(Array.isArray(clientMetrics.issues) ? clientMetrics.issues : []);
+          if (clientMetrics.tip) setTip(clientMetrics.tip);
+        }
+      }
 
       try {
         const res = await fetch('/api/photo/tip', {
@@ -254,64 +517,151 @@ export default function PhotoCoach() {
             imageBase64,
             language: lang,
             productName,
+            clientMetrics: clientMetrics
+              ? {
+                  brightness: clientMetrics.brightness,
+                  contrast: clientMetrics.contrast,
+                  sharpness: clientMetrics.sharpness,
+                  centerScore: clientMetrics.centerScore,
+                }
+              : null,
           }),
+          signal: controller.signal,
         });
 
+        if (seq !== requestSeqRef.current) return;
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (seq !== requestSeqRef.current) return;
 
         const nextTip = typeof data?.tip === 'string' ? data.tip.trim() : '';
         const nextIsGood = Boolean(data?.isGood);
         const nextIssues = Array.isArray(data?.issues) ? data.issues : [];
+        const nextChecks =
+          data?.checks && typeof data.checks === 'object'
+            ? data.checks
+            : nextIsGood
+              ? { lighting: 'ok', sharpness: 'ok', framing: 'ok' }
+              : clientMetrics?.checks || { lighting: 'warn', sharpness: 'ok', framing: 'ok' };
 
         setIsGood(nextIsGood);
         setIssues(nextIssues);
+        setChecks(nextChecks);
 
         if (nextTip) {
           setTip(nextTip);
-          // Do not repeat the exact same tip twice in a row by voice
-          if (nextTip !== lastSpokenTipRef.current) {
+          const timeSinceSpeech = Date.now() - speechEndTimeRef.current;
+          const outsideCooldown = speechEndTimeRef.current === 0 || timeSinceSpeech >= COACHING_SPEECH_GAP_MS;
+          const shouldSpeak = force || (nextTip !== lastSpokenTipRef.current && !isVoiceActive() && outsideCooldown);
+
+          if (shouldSpeak) {
             lastSpokenTipRef.current = nextTip;
-            speakWithFallback(nextTip, lang);
+            await speakCoachingTip(nextTip, lang);
           }
         }
       } catch (err) {
-        // Keep previous tip on transient error so camera UX stays smooth
+        if (err?.name === 'AbortError' || seq !== requestSeqRef.current) return;
+        // Fall back to deterministic client metrics so review never stalls or fails
+        if (clientMetrics) {
+          setIsGood(Boolean(clientMetrics.isGood));
+          setIssues(Array.isArray(clientMetrics.issues) ? clientMetrics.issues : []);
+          if (clientMetrics.checks) setChecks(clientMetrics.checks);
+          if (clientMetrics.tip) {
+            setTip(clientMetrics.tip);
+            const timeSinceSpeech = Date.now() - speechEndTimeRef.current;
+            const outsideCooldown = speechEndTimeRef.current === 0 || timeSinceSpeech >= COACHING_SPEECH_GAP_MS;
+            const shouldSpeak = force || (clientMetrics.tip !== lastSpokenTipRef.current && !isVoiceActive() && outsideCooldown);
+
+            if (shouldSpeak) {
+              lastSpokenTipRef.current = clientMetrics.tip;
+              await speakCoachingTip(clientMetrics.tip, lang);
+            }
+          }
+        }
       } finally {
-        inFlightRef.current = false;
-        setIsChecking(false);
+        if (seq === requestSeqRef.current) {
+          inFlightRef.current = false;
+          setIsChecking(false);
+        }
       }
     },
-    [lang, productName]
+    [abortPendingRequest, isVoiceActive, lang, productName, speakCoachingTip]
   );
 
-  // Every 3 seconds (and not while a request is in flight) capture downscaled frame & POST
+  // Live camera coaching: let voice complete current sentence, then wait 5-10s gap before next comment
   useEffect(() => {
     if (!cameraReady || capturedImage) return;
 
-    // Trigger an initial check shortly after camera stabilizes
-    const initialTimer = setTimeout(() => {
-      const frame = extractDownscaledFrame(640, 0.6);
-      if (frame) requestPhotoTip(frame);
-    }, 800);
+    let timer = null;
+    let isCancelled = false;
 
-    const interval = setInterval(() => {
-      if (inFlightRef.current) return;
-      const frame = extractDownscaledFrame(640, 0.6);
-      if (frame) requestPhotoTip(frame);
-    }, 3000);
+    const scheduleNext = (delayMs) => {
+      if (isCancelled) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(runCoachingCycle, delayMs);
+    };
+
+    const runCoachingCycle = async () => {
+      if (isCancelled || !cameraReady || capturedImage) return;
+
+      // 1. If voice is currently speaking, do NOT interrupt; let current sentence complete
+      if (isVoiceActive()) {
+        scheduleNext(1000);
+        return;
+      }
+
+      // 2. If within the 5-10s gap after speech finished, wait out remaining gap
+      const elapsedSinceSpeech = Date.now() - speechEndTimeRef.current;
+      if (speechEndTimeRef.current > 0 && elapsedSinceSpeech < COACHING_SPEECH_GAP_MS) {
+        const remainingGap = Math.max(1000, COACHING_SPEECH_GAP_MS - elapsedSinceSpeech);
+        // While waiting in the gap, smoothly update visual checklist pills without speaking
+        const fastFrame = extractFrameWithMetrics(640, 0.65);
+        if (fastFrame?.metrics?.checks) {
+          setChecks(fastFrame.metrics.checks);
+        }
+        scheduleNext(remainingGap);
+        return;
+      }
+
+      // 3. Gap has passed: analyze frame and give the next comment if needed
+      if (!inFlightRef.current) {
+        const extracted = extractFrameWithMetrics(640, 0.65);
+        if (extracted) {
+          await requestPhotoTip(extracted.dataUrl, extracted.metrics);
+        }
+      }
+
+      // 4. Schedule next check cycle
+      scheduleNext(1500);
+    };
+
+    // Initial check 1 second after camera is ready
+    timer = setTimeout(runCoachingCycle, 1000);
 
     return () => {
-      clearTimeout(initialTimer);
-      clearInterval(interval);
+      isCancelled = true;
+      if (timer) clearTimeout(timer);
     };
-  }, [cameraReady, capturedImage, extractDownscaledFrame, requestPhotoTip]);
+  }, [cameraReady, capturedImage, extractFrameWithMetrics, isVoiceActive, requestPhotoTip]);
+
+  const handleReplayTip = async () => {
+    if (!tip) return;
+    stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
+    await speakCoachingTip(tip, lang);
+  };
 
   const handleCapture = () => {
-    const fullFrame = extractDownscaledFrame(1280, 0.85);
-    if (fullFrame) {
+    abortPendingRequest();
+    stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
+    const extracted = extractFrameWithMetrics(1280, 0.85);
+    if (extracted?.dataUrl) {
       stopCamera();
-      setCapturedImage(fullFrame);
+      setCapturedImage(extracted.dataUrl);
+      requestPhotoTip(extracted.dataUrl, extracted.metrics, { force: true });
     } else if (fileInputRef.current) {
       fileInputRef.current.click();
     }
@@ -320,6 +670,11 @@ export default function PhotoCoach() {
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    abortPendingRequest();
+    stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
 
     const reader = new FileReader();
     reader.onload = () => {
@@ -333,17 +688,41 @@ export default function PhotoCoach() {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        const metrics = analyzeCanvasMetrics(canvas, lang);
         stopCamera();
         setCapturedImage(dataUrl);
-        requestPhotoTip(dataUrl);
+        requestPhotoTip(dataUrl, metrics, { force: true });
       };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  const handleRecheckCaptured = () => {
+    if (!capturedImage) return;
+    abortPendingRequest();
+    stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width || 640;
+      canvas.height = img.height || 480;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const metrics = analyzeCanvasMetrics(canvas, lang);
+      requestPhotoTip(capturedImage, metrics, { force: true });
+    };
+    img.src = capturedImage;
   };
 
   const handleUsePhoto = () => {
+    abortPendingRequest();
     stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
     setPhotoUrl(capturedImage);
     if (productCard && typeof setProductCard === 'function') {
       setProductCard({
@@ -355,20 +734,49 @@ export default function PhotoCoach() {
   };
 
   const handleRetake = () => {
+    abortPendingRequest();
+    stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
     lastSpokenTipRef.current = '';
     setCapturedImage(null);
     setIsGood(false);
+    setIssues([]);
     setTip('');
   };
 
   const handleSkip = () => {
+    abortPendingRequest();
     stopCamera();
     stopSpeakingWithFallback();
+    isSpeakingRef.current = false;
+    speechEndTimeRef.current = 0;
     setStep('listing');
   };
 
+  const renderCheckPill = (label, status) => {
+    const isOk = status === 'ok';
+    const isBad = status === 'bad';
+    return (
+      <div
+        className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border ${
+          isGood
+            ? 'bg-white/20 text-white border-white/40'
+            : isOk
+              ? 'bg-green-50 text-[#2E7D32] border-green-300'
+              : isBad
+                ? 'bg-red-50 text-red-700 border-red-300'
+                : 'bg-white text-amber-800 border-amber-300'
+        }`}
+      >
+        <span>{isOk ? '✓' : isBad ? '✕' : '!'}</span>
+        <span>{label}</span>
+      </div>
+    );
+  };
+
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-4 text-[18px] text-gray-900">
+    <div className="w-full max-w-md mx-auto p-4 space-y-4 text-[16px] text-gray-900">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -384,7 +792,7 @@ export default function PhotoCoach() {
         </button>
       </div>
 
-      {/* Spoken Tip Banner */}
+      {/* Spoken Tip & Quality Review Banner */}
       <div
         role="status"
         aria-live="polite"
@@ -406,7 +814,7 @@ export default function PhotoCoach() {
           {tip && (
             <button
               type="button"
-              onClick={() => speakWithFallback(tip, lang)}
+              onClick={handleReplayTip}
               className={`px-3 py-1.5 rounded-xl text-sm font-bold min-h-[40px] ${
                 isGood
                   ? 'bg-white/20 text-white hover:bg-white/30'
@@ -419,15 +827,22 @@ export default function PhotoCoach() {
         </div>
 
         <p className="text-xl font-bold leading-snug mt-2">
-          {tip || (isChecking ? t.analyzing : t.subheading)}
+          {isChecking && !tip ? t.analyzing : tip || t.subheading}
         </p>
 
+        {/* 3-Point Quality Checklist (Lighting, Focus, Framing) */}
+        <div className="grid grid-cols-3 gap-2 mt-3">
+          {renderCheckPill(t.lightingLabel, checks.lighting)}
+          {renderCheckPill(t.sharpnessLabel, checks.sharpness)}
+          {renderCheckPill(t.framingLabel, checks.framing)}
+        </div>
+
         {issues.length > 0 && !isGood && (
-          <div className="flex flex-wrap gap-2 mt-2">
+          <div className="flex flex-wrap gap-2 mt-2.5">
             {issues.map((issue, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-0.5 rounded-lg bg-white/80 text-gray-800 text-sm font-medium border border-[#F4B400]"
+                className="px-2.5 py-0.5 rounded-lg bg-white/90 text-gray-800 text-sm font-semibold border border-[#F4B400]"
               >
                 {issue}
               </span>
@@ -449,6 +864,10 @@ export default function PhotoCoach() {
                   autoPlay
                   className="w-full h-full object-cover"
                 />
+                {/* Center Framing Guide Overlay */}
+                {cameraReady && (
+                  <div className="pointer-events-none absolute inset-6 border-2 border-dashed border-white/50 rounded-xl" />
+                )}
                 {!cameraReady && (
                   <div className="absolute inset-0 flex items-center justify-center bg-black/60 text-white font-semibold p-4 text-center">
                     {t.startingCamera}
@@ -502,14 +921,23 @@ export default function PhotoCoach() {
           </div>
         </div>
       ) : (
-        /* Preview Mode */
+        /* Preview & Review Mode */
         <div className="space-y-4">
-          <div className="relative w-full aspect-[4/3] bg-gray-100 rounded-2xl overflow-hidden border-4 border-[#2E7D32] shadow-md">
+          <div
+            className={`relative w-full aspect-[4/3] bg-gray-100 rounded-2xl overflow-hidden border-4 shadow-md ${
+              isGood ? 'border-[#2E7D32]' : 'border-[#F4B400]'
+            }`}
+          >
             <img
               src={capturedImage}
               alt={productName}
               className="w-full h-full object-contain bg-black"
             />
+            {isChecking && (
+              <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 text-white text-sm font-semibold">
+                {t.analyzing}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-3">
@@ -522,14 +950,26 @@ export default function PhotoCoach() {
               <span>{t.usePhotoBtn}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleRetake}
-              className="w-full py-3.5 px-6 rounded-2xl border-2 border-gray-400 bg-white text-gray-800 font-bold text-lg min-h-[54px] flex items-center justify-center gap-2 active:scale-98 transition"
-            >
-              <span>↺</span>
-              <span>{t.retakeBtn}</span>
-            </button>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={handleRecheckCaptured}
+                disabled={isChecking}
+                className="w-full py-3.5 px-4 rounded-2xl border-2 border-[#F4B400] bg-[#FFF8E1] text-gray-900 font-bold text-base min-h-[54px] flex items-center justify-center gap-1.5 active:scale-98 transition disabled:opacity-60"
+              >
+                <span>🔍</span>
+                <span>{t.recheckBtn}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleRetake}
+                className="w-full py-3.5 px-4 rounded-2xl border-2 border-gray-400 bg-white text-gray-800 font-bold text-base min-h-[54px] flex items-center justify-center gap-1.5 active:scale-98 transition"
+              >
+                <span>↺</span>
+                <span>{t.retakeBtn}</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

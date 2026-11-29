@@ -7,13 +7,15 @@ const router = express.Router();
  * Falls back to direct @google/genai usage if server/gemini.js isn't created yet.
  */
 async function callGeminiJSON({ systemInstruction, userParts, schemaHint }) {
+  let geminiModule = null;
   try {
-    const geminiModule = await import('../gemini.js');
-    if (typeof geminiModule.generateJSON === 'function') {
-      return await geminiModule.generateJSON({ systemInstruction, userParts, schemaHint });
-    }
+    geminiModule = await import('../gemini.js');
   } catch (err) {
-    // Fallback to direct SDK call
+    geminiModule = null;
+  }
+
+  if (geminiModule && typeof geminiModule.generateJSON === 'function') {
+    return await geminiModule.generateJSON({ systemInstruction, userParts, schemaHint });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -45,8 +47,9 @@ async function callGeminiJSON({ systemInstruction, userParts, schemaHint }) {
  */
 function buildFallbackListing(productCard, language, marketplace) {
   const name = productCard?.name || 'Homemade Product';
-  const quantity = productCard?.quantity ?? 1;
-  const unit = productCard?.unit || 'pack';
+  const rawQty = Number(productCard?.quantity);
+  const quantity = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
+  const unit = String(productCard?.unit || 'kg').trim() || 'kg';
   const price = Number(productCard?.price) || 80;
   const currency = productCard?.currency || 'INR';
   const category = productCard?.category || 'Homemade Goods';
@@ -93,6 +96,8 @@ function buildFallbackListing(productCard, language, marketplace) {
     title,
     description: descriptionParts.join(' '),
     bullets,
+    quantity,
+    unit,
     price,
     currency,
     category,
@@ -123,13 +128,17 @@ router.post('/', async (req, res) => {
     ? String(reqMarketplace).toLowerCase()
     : 'amazon';
 
+  const rawQty = Number(productCard?.quantity);
+  const parsedQty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
+  const parsedUnit = String(productCard?.unit || 'kg').trim() || 'kg';
+
   const sanitizedCard = {
     id: productCard?.id || 'p1',
     language,
     name: productCard?.name || 'Homemade ragi flour',
     category: productCard?.category || 'Grains & Flour',
-    quantity: productCard?.quantity ?? 1,
-    unit: productCard?.unit || 'kg',
+    quantity: parsedQty,
+    unit: parsedUnit,
     price: Number(productCard?.price) || 80,
     currency: productCard?.currency || 'INR',
     ingredients: Array.isArray(productCard?.ingredients) ? productCard.ingredients : [],
@@ -207,6 +216,8 @@ Return valid JSON only with these keys:
         Array.isArray(generated?.bullets) && generated.bullets.length > 0
           ? generated.bullets.map((b) => String(b).trim()).filter(Boolean)
           : fallback.bullets,
+      quantity: sanitizedCard.quantity,
+      unit: sanitizedCard.unit,
       price: sanitizedCard.price,
       currency: sanitizedCard.currency,
       category:

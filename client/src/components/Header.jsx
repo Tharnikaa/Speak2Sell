@@ -13,7 +13,7 @@ export default function Header({ onOpenWelcome, onInstall }) {
   const [showLangMenu, setShowLangMenu] = useState(false);
 
   return (
-    <header className="bg-white border-b-2 border-amber-100 px-4 py-3 sticky top-0 z-30 shadow-xs">
+    <header className="bg-white border-b-2 border-amber-100 px-4 py-3 shrink-0 z-30 shadow-xs">
       <div className="max-w-md mx-auto flex items-center justify-between gap-2">
         {/* Logo and Brand */}
         <div className="flex items-center gap-2.5">

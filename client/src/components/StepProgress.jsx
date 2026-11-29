@@ -14,7 +14,7 @@ export default function StepProgress() {
   const currentIndex = STEPS.findIndex((s) => s.id === step);
 
   return (
-    <nav aria-label="Progress" className="w-full max-w-md mx-auto px-4 pt-3 pb-1">
+    <nav aria-label="Progress" className="w-full max-w-md mx-auto px-4 pt-3 pb-1 shrink-0">
       <div className="grid grid-cols-4 gap-1.5 p-1.5 bg-white rounded-2xl border-2 border-amber-100 shadow-xs">
         {STEPS.map((s, index) => {
           const isActive = step === s.id;

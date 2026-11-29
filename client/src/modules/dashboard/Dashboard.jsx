@@ -459,7 +459,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-gray-900 text-[18px]">
+    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-gray-900 text-[16px]">
       {/* Header */}
       <div className="flex items-start justify-between gap-2 border-b border-gray-200 pb-3">
         <div>

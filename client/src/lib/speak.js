@@ -363,6 +363,15 @@ export function stopSpeaking() {
   }
 }
 
+export function isSpeaking() {
+  if (!hasSpeechAPI()) return false;
+  try {
+    return Boolean(activeUtterance || window.speechSynthesis.speaking || window.speechSynthesis.pending);
+  } catch {
+    return false;
+  }
+}
+
 export function primeSpeech() {
   if (!hasSpeechAPI()) return false;
   try {
@@ -473,9 +482,14 @@ function speakChunk(chunk, langTag, voice, token) {
       activeUtterance = utterance;
 
       let done = false;
+      let watchdogTimer = null;
+      let resumeInterval = null;
+
       const settle = (result) => {
         if (done) return;
         done = true;
+        if (watchdogTimer) clearTimeout(watchdogTimer);
+        if (resumeInterval) clearInterval(resumeInterval);
         if (activeUtterance === utterance) {
           activeUtterance = null;
         }
@@ -483,6 +497,21 @@ function speakChunk(chunk, langTag, voice, token) {
         utterance.onerror = null;
         resolve(result);
       };
+
+      // Watchdog timeout to prevent speech hanging if browser onend fails
+      const maxMs = Math.max(4000, Math.min(20000, chunk.length * 150 + 3000));
+      watchdogTimer = setTimeout(() => {
+        settle({ spoken: true, reason: 'timeout' });
+      }, maxMs);
+
+      // Chrome speech pause-prevention ticker
+      resumeInterval = setInterval(() => {
+        try {
+          if (synth.paused) synth.resume();
+        } catch {
+          // Ignore
+        }
+      }, 1500);
 
       utterance.onend = () => {
         if (token !== activeToken) {
