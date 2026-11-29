@@ -72,6 +72,31 @@ const UI_TEXT = {
   },
 };
 
+function pickBestVoice(language = 'en') {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const targetLocale = (LOCALE_MAP[language] || 'en-IN').toLowerCase();
+  const langPrefix = language.toLowerCase();
+
+  const matching = voices.filter((v) => {
+    const vLang = (v.lang || '').toLowerCase().replace('_', '-');
+    return vLang === targetLocale || vLang.startsWith(`${langPrefix}-`) || vLang === langPrefix;
+  });
+  if (matching.length === 0) return null;
+
+  const score = (v) => {
+    const name = (v.name || '').toLowerCase();
+    let s = 0;
+    if (name.includes('natural')) s += 100;
+    if (name.includes('online')) s += 80;
+    if (name.includes('google')) s += 70;
+    if ((v.lang || '').toLowerCase().replace('_', '-') === targetLocale) s += 20;
+    return s;
+  };
+  matching.sort((a, b) => score(b) - score(a));
+  return matching[0];
+}
+
 function speakWithFallback(text, language = 'en') {
   if (!text) return;
   try {
@@ -89,11 +114,12 @@ function speakWithFallback(text, language = 'en') {
       const utterance = new SpeechSynthesisUtterance(text);
       const targetLocale = LOCALE_MAP[language] || 'en-IN';
       utterance.lang = targetLocale;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const match =
-        voices.find((v) => v.lang.toLowerCase() === targetLocale.toLowerCase()) ||
-        voices.find((v) => v.lang.toLowerCase().startsWith(language.toLowerCase()));
-      if (match) utterance.voice = match;
+      utterance.rate = 0.95;
+      const match = pickBestVoice(language);
+      if (match) {
+        utterance.voice = match;
+        utterance.lang = match.lang;
+      }
       window.speechSynthesis.speak(utterance);
     } catch (err) {
       // Ignore TTS autoplay errors

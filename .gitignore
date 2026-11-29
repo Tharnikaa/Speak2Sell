@@ -1,4 +1,15 @@
-node_modules
-dist
+
+# Environment secrets
 .env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+dist/
+
+# Operating system files
 .DS_Store
+
+# Temporary local verification files
+.module1-scratch/
