@@ -21,7 +21,7 @@ const STRINGS = {
       'வணக்கம்! உங்கள் பொருளை விற்பனைக்கு சேர்க்க நான் உதவுகிறேன். முதலில் உங்கள் பொருளின் பெயரைச் சொல்லுங்கள்.',
     tapToStart: 'தொடங்க தட்டவும்',
     summaryTitle: 'பொருள் விவரம்',
-    doneOfSix: '{n} / 6 முடிந்தது',
+    doneOfSix: '{n} / 5 முடிந்தது',
     confirmedBadge: 'உறுதி செய்யப்பட்டது',
     fields: {
       name: 'பொருள் பெயர்',
@@ -72,7 +72,7 @@ const STRINGS = {
       'नमस्ते! मैं आपके उत्पाद की जानकारी जोड़ने में मदद करूंगी। सबसे पहले अपने उत्पाद का नाम बताइए।',
     tapToStart: 'शुरू करने के लिए दबाएं',
     summaryTitle: 'उत्पाद विवरण',
-    doneOfSix: '{n} / 6 पूरा',
+    doneOfSix: '{n} / 5 पूरा',
     confirmedBadge: 'पक्का हो गया',
     fields: {
       name: 'उत्पाद का नाम',
@@ -123,7 +123,7 @@ const STRINGS = {
       'నమస్కారం! మీ ఉత్పత్తి వివరాలు జోడించడంలో నేను సహాయం చేస్తాను. ముందుగా మీ ఉత్పత్తి పేరు చెప్పండి.',
     tapToStart: 'ప్రారంభించడానికి నొక్కండి',
     summaryTitle: 'ఉత్పత్తి వివరాలు',
-    doneOfSix: '{n} / 6 పూర్తయింది',
+    doneOfSix: '{n} / 5 పూర్తయింది',
     confirmedBadge: 'నిర్ధారించబడింది',
     fields: {
       name: 'ఉత్పత్తి పేరు',
@@ -174,7 +174,7 @@ const STRINGS = {
       'Namaste! I will help you list your product for sale. First, please tell me your product name.',
     tapToStart: 'Tap to start',
     summaryTitle: 'Product Details',
-    doneOfSix: '{n} of 6 done',
+    doneOfSix: '{n} of 5 done',
     confirmedBadge: 'Confirmed',
     fields: {
       name: 'Product name',
@@ -262,8 +262,7 @@ function isCardComplete(card) {
 function countCompletedFields(card) {
   let count = 0;
   if (card.name) count++;
-  if (card.quantity > 0) count++;
-  if (card.unit) count++;
+  if (card.quantity > 0 && card.unit) count++;
   if (card.price > 0) count++;
   if (card.ingredients.length > 0) count++;
   if (card.location) count++;
@@ -483,14 +482,8 @@ function MessageBubble({ message, strings, copiedId, onCopy, onRetry, onReplayTr
   }
 
   return (
-    <div className="flex justify-start items-end gap-2">
-      <div
-        aria-hidden="true"
-        className="w-10 h-10 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shrink-0 font-bold text-lg"
-      >
-        S
-      </div>
-      <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-white border-l-4 border-l-[#2E7D32] border border-gray-200 px-4 py-3 text-lg text-gray-900 shadow-sm">
+    <div className="flex justify-start">
+      <div className="w-full rounded-2xl rounded-bl-sm bg-white border-l-4 border-l-[#2E7D32] border border-gray-200 px-4 py-3 text-lg text-gray-900 shadow-sm">
         <span className="sr-only">{strings.assistantLabel}: </span>
         <p className="whitespace-pre-wrap break-words">{message.text}</p>
       </div>
@@ -1064,20 +1057,14 @@ function VoiceChat() {
           aria-live="polite"
           className="flex-1 min-h-[220px] max-h-[45vh] overflow-y-auto rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 space-y-3 shadow-inner"
         >
-          <div className="flex justify-start items-end gap-2">
-            <div
-              aria-hidden="true"
-              className="w-10 h-10 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shrink-0 font-bold text-lg"
-            >
-              S
-            </div>
-            <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-white border-l-4 border-l-[#2E7D32] border border-gray-200 px-4 py-3 text-lg text-gray-900 shadow-sm space-y-3">
+          <div className="flex justify-start">
+            <div className="w-full rounded-2xl rounded-bl-sm bg-white border-l-4 border-l-[#2E7D32] border border-gray-200 px-4 py-3 text-lg text-gray-900 shadow-sm space-y-3">
               <p>{strings.greeting}</p>
               {!hasStarted && messages.length === 0 && (
                 <button
                   type="button"
                   onClick={handleTapStart}
-                  className="min-h-[56px] w-full sm:w-auto px-6 py-3 rounded-xl bg-[#2E7D32] text-white text-lg font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
+                  className="min-h-[52px] w-full px-6 py-3 rounded-xl bg-[#2E7D32] text-white text-lg font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40"
                 >
                   🔊 {strings.tapToStart}
                 </button>
@@ -1100,12 +1087,6 @@ function VoiceChat() {
 
           {uiStatus === 'thinking' && (
             <div className="flex justify-start items-center gap-2">
-              <div
-                aria-hidden="true"
-                className="w-10 h-10 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shrink-0 font-bold text-lg"
-              >
-                S
-              </div>
               <div className="rounded-2xl bg-gray-100 px-4 py-3 text-lg font-medium text-gray-700 flex items-center gap-2">
                 <span className="inline-flex gap-1" aria-hidden="true">
                   <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />

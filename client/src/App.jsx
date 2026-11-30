@@ -6,6 +6,7 @@ import WelcomeScreen from './components/WelcomeScreen.jsx';
 import VoicePlaceholder from './components/VoicePlaceholder.jsx';
 import Dashboard from './modules/dashboard/Dashboard.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { SHARED_UI_TEXT, getUiLang } from './lib/i18n.js';
 
 // Person 2 modules (guaranteed present in repo)
 import PhotoCoach from './modules/photo/PhotoCoach.jsx';
@@ -82,6 +83,8 @@ export default function App() {
     }
   };
 
+  const t = SHARED_UI_TEXT[getUiLang(language)];
+
   const handleBack = () => {
     if (step === 'photo') setStep('voice');
     else if (step === 'listing') setStep('photo');
@@ -89,7 +92,7 @@ export default function App() {
   };
 
   const handleStartNew = () => {
-    if (window.confirm('Start a new product? Current details will be cleared.')) {
+    if (window.confirm(t.confirmStartNew)) {
       resetProduct();
     }
   };
@@ -107,7 +110,7 @@ export default function App() {
 
         {/* Top Header */}
         <div className="shrink-0">
-          <Header onOpenWelcome={() => setShowWelcomeModal(true)} onInstall={installPrompt ? handleInstallClick : null} />
+          <Header onOpenWelcome={() => setShowWelcomeModal(true)} />
         </div>
 
         {/* Offline Warning Banner */}
@@ -118,7 +121,7 @@ export default function App() {
           >
             <span className="flex items-center gap-1.5">
               <span>📡</span>
-              <span>You are offline. Cached screens are available, but AI features require internet.</span>
+              <span>{t.offlineBanner}</span>
             </span>
           </div>
         )}
@@ -126,24 +129,7 @@ export default function App() {
         {/* PWA Installed Success Toast */}
         {showInstalledToast && (
           <div className="shrink-0 bg-[#2E7D32] text-white px-4 py-2 text-xs font-bold text-center z-30 shadow-xs">
-            ✓ Speak_2_Sell installed successfully!
-          </div>
-        )}
-
-        {/* PWA Install Banner (if prompt available) */}
-        {installPrompt && (
-          <div className="shrink-0 bg-[#FFF8E1] border-b-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">📲</span>
-              <span className="text-xs font-bold text-gray-800">Install Speak_2_Sell as an App</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleInstallClick}
-              className="px-3 py-1 rounded-lg bg-[#2E7D32] text-white font-bold text-xs shadow-xs active:scale-95 transition"
-            >
-              Install
-            </button>
+            {t.installedToast}
           </div>
         )}
 
@@ -152,14 +138,14 @@ export default function App() {
           <div className="shrink-0 bg-[#FFF8E1] border-b border-[#F4B400] px-4 py-1.5 flex items-center justify-between text-xs font-bold text-gray-800">
             <span className="flex items-center gap-1.5">
               <span>🌾</span>
-              <span>Demo Mode: Homemade Ragi Flour</span>
+              <span>{t.demoBanner}</span>
             </span>
             <button
               type="button"
               onClick={resetProduct}
               className="text-[#2E7D32] hover:underline uppercase text-[11px] font-extrabold"
             >
-              Exit Demo
+              {t.exitDemo}
             </button>
           </div>
         )}
@@ -171,7 +157,7 @@ export default function App() {
 
         {/* Main Step Content Area wrapped in Error Boundary with internal scroll */}
         <main className="flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain">
-          <ErrorBoundary key={step} onReset={() => setStep('voice')}>
+          <ErrorBoundary key={step} language={language} onReset={() => setStep('voice')}>
             {showWelcomeModal ? (
               <WelcomeScreen onContinue={() => setShowWelcomeModal(false)} />
             ) : (
@@ -185,6 +171,23 @@ export default function App() {
           </ErrorBoundary>
         </main>
 
+        {/* PWA Install Banner at Bottom (if prompt available) */}
+        {installPrompt && (
+          <div className="shrink-0 bg-[#FFF8E1] border-t-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">📲</span>
+              <span className="text-xs font-bold text-gray-800">{t.installBannerText}</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              className="px-3 py-1 rounded-lg bg-[#2E7D32] text-white font-bold text-xs shadow-xs active:scale-95 transition"
+            >
+              {t.install}
+            </button>
+          </div>
+        )}
+
         {/* Persistent Bottom Navigation & Controls */}
         {!showWelcomeModal && (
           <footer className="shrink-0 bg-white/95 backdrop-blur-xs border-t-2 border-amber-100 px-4 py-3 z-20 shadow-md">
@@ -197,7 +200,7 @@ export default function App() {
                   className="px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-gray-700 font-bold text-base min-h-[48px] flex items-center gap-1.5 active:scale-95 transition"
                 >
                   <span>←</span>
-                  <span>Back</span>
+                  <span>{t.back}</span>
                 </button>
               ) : (
                 <button
@@ -206,13 +209,13 @@ export default function App() {
                   className="px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-[#FAF7F2] text-gray-700 font-bold text-sm min-h-[48px] flex items-center gap-1.5 active:scale-95 transition"
                 >
                   <span>🌐</span>
-                  <span>Language</span>
+                  <span>{t.languageBtn}</span>
                 </button>
               )}
 
               {/* Step indicator pill */}
               <div className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                Step: <span className="text-[#2E7D32] font-black">{step}</span>
+                {t.stepPrefix} <span className="text-[#2E7D32] font-black">{t.steps[step] || step}</span>
               </div>
 
               {/* Start New Product Button */}
@@ -222,7 +225,7 @@ export default function App() {
                 className="px-3.5 py-2.5 rounded-xl border-2 border-[#F4B400] bg-[#FFF8E1] text-gray-900 font-bold text-sm min-h-[48px] flex items-center gap-1 active:scale-95 transition"
               >
                 <span>✨</span>
-                <span>New</span>
+                <span>{t.newBtn}</span>
               </button>
             </div>
           </footer>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp, VALID_LANGUAGES } from '../context/AppState.jsx';
+import { SHARED_UI_TEXT, getUiLang } from '../lib/i18n.js';
 
 const LANGUAGE_LABELS = {
   ta: { native: 'தமிழ்', label: 'Tamil' },
@@ -8,9 +9,10 @@ const LANGUAGE_LABELS = {
   en: { native: 'English', label: 'English' },
 };
 
-export default function Header({ onOpenWelcome, onInstall }) {
-  const { language, setLanguage, isDemoMode, loadDemoProduct, resetProduct } = useApp();
+export default function Header({ onOpenWelcome }) {
+  const { language, setLanguage, isDemoMode } = useApp();
   const [showLangMenu, setShowLangMenu] = useState(false);
+  const t = SHARED_UI_TEXT[getUiLang(language)];
 
   return (
     <header className="bg-white border-b-2 border-amber-100 px-4 py-3 shrink-0 z-30 shadow-xs">
@@ -27,42 +29,28 @@ export default function Header({ onOpenWelcome, onInstall }) {
               </h1>
               {isDemoMode && (
                 <span className="px-2 py-0.5 rounded-md bg-[#FFF8E1] border border-[#F4B400] text-gray-900 text-[11px] font-extrabold uppercase tracking-wide">
-                  Demo
+                  {t.demo}
                 </span>
               )}
             </div>
             <p className="text-[12px] font-medium text-gray-600 truncate max-w-[170px]">
-              Voice-First Selling Assistant
+              {t.appTagline}
             </p>
           </div>
         </div>
 
-        {/* Right side controls: Language pill & Demo quick-toggle */}
+        {/* Right side controls: Language pill & Help */}
         <div className="flex items-center gap-1.5">
-          {/* PWA Install Button if available */}
-          {onInstall && (
-            <button
-              type="button"
-              onClick={onInstall}
-              title="Install App"
-              aria-label="Install App"
-              className="px-2.5 py-1.5 rounded-xl border-2 border-[#2E7D32] bg-green-50 text-[#2E7D32] text-xs font-bold min-h-[40px] flex items-center gap-1 active:scale-95 transition"
-            >
-              <span>📲</span>
-              <span className="hidden xs:inline">Install</span>
-            </button>
-          )}
-
           {/* Language Selector Dropdown / Pill */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setShowLangMenu((v) => !v)}
-              aria-label="Change language"
+              aria-label={t.changeLanguageAria}
               className="flex items-center gap-1 px-3 py-1.5 rounded-xl border-2 border-gray-200 bg-[#FAF7F2] text-gray-800 text-sm font-bold min-h-[40px] hover:border-[#F4B400] transition active:scale-95"
             >
               <span>🌐</span>
-              <span>{LANGUAGE_LABELS[language]?.native || 'Language'}</span>
+              <span>{LANGUAGE_LABELS[language]?.native || t.languageBtn}</span>
               <span className="text-xs text-gray-600">▼</span>
             </button>
 
@@ -74,7 +62,7 @@ export default function Header({ onOpenWelcome, onInstall }) {
                 />
                 <div className="absolute right-0 mt-1.5 w-44 rounded-2xl bg-white border-2 border-[#F4B400] shadow-xl z-50 overflow-hidden py-1">
                   <div className="px-3 py-1.5 border-b border-gray-100 text-xs font-bold uppercase text-gray-600">
-                    Choose Language
+                    {t.chooseLanguage}
                   </div>
                   {VALID_LANGUAGES.map((langKey) => {
                     const active = language === langKey;
@@ -109,8 +97,8 @@ export default function Header({ onOpenWelcome, onInstall }) {
             <button
               type="button"
               onClick={onOpenWelcome}
-              aria-label="Help & Intro"
-              title="Help & Language Intro"
+              aria-label={t.helpTitle}
+              title={t.helpTitle}
               className="w-10 h-10 rounded-xl border-2 border-gray-200 bg-white flex items-center justify-center text-gray-700 hover:border-[#2E7D32] hover:text-[#2E7D32] text-sm font-bold active:scale-95 transition"
             >
               ℹ️

@@ -41,12 +41,35 @@ const FALLBACK_TIPS = {
   },
 };
 
-const ISSUE_LABELS = {
-  too_dark: 'Low lighting',
-  too_bright: 'Overexposed / glare',
-  blurry: 'Slightly blurry',
-  low_contrast: 'Low contrast background',
-  framing: 'Center product in frame',
+const ISSUE_LABELS_BY_LANG = {
+  en: {
+    too_dark: 'Low lighting',
+    too_bright: 'Overexposed / glare',
+    blurry: 'Slightly blurry',
+    low_contrast: 'Low contrast background',
+    framing: 'Center product in frame',
+  },
+  ta: {
+    too_dark: 'வெளிச்சம் குறைவு',
+    too_bright: 'அதிக வெளிச்சம் / பளபளப்பு',
+    blurry: 'சற்று மங்கலாக உள்ளது',
+    low_contrast: 'பின்னணி தெளிவில்லை',
+    framing: 'பொருளை நடுவில் வைக்கவும்',
+  },
+  hi: {
+    too_dark: 'कम रोशनी',
+    too_bright: 'तेज़ चमक / ग्लेयर',
+    blurry: 'हल्का धुंधला',
+    low_contrast: 'कम कंट्रास्ट बैकग्राउंड',
+    framing: 'उत्पाद को बीच में रखें',
+  },
+  te: {
+    too_dark: 'తక్కువ వెలుతురు',
+    too_bright: 'ఎక్కువ మెరుపు',
+    blurry: 'కొంచెం మసకగా ఉంది',
+    low_contrast: 'బ్యాక్‌గ్రౌండ్ స్పష్టంగా లేదు',
+    framing: 'ఉత్పత్తిని మధ్యలో ఉంచండి',
+  },
 };
 
 /**
@@ -55,11 +78,12 @@ const ISSUE_LABELS = {
  */
 function buildDeterministicReview(clientMetrics, lang = 'en') {
   const tips = FALLBACK_TIPS[lang] || FALLBACK_TIPS.en;
+  const issueLabels = ISSUE_LABELS_BY_LANG[lang] || ISSUE_LABELS_BY_LANG.en;
   if (!clientMetrics || typeof clientMetrics !== 'object') {
     return {
       tip: tips.retry,
       isGood: false,
-      issues: ['lighting'],
+      issues: [issueLabels.too_dark],
       checks: { lighting: 'warn', sharpness: 'ok', framing: 'ok' },
     };
   }
@@ -80,27 +104,27 @@ function buildDeterministicReview(clientMetrics, lang = 'en') {
   let primaryKey = null;
 
   if (brightness < 55) {
-    issues.push(ISSUE_LABELS.too_dark);
+    issues.push(issueLabels.too_dark);
     checks.lighting = 'bad';
     primaryKey = 'too_dark';
   } else if (brightness > 235) {
-    issues.push(ISSUE_LABELS.too_bright);
+    issues.push(issueLabels.too_bright);
     checks.lighting = 'bad';
     primaryKey = 'too_bright';
   }
 
   if (sharpness < 7) {
-    issues.push(ISSUE_LABELS.blurry);
+    issues.push(issueLabels.blurry);
     checks.sharpness = 'bad';
     if (!primaryKey) primaryKey = 'blurry';
   }
 
   if (contrast < 18) {
-    issues.push(ISSUE_LABELS.low_contrast);
+    issues.push(issueLabels.low_contrast);
     checks.framing = 'bad';
     if (!primaryKey) primaryKey = 'low_contrast';
   } else if (centerScore < 0.55) {
-    issues.push(ISSUE_LABELS.framing);
+    issues.push(issueLabels.framing);
     checks.framing = 'warn';
     if (!primaryKey) primaryKey = 'framing';
   }

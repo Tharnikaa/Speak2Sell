@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppState.jsx';
+import { SHARED_UI_TEXT, getUiLang } from '../lib/i18n.js';
 
 const LANGUAGES = [
   {
@@ -36,6 +37,8 @@ export default function WelcomeScreen({ onContinue }) {
   const { language, setLanguage, loadDemoProduct, setHasSeenWelcome } = useApp();
 
   const currentLang = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
+  const t = SHARED_UI_TEXT[getUiLang(language)];
+  const w = t.welcome;
 
   const handleSelectLanguage = (code) => {
     setLanguage(code);
@@ -62,7 +65,7 @@ export default function WelcomeScreen({ onContinue }) {
 
         <div className="space-y-1">
           <span className="inline-block px-3 py-1 rounded-full bg-[#2E7D32] text-white text-xs font-bold uppercase tracking-wider">
-            Voice-First Selling
+            {w.badge}
           </span>
           <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
             Speak<span className="text-[#2E7D32]">_2_</span><span className="text-[#F4B400]">Sell</span>
@@ -74,7 +77,7 @@ export default function WelcomeScreen({ onContinue }) {
         </p>
 
         <p className="text-sm text-gray-600">
-          Designed for women home-producers, farmers, and SHG members. Simply speak what you make — we'll create your photos and listings.
+          {w.description}
         </p>
       </div>
 
@@ -82,10 +85,10 @@ export default function WelcomeScreen({ onContinue }) {
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-lg font-extrabold text-gray-900">
-            Choose Your Language / மொழியைத் தேர்ந்தெடுக்கவும்
+            {w.chooseLangHeading}
           </h3>
           <span className="text-xs font-bold text-[#2E7D32] bg-green-50 px-2 py-1 rounded-md border border-green-200">
-            4 Languages
+            {w.langCount}
           </span>
         </div>
 
@@ -128,20 +131,20 @@ export default function WelcomeScreen({ onContinue }) {
           className="w-full py-4 px-6 rounded-2xl bg-[#2E7D32] text-white font-extrabold text-xl shadow-md min-h-[62px] flex items-center justify-center gap-2 hover:bg-[#256628] active:scale-98 transition"
         >
           <span>🎙️</span>
-          <span>Start with Voice</span>
+          <span>{w.startWithVoice}</span>
         </button>
 
         {/* Demo Mode Quick Access */}
         <div className="p-4 rounded-2xl bg-white border-2 border-dashed border-[#F4B400] flex items-center justify-between gap-3 shadow-xs">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-gray-900 text-sm">Demo Mode (Quick Review)</span>
+              <span className="font-bold text-gray-900 text-sm">{w.demoTitle}</span>
               <span className="px-2 py-0.5 rounded-full bg-[#FFF8E1] border border-[#F4B400] text-gray-900 text-[10px] font-extrabold uppercase">
-                Demo
+                {t.demo}
               </span>
             </div>
             <p className="text-xs text-gray-600">
-              Loads pre-filled "Homemade ragi flour" to test Photo Coach & Listing immediately.
+              {w.demoDesc}
             </p>
           </div>
           <button
@@ -149,7 +152,7 @@ export default function WelcomeScreen({ onContinue }) {
             onClick={handleStartDemo}
             className="px-3.5 py-2.5 rounded-xl bg-[#F4B400] text-gray-900 font-bold text-sm min-h-[46px] shrink-0 active:scale-95 transition shadow-xs"
           >
-            Run Demo
+            {w.runDemo}
           </button>
         </div>
       </div>

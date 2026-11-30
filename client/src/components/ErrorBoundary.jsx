@@ -1,4 +1,5 @@
 import React from 'react';
+import { SHARED_UI_TEXT, getUiLang } from '../lib/i18n.js';
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -23,6 +24,7 @@ export default class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      const t = SHARED_UI_TEXT[getUiLang(this.props.language)].errorBoundary;
       return (
         <div className="w-full max-w-md mx-auto p-5 my-6 rounded-3xl bg-amber-50 border-2 border-red-300 text-gray-900 space-y-4 shadow-sm text-center">
           <div className="w-12 h-12 mx-auto rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl">
@@ -30,11 +32,11 @@ export default class ErrorBoundary extends React.Component {
           </div>
 
           <h3 className="text-xl font-bold text-gray-900">
-            Something went wrong here
+            {t.heading}
           </h3>
 
           <p className="text-sm text-gray-700">
-            Don't worry! Your product data is safe. You can reload this step or return to the main screen.
+            {t.body}
           </p>
 
           <div className="flex gap-2 pt-2">
@@ -43,7 +45,7 @@ export default class ErrorBoundary extends React.Component {
               onClick={this.handleReset}
               className="flex-1 py-3 px-4 rounded-xl bg-[#2E7D32] text-white font-bold text-base min-h-[48px] active:scale-95 transition"
             >
-              Try Again
+              {t.tryAgain}
             </button>
             <button
               type="button"
@@ -53,7 +55,7 @@ export default class ErrorBoundary extends React.Component {
               }}
               className="flex-1 py-3 px-4 rounded-xl border-2 border-gray-300 bg-white text-gray-800 font-bold text-base min-h-[48px] active:scale-95 transition"
             >
-              Reload App
+              {t.reloadApp}
             </button>
           </div>
         </div>

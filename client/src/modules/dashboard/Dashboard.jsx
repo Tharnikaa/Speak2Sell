@@ -64,6 +64,23 @@ const UI_TEXT = {
     viewsLabel: 'Views',
     ordersLabel: 'Orders',
     revenueLabel: 'Revenue',
+    productsCount: '5 Products',
+    totalPrefix: 'Total:',
+    answerLabel: 'Answer',
+    listenBtn: '🔊 Listen',
+    quickQuestions: [
+      'Which product is selling best?',
+      'Which product has the most views?',
+      'Which product needs improvement?',
+      'What is my total sales revenue?',
+    ],
+    answers: {
+      best: (name, orders, rev) => `🏆 Your best-selling product is ${name} with ${orders} orders and ₹${rev} in revenue!`,
+      mostViewed: (name, views) => `👀 Your most viewed product is ${name} with ${views} total views.`,
+      improve: (name, views, orders, rate) => `⚠️ ${name} has ${views} views but only ${orders} orders (${rate}% conversion). Updating its photo or reducing the price could boost sales!`,
+      revenue: (rev, orders) => `💰 In the last 30 days, you made ₹${rev} across ${orders} total orders!`,
+      fallback: (name, rev) => `You have 5 products listed. Your top seller is ${name} (₹${rev}). Try asking: "Which product is selling best?" or "Which product needs improvement?"`,
+    },
   },
   ta: {
     heading: 'உங்கள் விற்பனை விவரங்கள்',
@@ -89,6 +106,23 @@ const UI_TEXT = {
     viewsLabel: 'பார்வைகள்',
     ordersLabel: 'ஆர்டர்கள்',
     revenueLabel: 'வருவாய்',
+    productsCount: '5 பொருட்கள்',
+    totalPrefix: 'மொத்தம்:',
+    answerLabel: 'பதில்',
+    listenBtn: '🔊 கேள்',
+    quickQuestions: [
+      'எந்தப் பொருள் அதிகம் விற்கிறது?',
+      'எந்தப் பொருளுக்கு அதிக பார்வைகள்?',
+      'எந்தப் பொருளை மேம்படுத்த வேண்டும்?',
+      'மொத்த விற்பனை வருவாய் எவ்வளவு?',
+    ],
+    answers: {
+      best: (name, orders, rev) => `🏆 உங்கள் அதிக விற்பனையாகும் பொருள் ${name} — ${orders} ஆர்டர்கள் மற்றும் ₹${rev} வருவாய்!`,
+      mostViewed: (name, views) => `👀 அதிகம் பார்க்கப்பட்ட பொருள் ${name} — மொத்தம் ${views} பார்வைகள்.`,
+      improve: (name, views, orders, rate) => `⚠️ ${name} பொருளுக்கு ${views} பார்வைகள் வந்தும் ${orders} ஆர்டர்கள் மட்டுமே (${rate}% விகிதம்). படத்தை மேம்படுத்தினால் விற்பனை கூடும்!`,
+      revenue: (rev, orders) => `💰 கடந்த 30 நாட்களில் ${orders} ஆர்டர்கள் மூலம் ₹${rev} வருவாய் ஈட்டியுள்ளீர்கள்!`,
+      fallback: (name, rev) => `உங்களிடம் 5 பொருட்கள் உள்ளன. அதிக விற்பனை: ${name} (₹${rev}). "எந்தப் பொருள் அதிகம் விற்கிறது?" எனக் கேளுங்கள்.`,
+    },
   },
   hi: {
     heading: 'आपकी बिक्री की जानकारी',
@@ -114,6 +148,23 @@ const UI_TEXT = {
     viewsLabel: 'व्यूज',
     ordersLabel: 'ऑर्डर',
     revenueLabel: 'आय',
+    productsCount: '5 उत्पाद',
+    totalPrefix: 'कुल:',
+    answerLabel: 'उत्तर',
+    listenBtn: '🔊 सुनें',
+    quickQuestions: [
+      'कौन सा उत्पाद सबसे ज्यादा बिक रहा है?',
+      'किस उत्पाद को सबसे ज्यादा देखा गया?',
+      'किस उत्पाद में सुधार की ज़रूरत है?',
+      'मेरी कुल बिक्री आय कितनी है?',
+    ],
+    answers: {
+      best: (name, orders, rev) => `🏆 आपका सबसे ज्यादा बिकने वाला उत्पाद ${name} है — ${orders} ऑर्डर और ₹${rev} की आय!`,
+      mostViewed: (name, views) => `👀 सबसे ज्यादा देखा गया उत्पाद ${name} है — कुल ${views} व्यूज।`,
+      improve: (name, views, orders, rate) => `⚠️ ${name} को ${views} व्यूज मिले लेकिन सिर्फ ${orders} ऑर्डर (${rate}% कन्वर्जन)। फोटो बेहतर करने से बिक्री बढ़ सकती है!`,
+      revenue: (rev, orders) => `💰 पिछले 30 दिनों में आपने ${orders} ऑर्डर से ₹${rev} कमाए हैं!`,
+      fallback: (name, rev) => `आपके 5 उत्पाद सूचीबद्ध हैं। सबसे ज्यादा बिकने वाला: ${name} (₹${rev})। ऊपर दिए गए प्रश्न पूछकर देखें।`,
+    },
   },
   te: {
     heading: 'మీ అమ్మకాల సమాచారం',
@@ -139,6 +190,23 @@ const UI_TEXT = {
     viewsLabel: 'వ్యూస్',
     ordersLabel: 'ఆర్డర్లు',
     revenueLabel: 'ఆదాయం',
+    productsCount: '5 ఉత్పత్తులు',
+    totalPrefix: 'మొత్తం:',
+    answerLabel: 'సమాధానం',
+    listenBtn: '🔊 వినండి',
+    quickQuestions: [
+      'ఏ ఉత్పత్తి ఎక్కువగా అమ్ముడవుతోంది?',
+      'ఏ ఉత్పత్తిని ఎక్కువ మంది చూశారు?',
+      'ఏ ఉత్పత్తిని మెరుగుపరచాలి?',
+      'నా మొత్తం అమ్మకాల ఆదాయం ఎంత?',
+    ],
+    answers: {
+      best: (name, orders, rev) => `🏆 మీ అత్యధికంగా అమ్ముడైన ఉత్పత్తి ${name} — ${orders} ఆర్డర్లు మరియు ₹${rev} ఆదాయం!`,
+      mostViewed: (name, views) => `👀 ఎక్కువ మంది చూసిన ఉత్పత్తి ${name} — మొత్తం ${views} వ్యూస్.`,
+      improve: (name, views, orders, rate) => `⚠️ ${name} కు ${views} వ్యూస్ వచ్చినా ${orders} ఆర్డర్లు మాత్రమే (${rate}% కన్వర్షన్). మంచి ఫోటో పెడితే అమ్మకాలు పెరుగుతాయి!`,
+      revenue: (rev, orders) => `💰 గత 30 రోజుల్లో ${orders} ఆర్డర్లతో మీరు ₹${rev} ఆదాయం సంపాదించారు!`,
+      fallback: (name, rev) => `మీరు 5 ఉత్పత్తులు జాబితా చేశారు. అత్యధికంగా అమ్ముడైనది: ${name} (₹${rev}). పై ప్రశ్నలను అడిగి చూడండి.`,
+    },
   },
 };
 
@@ -408,11 +476,14 @@ export default function Dashboard() {
       lower.includes('selling') ||
       lower.includes('top') ||
       lower.includes('விற்பனை') ||
+      lower.includes('அதிகம் விற்கிறது') ||
       lower.includes('बिक्री') ||
-      lower.includes('అమ్మకాలు')
+      lower.includes('बिक रहा') ||
+      lower.includes('అమ్మకాలు') ||
+      lower.includes('అమ్ముడవుతోంది')
     ) {
       const best = summary.bestSeller || products[0];
-      answerText = `🏆 Your best-selling product is ${best.name} with ${best.orders} orders and ₹${best.revenue.toLocaleString('en-IN')} in revenue!`;
+      answerText = t.answers.best(best.name, best.orders, best.revenue.toLocaleString('en-IN'));
     }
     // 2. Most viewed question
     else if (
@@ -420,10 +491,12 @@ export default function Dashboard() {
       lower.includes('popular') ||
       lower.includes('பார்வை') ||
       lower.includes('व्यू') ||
-      lower.includes('చూసిన')
+      lower.includes('देखा') ||
+      lower.includes('చూసిన') ||
+      lower.includes('చూశారు')
     ) {
       const mv = summary.mostViewed || products[0];
-      answerText = `👀 Your most viewed product is ${mv.name} with ${mv.views.toLocaleString('en-IN')} total views.`;
+      answerText = t.answers.mostViewed(mv.name, mv.views.toLocaleString('en-IN'));
     }
     // 3. Needs improvement question
     else if (
@@ -433,10 +506,11 @@ export default function Dashboard() {
       lower.includes('bad') ||
       lower.includes('மேம்படுத்த') ||
       lower.includes('सुधार') ||
-      lower.includes('తక్కువ')
+      lower.includes('తక్కువ') ||
+      lower.includes('మెరుగుపరచాలి')
     ) {
       const imp = summary.needsImprovement || products[products.length - 1];
-      answerText = `⚠️ ${imp.name} has ${imp.views} views but only ${imp.orders} orders (${imp.conversionRate}% conversion). Updating its photo or reducing the price could boost sales!`;
+      answerText = t.answers.improve(imp.name, imp.views, imp.orders, imp.conversionRate);
     }
     // 4. Revenue question
     else if (
@@ -444,14 +518,21 @@ export default function Dashboard() {
       lower.includes('money') ||
       lower.includes('total') ||
       lower.includes('कमाई') ||
+      lower.includes('आय') ||
       lower.includes('வருவாய்') ||
       lower.includes('ఆదాయం')
     ) {
-      answerText = `💰 In the last 30 days, you made ₹${summary.totalRevenue?.toLocaleString('en-IN')} across ${summary.totalOrders} total orders!`;
+      answerText = t.answers.revenue(
+        summary.totalRevenue?.toLocaleString('en-IN'),
+        summary.totalOrders
+      );
     }
     // General fallback
     else {
-      answerText = `You have 5 products listed. Your top seller is ${summary.bestSeller?.name} (₹${summary.bestSeller?.revenue}). Try asking: "Which product is selling best?" or "Which product needs improvement?"`;
+      answerText = t.answers.fallback(
+        summary.bestSeller?.name,
+        summary.bestSeller?.revenue
+      );
     }
 
     setAnswer(answerText);
@@ -596,7 +677,7 @@ export default function Dashboard() {
               <h3 className="text-base font-extrabold text-gray-900">
                 {t.barChartTitle}
               </h3>
-              <span className="text-xs text-gray-500 font-semibold">5 Products</span>
+              <span className="text-xs text-gray-500 font-semibold">{t.productsCount}</span>
             </div>
             <div className="w-full h-56 relative">
               <canvas ref={barChartRef} />
@@ -610,7 +691,7 @@ export default function Dashboard() {
                 {t.lineChartTitle}
               </h3>
               <span className="text-xs font-extrabold text-[#2E7D32]">
-                Total: ₹{data.summary?.totalRevenue?.toLocaleString('en-IN')}
+                {t.totalPrefix} ₹{data.summary?.totalRevenue?.toLocaleString('en-IN')}
               </span>
             </div>
             <div className="w-full h-56 relative">
@@ -653,12 +734,7 @@ export default function Dashboard() {
 
             {/* Quick Question Chips */}
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {[
-                'Which product is selling best?',
-                'Which product has the most views?',
-                'Which product needs improvement?',
-                'What is my total sales revenue?',
-              ].map((chip) => (
+              {t.quickQuestions.map((chip) => (
                 <button
                   key={chip}
                   type="button"
@@ -678,14 +754,14 @@ export default function Dashboard() {
               <div className="p-3.5 rounded-xl bg-green-50 border border-green-200 text-gray-900 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#2E7D32] uppercase">
-                    Answer
+                    {t.answerLabel}
                   </span>
                   <button
                     type="button"
                     onClick={() => speakWithFallback(answer, lang)}
                     className="text-xs font-bold text-[#2E7D32] hover:underline flex items-center gap-1"
                   >
-                    <span>🔊 Listen</span>
+                    <span>{t.listenBtn}</span>
                   </button>
                 </div>
                 <p className="text-base font-semibold text-gray-900 leading-snug">

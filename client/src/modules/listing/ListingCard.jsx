@@ -23,6 +23,201 @@ const LOCALE_MAP = {
   en: 'en-IN',
 };
 
+const LISTING_UI_TEXT = {
+  en: {
+    selectMarketplace: 'Select Marketplace',
+    packWeightLabel: '⚖️ Pack Weight / Quantity',
+    currentPrefix: 'Current:',
+    weightPlaceholder: 'e.g. 500',
+    weightAria: 'Weight or quantity',
+    unitAria: 'Weight unit',
+    updateWeight: 'Update Weight',
+    invalidWeight: 'Please enter a valid weight greater than 0.',
+    updatedWeight: (q, u) => `Updated weight to ${q} ${u}.`,
+    voiceCommandHint: '🎙️ Press your Wispr Flow key & speak a command',
+    commandPlaceholder: "e.g. 'Write a caption in Hindi' or 'Publish on Amazon'",
+    goBtn: 'Go',
+    quickChips: [
+      { label: 'Write a caption in English', cmd: 'Write a caption in English' },
+      { label: 'Translate to Tamil', cmd: 'Translate to Tamil' },
+      { label: 'Make my listing', cmd: 'Make my listing' },
+      { label: 'Publish on Amazon', cmd: 'Publish on Amazon' },
+    ],
+    commandHelp: 'Try saying: "Change weight to 500 g", "Translate to Telugu", or "Publish on Amazon".',
+    confirmPublishPrompt: (m) => `Ready to publish on ${m} (Demo)? Tap Yes or say Yes to confirm.`,
+    confirmPublishModal: (m) => `Confirm simulated publish on ${m} (Demo)?`,
+    yesPublish: 'Yes, Publish (Demo)',
+    cancel: 'Cancel',
+    demoBadge: 'Demo',
+    demoPreview: 'Demo Preview',
+    errorGenerate: 'Could not generate listing. Tap Retry to try again.',
+    retry: 'Retry',
+    copy: 'Copy',
+    copied: '✓ Copied',
+    listen: '🔊 Listen',
+    highlights: 'Highlights',
+    description: 'Description',
+    hashtags: 'Hashtags',
+    instagramCaption: '📸 Instagram Caption',
+    copyCaption: 'Copy Caption',
+    whatsappMessage: '💬 WhatsApp Message',
+    copyMessage: 'Copy Message',
+    publishBtn: (m) => `Publish on ${m} (Demo)`,
+    exportJson: '⬇ Export JSON',
+    exportCsv: '⬇ Export CSV',
+    translating: (l) => `Translating listing to ${l}...`,
+    translated: (l) => `Translated to ${l}.`,
+    generatedIn: (l) => `Generated listing in ${l}.`,
+    writingCaption: (l) => `Writing caption in ${l}...`,
+    updatedCaption: (l) => `Updated caption in ${l}.`,
+    demoPublishNote: 'Demo: simulated publish — listing prepared and ready to publish',
+  },
+  ta: {
+    selectMarketplace: 'விற்பனைத் தளத்தைத் தேர்ந்தெடுக்கவும்',
+    packWeightLabel: '⚖️ பேக் எடை / அளவு',
+    currentPrefix: 'தற்போது:',
+    weightPlaceholder: 'எ.கா. 500',
+    weightAria: 'எடை அல்லது அளவு',
+    unitAria: 'எடை அலகு',
+    updateWeight: 'எடையை மாற்று',
+    invalidWeight: '0-ஐ விட அதிகமான சரியான எடையை உள்ளிடவும்.',
+    updatedWeight: (q, u) => `எடை ${q} ${u} ஆக மாற்றப்பட்டது.`,
+    voiceCommandHint: '🎙️ Wispr Flow விசையை அழுத்தி கட்டளை சொல்லுங்கள்',
+    commandPlaceholder: "எ.கா. 'தமிழில் தலைப்பு எழுது' அல்லது 'Amazon-ல் வெளியிடு'",
+    goBtn: 'சரி',
+    quickChips: [
+      { label: 'தமிழில் தலைப்பு எழுது', cmd: 'Write a caption in Tamil' },
+      { label: 'ஆங்கிலத்தில் மொழிபெயர்', cmd: 'Translate to English' },
+      { label: 'பட்டியலை உருவாக்கு', cmd: 'Make my listing' },
+      { label: 'Amazon-ல் வெளியிடு', cmd: 'Publish on Amazon' },
+    ],
+    commandHelp: '"500 g ஆக மாற்று", "தமிழில் மொழிபெயர்" அல்லது "Amazon-ல் வெளியிடு" என்று சொல்லலாம்.',
+    confirmPublishPrompt: (m) => `${m}-ல் வெளியிடத் தயாரா (மாதிரி)? உறுதிப்படுத்த ஆம் என்பதைத் தட்டவும்.`,
+    confirmPublishModal: (m) => `${m}-ல் மாதிரி வெளியீட்டை உறுதிப்படுத்தவா?`,
+    yesPublish: 'ஆம், வெளியிடு (மாதிரி)',
+    cancel: 'ரத்து செய்',
+    demoBadge: 'மாதிரி',
+    demoPreview: 'மாதிரி முன்னோட்டம்',
+    errorGenerate: 'பட்டியலை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+    retry: 'மீண்டும் முயற்சி',
+    copy: 'நகலெடு',
+    copied: '✓ நகலெடுக்கப்பட்டது',
+    listen: '🔊 கேள்',
+    highlights: 'முக்கிய அம்சங்கள்',
+    description: 'விளக்கம்',
+    hashtags: 'ஹேஷ்டேக்குகள்',
+    instagramCaption: '📸 Instagram தலைப்பு',
+    copyCaption: 'தலைப்பை நகலெடு',
+    whatsappMessage: '💬 WhatsApp செய்தி',
+    copyMessage: 'செய்தியை நகலெடு',
+    publishBtn: (m) => `${m}-ல் வெளியிடு (மாதிரி)`,
+    exportJson: '⬇ JSON ஏற்றுமதி',
+    exportCsv: '⬇ CSV ஏற்றுமதி',
+    translating: (l) => `பட்டியல் ${l} மொழியில் மாற்றப்படுகிறது...`,
+    translated: (l) => `${l} மொழியில் மாற்றப்பட்டது.`,
+    generatedIn: (l) => `${l} மொழியில் பட்டியல் உருவாக்கப்பட்டது.`,
+    writingCaption: (l) => `${l} மொழியில் தலைப்பு எழுதப்படுகிறது...`,
+    updatedCaption: (l) => `${l} மொழியில் தலைப்பு மாற்றப்பட்டது.`,
+    demoPublishNote: 'மாதிரி: வெளியீட்டிற்கு பட்டியல் தயாராக உள்ளது',
+  },
+  hi: {
+    selectMarketplace: 'मार्केटप्लेस चुनें',
+    packWeightLabel: '⚖️ पैक वज़न / मात्रा',
+    currentPrefix: 'वर्तमान:',
+    weightPlaceholder: 'जैसे 500',
+    weightAria: 'वज़न या मात्रा',
+    unitAria: 'वज़न की इकाई',
+    updateWeight: 'वज़न बदलें',
+    invalidWeight: 'कृपया 0 से अधिक सही वज़न दर्ज करें।',
+    updatedWeight: (q, u) => `वज़न ${q} ${u} कर दिया गया।`,
+    voiceCommandHint: '🎙️ Wispr Flow बटन दबाएं और कमांड बोलें',
+    commandPlaceholder: "जैसे 'हिंदी में कैप्शन लिखें' या 'Amazon पर प्रकाशित करें'",
+    goBtn: 'जाएँ',
+    quickChips: [
+      { label: 'हिंदी में कैप्शन लिखें', cmd: 'Write a caption in Hindi' },
+      { label: 'तमिल में अनुवाद करें', cmd: 'Translate to Tamil' },
+      { label: 'मेरी लिस्टिंग बनाएं', cmd: 'Make my listing' },
+      { label: 'Amazon पर प्रकाशित करें', cmd: 'Publish on Amazon' },
+    ],
+    commandHelp: '"500 g करें", "हिंदी में अनुवाद करें" या "Amazon पर प्रकाशित करें" बोलकर देखें।',
+    confirmPublishPrompt: (m) => `क्या ${m} पर प्रकाशित करें (डेमो)? पुष्टि के लिए हाँ दबाएं।`,
+    confirmPublishModal: (m) => `क्या ${m} पर डेमो प्रकाशन की पुष्टि करें?`,
+    yesPublish: 'हाँ, प्रकाशित करें (डेमो)',
+    cancel: 'रद्द करें',
+    demoBadge: 'डेमो',
+    demoPreview: 'डेमो पूर्वावलोकन',
+    errorGenerate: 'लिस्टिंग नहीं बन सकी। पुनः प्रयास करें।',
+    retry: 'पुनः प्रयास करें',
+    copy: 'कॉपी करें',
+    copied: '✓ कॉपी हो गया',
+    listen: '🔊 सुनें',
+    highlights: 'मुख्य बिंदु',
+    description: 'विवरण',
+    hashtags: 'हैशटैग',
+    instagramCaption: '📸 Instagram कैप्शन',
+    copyCaption: 'कैप्शन कॉपी करें',
+    whatsappMessage: '💬 WhatsApp संदेश',
+    copyMessage: 'संदेश कॉपी करें',
+    publishBtn: (m) => `${m} पर प्रकाशित करें (डेमो)`,
+    exportJson: '⬇ JSON निर्यात करें',
+    exportCsv: '⬇ CSV निर्यात करें',
+    translating: (l) => `लिस्टिंग का ${l} में अनुवाद हो रहा है...`,
+    translated: (l) => `${l} में अनुवाद हो गया।`,
+    generatedIn: (l) => `${l} में लिस्टिंग तैयार की गई।`,
+    writingCaption: (l) => `${l} में कैप्शन लिखा जा रहा है...`,
+    updatedCaption: (l) => `${l} में कैप्शन अपडेट हो गया।`,
+    demoPublishNote: 'डेमो: लिस्टिंग प्रकाशन के लिए तैयार है',
+  },
+  te: {
+    selectMarketplace: 'మార్కెట్‌ప్లేస్ ఎంచుకోండి',
+    packWeightLabel: '⚖️ ప్యాక్ బరువు / పరిమాణం',
+    currentPrefix: 'ప్రస్తుతం:',
+    weightPlaceholder: 'ఉదా. 500',
+    weightAria: 'బరువు లేదా పరిమాణం',
+    unitAria: 'బరువు యూనిట్',
+    updateWeight: 'బరువు మార్చండి',
+    invalidWeight: 'దయచేసి 0 కంటే ఎక్కువ సరైన బరువును నమోదు చేయండి.',
+    updatedWeight: (q, u) => `బరువు ${q} ${u}కి మార్చబడింది.`,
+    voiceCommandHint: '🎙️ మీ Wispr Flow కీ నొక్కి ఆదేశం చెప్పండి',
+    commandPlaceholder: "ఉదా. 'తెలుగులో క్యాప్షన్ రాయి' లేదా 'Amazon లో ప్రచురించు'",
+    goBtn: 'సరే',
+    quickChips: [
+      { label: 'తెలుగులో క్యాప్షన్ రాయి', cmd: 'Write a caption in Telugu' },
+      { label: 'ఇంగ్లీష్‌లోకి అనువదించు', cmd: 'Translate to English' },
+      { label: 'నా లిస్టింగ్ తయారు చేయి', cmd: 'Make my listing' },
+      { label: 'Amazon లో ప్రచురించు', cmd: 'Publish on Amazon' },
+    ],
+    commandHelp: '"500 g కి మార్చు", "తెలుగులోకి అనువదించు" లేదా "Amazon లో ప్రచురించు" అని చెప్పండి.',
+    confirmPublishPrompt: (m) => `${m} లో ప్రచురించడానికి సిద్ధమా (డెమో)? నిర్ధారించడానికి అవును నొక్కండి.`,
+    confirmPublishModal: (m) => `${m} లో డెమో ప్రచురణను నిర్ధారించాలా?`,
+    yesPublish: 'అవును, ప్రచురించు (డెమో)',
+    cancel: 'రద్దు చేయి',
+    demoBadge: 'డెమో',
+    demoPreview: 'డెమో ప్రివ్యూ',
+    errorGenerate: 'లిస్టింగ్ రూపొందించలేకపోయాము. మళ్ళీ ప్రయత్నించండి.',
+    retry: 'మళ్ళీ ప్రయత్నించండి',
+    copy: 'కాపీ',
+    copied: '✓ కాపీ అయింది',
+    listen: '🔊 వినండి',
+    highlights: 'ముఖ్యాంశాలు',
+    description: 'వివరణ',
+    hashtags: 'హ్యాష్‌ట్యాగ్‌లు',
+    instagramCaption: '📸 Instagram క్యాప్షన్',
+    copyCaption: 'క్యాప్షన్ కాపీ చేయండి',
+    whatsappMessage: '💬 WhatsApp సందేశం',
+    copyMessage: 'సందేశం కాపీ చేయండి',
+    publishBtn: (m) => `${m} లో ప్రచురించు (డెమో)`,
+    exportJson: '⬇ JSON ఎగుమతి',
+    exportCsv: '⬇ CSV ఎగుమతి',
+    translating: (l) => `లిస్టింగ్ ${l} లోకి అనువదించబడుతోంది...`,
+    translated: (l) => `${l} లోకి అనువదించబడింది.`,
+    generatedIn: (l) => `${l} లో లిస్టింగ్ రూపొందించబడింది.`,
+    writingCaption: (l) => `${l} లో క్యాప్షన్ వ్రాయబడుతోంది...`,
+    updatedCaption: (l) => `${l} లో క్యాప్షన్ నవీకరించబడింది.`,
+    demoPublishNote: 'డెమో: లిస్టింగ్ ప్రచురణకు సిద్ధంగా ఉంది',
+  },
+};
+
 function pickBestVoice(language = 'en') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
@@ -158,6 +353,7 @@ export default function ListingCard() {
   } = appState;
 
   const lang = ['ta', 'hi', 'te', 'en'].includes(language) ? language : 'en';
+  const t = LISTING_UI_TEXT[lang] || LISTING_UI_TEXT.en;
   const effectivePhoto = photoUrl || productCard?.photoUrl || listing?.photoUrl || null;
 
   const activeQuantity = Number(productCard?.quantity ?? listing?.quantity) || 1;
@@ -245,19 +441,19 @@ export default function ListingCard() {
           setPublishBanner('');
         }
       } catch (err) {
-        setError('Could not generate listing. Tap Retry to try again.');
+        setError(t.errorGenerate);
       } finally {
         setLoading(false);
       }
     },
-    [effectivePhoto, lang, listing?.quantity, listing?.unit, marketplace, productCard, setListing]
+    [effectivePhoto, lang, listing?.quantity, listing?.unit, marketplace, productCard, setListing, t.errorGenerate]
   );
 
   const applyWeightChange = useCallback(
     async (rawQty, rawUnit) => {
       const parsedQty = Number(rawQty);
       if (!Number.isFinite(parsedQty) || parsedQty <= 0) {
-        setCommandStatus('Please enter a valid weight greater than 0.');
+        setCommandStatus(t.invalidWeight);
         return;
       }
       const cleanUnit = String(rawUnit || unitInput || 'kg').trim() || 'kg';
@@ -312,7 +508,7 @@ export default function ListingCard() {
       }
 
       await generateListing(marketplace, lang, { quantity: parsedQty, unit: cleanUnit });
-      setCommandStatus(`Updated weight to ${parsedQty} ${cleanUnit}.`);
+      setCommandStatus(t.updatedWeight(parsedQty, cleanUnit));
     },
     [
       activeQuantity,
@@ -323,6 +519,7 @@ export default function ListingCard() {
       marketplace,
       setListing,
       setProductCard,
+      t,
       unitInput,
     ]
   );
@@ -367,7 +564,7 @@ export default function ListingCard() {
   const translateEntireListing = async (targetLang) => {
     if (!listing) return;
     setLoading(true);
-    setCommandStatus(`Translating listing to ${LANG_NAMES[targetLang] || targetLang}...`);
+    setCommandStatus(t.translating(LANG_NAMES[targetLang] || targetLang));
 
     try {
       const [title, description, instagramCaption, whatsappMessage, ...bullets] =
@@ -392,12 +589,12 @@ export default function ListingCard() {
       };
       setListing(updated);
       setLanguage(targetLang);
-      setCommandStatus(`Translated to ${LANG_NAMES[targetLang] || targetLang}.`);
+      setCommandStatus(t.translated(LANG_NAMES[targetLang] || targetLang));
     } catch (err) {
       // Fallback: regenerate listing directly in targetLang via /api/listing
       setLanguage(targetLang);
       await generateListing(marketplace, targetLang);
-      setCommandStatus(`Generated listing in ${LANG_NAMES[targetLang] || targetLang}.`);
+      setCommandStatus(t.generatedIn(LANG_NAMES[targetLang] || targetLang));
     } finally {
       setLoading(false);
     }
@@ -406,7 +603,7 @@ export default function ListingCard() {
   const translateCaptionOnly = async (targetLang) => {
     if (!listing) return;
     setLoading(true);
-    setCommandStatus(`Writing caption in ${LANG_NAMES[targetLang] || targetLang}...`);
+    setCommandStatus(t.writingCaption(LANG_NAMES[targetLang] || targetLang));
     try {
       const [instagramCaption, whatsappMessage] = await Promise.all([
         translateText(listing.instagramCaption, targetLang),
@@ -418,7 +615,7 @@ export default function ListingCard() {
         whatsappMessage,
       };
       setListing(updated);
-      setCommandStatus(`Updated caption in ${LANG_NAMES[targetLang] || targetLang}.`);
+      setCommandStatus(t.updatedCaption(LANG_NAMES[targetLang] || targetLang));
       speakWithFallback(instagramCaption, targetLang);
     } catch (err) {
       await generateListing(marketplace, targetLang);
@@ -439,17 +636,17 @@ export default function ListingCard() {
         body: JSON.stringify({ listing: listingToPublish }),
       });
       const data = await res.json();
-      const bannerMsg = data?.message || 'Demo: simulated publish';
+      const bannerMsg = t.demoPublishNote || data?.message;
       const updated = {
         ...listingToPublish,
         published: true,
-        publishNote: 'Demo: simulated publish',
+        publishNote: t.demoPublishNote,
       };
       setListing(updated);
-      setPublishBanner(`Demo: simulated publish (${ bannerMsg })`);
+      setPublishBanner(bannerMsg);
       speakWithFallback(bannerMsg, lang);
     } catch (err) {
-      setPublishBanner('Demo: simulated publish — listing prepared and ready to publish');
+      setPublishBanner(t.demoPublishNote);
     } finally {
       setLoading(false);
     }
@@ -516,7 +713,7 @@ export default function ListingCard() {
         setMarketplace(targetMarket);
       }
       setConfirmingPublish(true);
-      const confirmPrompt = `Ready to publish on ${targetMarket.toUpperCase()} (Demo)? Tap Yes or say Yes to confirm.`;
+      const confirmPrompt = t.confirmPublishPrompt(targetMarket.toUpperCase());
       setCommandStatus(confirmPrompt);
       speakWithFallback(confirmPrompt, lang);
       return;
@@ -531,9 +728,7 @@ export default function ListingCard() {
       return;
     }
 
-    setCommandStatus(
-      `Try saying: "Change weight to 500 g", "Translate to Telugu", or "Publish on Amazon".`
-    );
+    setCommandStatus(t.commandHelp);
   };
 
   const handleExportJSON = () => {
@@ -605,7 +800,7 @@ export default function ListingCard() {
       {/* Marketplace Selector */}
       <div>
         <label className="block text-sm font-bold uppercase tracking-wide text-gray-600 mb-2">
-          Select Marketplace
+          {t.selectMarketplace}
         </label>
         <div className="grid grid-cols-4 gap-2">
           {MARKETPLACES.map((m) => {
@@ -641,10 +836,10 @@ export default function ListingCard() {
             htmlFor="listing-weight-input"
             className="text-sm font-extrabold uppercase tracking-wide text-[#2E7D32]"
           >
-            ⚖️ Pack Weight / Quantity
+            {t.packWeightLabel}
           </label>
           <span className="text-xs font-bold text-gray-600">
-            Current: {activeQuantity} {activeUnit}
+            {t.currentPrefix} {activeQuantity} {activeUnit}
           </span>
         </div>
 
@@ -656,14 +851,14 @@ export default function ListingCard() {
             min="0.01"
             value={weightInput}
             onChange={(e) => setWeightInput(e.target.value)}
-            placeholder="e.g. 500"
-            aria-label="Weight or quantity"
+            placeholder={t.weightPlaceholder}
+            aria-label={t.weightAria}
             className="w-28 px-3 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-lg font-bold text-gray-900 focus:outline-none focus:border-[#2E7D32]"
           />
           <select
             value={unitInput}
             onChange={(e) => setUnitInput(e.target.value)}
-            aria-label="Weight unit"
+            aria-label={t.unitAria}
             className="px-3 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-lg font-bold text-gray-900 focus:outline-none focus:border-[#2E7D32]"
           >
             {WEIGHT_UNITS.map((u) => (
@@ -677,7 +872,7 @@ export default function ListingCard() {
             disabled={loading}
             className="flex-1 px-4 py-2.5 rounded-xl bg-[#2E7D32] text-white font-bold text-base min-h-[48px] active:scale-95 transition disabled:opacity-50"
           >
-            Update Weight
+            {t.updateWeight}
           </button>
         </div>
 
@@ -712,7 +907,7 @@ export default function ListingCard() {
       >
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-gray-800">
-            🎙️ Press your Wispr Flow key & speak a command
+            {t.voiceCommandHint}
           </span>
         </div>
         <div className="flex gap-2">
@@ -721,35 +916,30 @@ export default function ListingCard() {
             type="text"
             value={commandInput}
             onChange={(e) => setCommandInput(e.target.value)}
-            placeholder="e.g. 'Write a caption in Hindi' or 'Publish on Amazon'"
+            placeholder={t.commandPlaceholder}
             className="flex-1 px-3.5 py-3 rounded-xl border-2 border-gray-300 bg-white text-lg focus:outline-none focus:border-[#2E7D32]"
           />
           <button
             type="submit"
             className="px-5 py-3 rounded-xl bg-[#2E7D32] text-white font-bold text-lg min-h-[52px]"
           >
-            Go
+            {t.goBtn}
           </button>
         </div>
 
         {/* Tap fallback chips */}
         <div className="flex flex-wrap gap-2 pt-1">
-          {[
-            'Write a caption in Hindi',
-            'Translate to Telugu',
-            'Make my listing',
-            'Publish on Amazon',
-          ].map((chip) => (
+          {t.quickChips.map((chip) => (
             <button
-              key={chip}
+              key={chip.label}
               type="button"
               onClick={() => {
-                setCommandInput(chip);
+                setCommandInput(chip.cmd);
                 setTimeout(() => commandInputRef.current?.form?.requestSubmit(), 20);
               }}
               className="px-3 py-1.5 rounded-xl bg-white border border-[#F4B400] text-sm font-semibold text-gray-800 active:scale-95"
             >
-              {chip}
+              {chip.label}
             </button>
           ))}
         </div>
@@ -763,7 +953,7 @@ export default function ListingCard() {
       {confirmingPublish && (
         <div className="p-4 rounded-2xl bg-[#FFF8E1] border-2 border-[#2E7D32] space-y-3 shadow-md">
           <p className="font-bold text-lg text-gray-900">
-            Confirm simulated publish on {marketplace.toUpperCase()} (Demo)?
+            {t.confirmPublishModal(marketplace.toUpperCase())}
           </p>
           <div className="flex gap-3">
             <button
@@ -771,14 +961,14 @@ export default function ListingCard() {
               onClick={() => executePublish(marketplace)}
               className="flex-1 py-3 rounded-xl bg-[#2E7D32] text-white font-bold text-lg min-h-[50px]"
             >
-              Yes, Publish (Demo)
+              {t.yesPublish}
             </button>
             <button
               type="button"
               onClick={() => setConfirmingPublish(false)}
               className="flex-1 py-3 rounded-xl border-2 border-gray-400 bg-white text-gray-800 font-bold text-lg min-h-[50px]"
             >
-              Cancel
+              {t.cancel}
             </button>
           </div>
         </div>
@@ -792,7 +982,7 @@ export default function ListingCard() {
         >
           <span>✓ {publishBanner}</span>
           <span className="px-2.5 py-1 rounded-lg bg-white text-[#2E7D32] text-xs font-extrabold uppercase">
-            Demo
+            {t.demoBadge}
           </span>
         </div>
       )}
@@ -820,7 +1010,7 @@ export default function ListingCard() {
             onClick={() => generateListing(marketplace, lang)}
             className="px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold"
           >
-            Retry
+            {t.retry}
           </button>
         </div>
       )}
@@ -834,7 +1024,7 @@ export default function ListingCard() {
               {listing.marketplace || marketplace} • {listing.category}
             </span>
             <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 font-bold text-xs uppercase border border-gray-300">
-              Demo Preview
+              {t.demoPreview}
             </span>
           </div>
 
@@ -860,7 +1050,7 @@ export default function ListingCard() {
                 onClick={() => handleCopy('title', listing.title)}
                 className="shrink-0 px-3.5 py-2 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[44px]"
               >
-                {copiedKey === 'title' ? '✓ Copied' : 'Copy'}
+                {copiedKey === 'title' ? t.copied : t.copy}
               </button>
             </div>
 
@@ -880,13 +1070,13 @@ export default function ListingCard() {
                 type="button"
                 onClick={() =>
                   speakWithFallback(
-                    `${listing.title}. Weight ${listing.quantity ?? activeQuantity} ${listing.unit || activeUnit}. Price ${listing.price} rupees. ${listing.description}`,
+                    `${listing.title}. ${listing.quantity ?? activeQuantity} ${listing.unit || activeUnit}. ₹${listing.price}. ${listing.description}`,
                     listing.language || lang
                   )
                 }
                 className="px-3.5 py-2 rounded-xl bg-[#FFF8E1] border border-[#F4B400] text-gray-900 font-bold text-sm min-h-[44px]"
               >
-                🔊 Listen
+                {t.listen}
               </button>
             </div>
           </div>
@@ -895,13 +1085,13 @@ export default function ListingCard() {
           {Array.isArray(listing.bullets) && listing.bullets.length > 0 && (
             <div className="space-y-2 border-b pb-4">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-gray-800">Highlights</h4>
+                <h4 className="font-bold text-gray-800">{t.highlights}</h4>
                 <button
                   type="button"
                   onClick={() => handleCopy('bullets', listing.bullets.join('\n• '))}
                   className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
                 >
-                  {copiedKey === 'bullets' ? '✓ Copied' : 'Copy'}
+                  {copiedKey === 'bullets' ? t.copied : t.copy}
                 </button>
               </div>
               <ul className="list-disc list-inside space-y-1.5 text-gray-800">
@@ -917,13 +1107,13 @@ export default function ListingCard() {
           {/* Description */}
           <div className="space-y-2 border-b pb-4">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-gray-800">Description</h4>
+              <h4 className="font-bold text-gray-800">{t.description}</h4>
               <button
                 type="button"
                 onClick={() => handleCopy('description', listing.description)}
                 className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
               >
-                {copiedKey === 'description' ? '✓ Copied' : 'Copy'}
+                {copiedKey === 'description' ? t.copied : t.copy}
               </button>
             </div>
             <p className="text-gray-800 leading-relaxed">{listing.description}</p>
@@ -933,13 +1123,13 @@ export default function ListingCard() {
           {Array.isArray(listing.hashtags) && listing.hashtags.length > 0 && (
             <div className="space-y-2 border-b pb-4">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-gray-800">Hashtags</h4>
+                <h4 className="font-bold text-gray-800">{t.hashtags}</h4>
                 <button
                   type="button"
                   onClick={() => handleCopy('hashtags', listing.hashtags.join(' '))}
                   className="px-3.5 py-1.5 rounded-xl border-2 border-[#2E7D32] text-[#2E7D32] font-bold text-sm min-h-[42px]"
                 >
-                  {copiedKey === 'hashtags' ? '✓ Copied' : 'Copy'}
+                  {copiedKey === 'hashtags' ? t.copied : t.copy}
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -958,13 +1148,13 @@ export default function ListingCard() {
           {/* Instagram Caption */}
           <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-gray-900">📸 Instagram Caption</h4>
+              <h4 className="font-bold text-gray-900">{t.instagramCaption}</h4>
               <button
                 type="button"
                 onClick={() => handleCopy('instagram', listing.instagramCaption)}
                 className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-sm min-h-[42px]"
               >
-                {copiedKey === 'instagram' ? '✓ Copied' : 'Copy Caption'}
+                {copiedKey === 'instagram' ? t.copied : t.copyCaption}
               </button>
             </div>
             <p className="text-gray-800 leading-relaxed">{listing.instagramCaption}</p>
@@ -973,13 +1163,13 @@ export default function ListingCard() {
           {/* WhatsApp Message */}
           <div className="p-3.5 rounded-xl bg-green-50 border border-green-200 space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-[#2E7D32]">💬 WhatsApp Message</h4>
+              <h4 className="font-bold text-[#2E7D32]">{t.whatsappMessage}</h4>
               <button
                 type="button"
                 onClick={() => handleCopy('whatsapp', listing.whatsappMessage)}
                 className="px-3.5 py-1.5 rounded-xl bg-[#2E7D32] text-white font-bold text-sm min-h-[42px]"
               >
-                {copiedKey === 'whatsapp' ? '✓ Copied' : 'Copy Message'}
+                {copiedKey === 'whatsapp' ? t.copied : t.copyMessage}
               </button>
             </div>
             <p className="text-gray-800 leading-relaxed">{listing.whatsappMessage}</p>
@@ -993,7 +1183,7 @@ export default function ListingCard() {
               className="w-full py-4 px-6 rounded-2xl bg-[#F4B400] text-gray-900 font-extrabold text-xl shadow-md min-h-[60px] flex items-center justify-center gap-2 active:scale-98 transition"
             >
               <span>🚀</span>
-              <span>Publish on {marketplace.toUpperCase()} (Demo)</span>
+              <span>{t.publishBtn(marketplace.toUpperCase())}</span>
             </button>
 
             <div className="grid grid-cols-2 gap-3">
@@ -1002,14 +1192,14 @@ export default function ListingCard() {
                 onClick={handleExportJSON}
                 className="py-3.5 px-4 rounded-xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-base min-h-[52px]"
               >
-                ⬇ Export JSON
+                {t.exportJson}
               </button>
               <button
                 type="button"
                 onClick={handleExportCSV}
                 className="py-3.5 px-4 rounded-xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-base min-h-[52px]"
               >
-                ⬇ Export CSV
+                {t.exportCsv}
               </button>
             </div>
           </div>

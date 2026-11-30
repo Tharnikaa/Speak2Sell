@@ -1,15 +1,17 @@
 import React from 'react';
 import { useApp } from '../context/AppState.jsx';
+import { SHARED_UI_TEXT, getUiLang } from '../lib/i18n.js';
 
 const STEPS = [
-  { id: 'voice', label: 'Speak', icon: '🎙️', short: '1' },
-  { id: 'photo', label: 'Photo', icon: '📷', short: '2' },
-  { id: 'listing', label: 'Listing', icon: '📝', short: '3' },
-  { id: 'dashboard', label: 'Insights', icon: '📊', short: '4' },
+  { id: 'voice', icon: '🎙️', short: '1' },
+  { id: 'photo', icon: '📷', short: '2' },
+  { id: 'listing', icon: '📝', short: '3' },
+  { id: 'dashboard', icon: '📊', short: '4' },
 ];
 
 export default function StepProgress() {
-  const { step, setStep, productCard } = useApp();
+  const { step, setStep, language } = useApp();
+  const t = SHARED_UI_TEXT[getUiLang(language)];
 
   const currentIndex = STEPS.findIndex((s) => s.id === step);
 
@@ -37,7 +39,7 @@ export default function StepProgress() {
                 {isCompleted && !isActive ? '✓' : s.icon}
               </span>
               <span className="text-[12px] font-bold tracking-tight text-center leading-tight">
-                {s.label}
+                {t.steps[s.id]}
               </span>
             </button>
           );
