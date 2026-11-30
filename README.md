@@ -187,7 +187,7 @@ flowchart TB
         SW["Service Worker (Cache Shell)"]
     end
 
-    subgraph Server["Backend: Node.js + Express (Port 3000)"]
+    subgraph Server["Backend: Node.js + Express (Port 3001)"]
         EXP["Express Server (server/index.js)"]
         R_CHAT["/api/chat (Person 1)"]
         R_TRANS["/api/translate (Person 1)"]
@@ -200,18 +200,17 @@ flowchart TB
     end
 
     subgraph External["External Cloud & AI Services"]
-        G_AI["Google Gemini 3.5 Flash API"]
+        G_AI["Google Gemini API"]
         MKT["Simulated Marketplaces (Amazon / Flipkart / Meesho)"]
     end
 
     WF -->|Dictates text| VC
     VC -->|POST /api/chat| R_CHAT
-    PC -->|POST /api/photo/coach| R_PHOTO
-    LC -->|POST /api/listing/generate| R_LIST
+    PC -->|POST /api/photo| R_PHOTO
+    LC -->|POST /api/listing| R_LIST
     LC -->|POST /api/translate| R_TRANS
     LC -->|POST /api/publish| R_PUB
-    DB -->|GET /api/insights/summary| R_INS
-    DB -->|POST /api/insights/query| R_INS
+    DB -->|GET /api/insights| R_INS
 
     R_CHAT --> GEM
     R_PHOTO --> GEM
@@ -253,23 +252,23 @@ sequenceDiagram
     
     Seller->>App: Proceeds to Photo Coaching step
     Seller->>App: Captures product image via camera
-    App->>Backend: POST /api/photo/coach { imageBase64, language }
+    App->>Backend: POST /api/photo { imageBase64, language }
     Backend->>Gemini: Multimodal vision evaluation (lighting, angle, focus)
-    Gemini-->>Backend: JSON: { score: "good", tips: "Lighting is clear! Great photo." }
+    Gemini-->>Backend: JSON: { isGood: true, tip: "Lighting is clear! Great photo." }
     Backend-->>App: Display visual badges + speak tips
     
-    Seller->>App: Taps "Generate Listing"
-    App->>Backend: POST /api/listing/generate { productCard, marketplace: "amazon" }
+    Seller->>App: Taps "Listing"
+    App->>Backend: POST /api/listing { productCard, marketplace: "amazon", language }
     Backend->>Gemini: Draft SEO title, bullet points, tags
     Gemini-->>Backend: JSON: Listing copy & social caption
-    Backend-->>App: Display editable ListingCard
+    Backend-->>App: Display ListingCard
     
-    Seller->>App: Taps "Publish to Marketplace"
+    Seller->>App: Taps "Publish"
     App->>Backend: POST /api/publish { listing }
-    Backend-->>App: { ok: true, simulated: true, message: "Listing published!" }
+    Backend-->>App: { ok: true, simulated: true, message: "Demo: listing prepared and ready to publish" }
     
     Seller->>App: Views Sales Dashboard
-    App->>Backend: GET /api/insights/summary
+    App->>Backend: GET /api/insights
     Backend-->>App: 30-day analytics, top seller, AI performance advice
 ```
 
@@ -305,18 +304,27 @@ sequenceDiagram
 <summary><b>📂 Click to collapse / expand the folder tree</b></summary>
 
 ```
-Speak2Shell/
+Speak2Sell/
 ├── client/                     # Frontend React (Vite) Application
 │   ├── public/
 │   │   ├── manifest.webmanifest# PWA installation manifest
 │   │   ├── sw.js               # Service Worker for offline shell caching
-│   │   ├── icon-192.svg        # Standard PWA homescreen icon
-│   │   └── icon-512.svg        # High-res PWA splash icon
+│   │   ├── favicon.svg         # App favicon
+│   │   └── icons/
+│   │       ├── icon-192.png    # Standard PWA homescreen icon
+│   │       ├── icon-512.png    # High-res PWA splash icon
+│   │       └── icon.svg        # Vector PWA icon
 │   ├── src/
+│   │   ├── components/
+│   │   │   ├── ErrorBoundary.jsx  # Localized step error boundary
+│   │   │   ├── Header.jsx         # Top brand bar & language switcher
+│   │   │   ├── StepProgress.jsx   # 4-step localized progress indicator
+│   │   │   └── WelcomeScreen.jsx  # Language picker & demo launcher
 │   │   ├── context/
 │   │   │   └── AppState.jsx    # Centralised application context & state
 │   │   ├── lib/
 │   │   │   ├── api.js          # Client-side API fetch wrappers with fallbacks
+│   │   │   ├── i18n.js         # Shared UI translations (ta, hi, te, en)
 │   │   │   ├── registerServiceWorker.js # PWA service worker registration
 │   │   │   └── speak.js        # Multilingual speech synthesis utility
 │   │   ├── modules/
@@ -328,13 +336,13 @@ Speak2Shell/
 │   │   │   │   └── ListingCard.jsx   # Marketplace listing & caption generator
 │   │   │   └── dashboard/
 │   │   │       └── Dashboard.jsx     # Chart.js analytics & seller voice Q&A
-│   │   ├── App.jsx             # Top-level shell navigation & language switcher
+│   │   ├── App.jsx             # Top-level shell navigation & PWA install banner
 │   │   ├── index.css           # Tailwind CSS directives
 │   │   └── main.jsx            # React root mount point
 │   ├── index.html              # HTML shell entry point
 │   ├── package.json            # Client dependencies
 │   ├── tailwind.config.js      # Custom theme colors and layout rules
-│   └── vite.config.js          # Vite config with /api proxy to localhost:3000
+│   └── vite.config.js          # Vite config with /api proxy to localhost:3001
 │
 ├── server/                     # Backend Node.js + Express API
 │   ├── data/
@@ -388,7 +396,7 @@ Speak_2_Sell natively supports 4 major languages across conversation, photo coac
 
 ## 🔌 API Reference
 
-The backend exposes a unified REST API on port `3000`.
+The backend exposes a unified REST API on port `3001` (or `PORT` from `.env`, defaulting to `3000` if unset).
 
 ### 📑 Summary Table
 
@@ -397,12 +405,10 @@ The backend exposes a unified REST API on port `3000`.
 | `GET` | `/api/health` | System | Health check, server uptime, and demo status |
 | `POST` | `/api/chat` | Person 1 | Conversational entity extraction & spoken response |
 | `POST` | `/api/translate` | Person 1 | Text translation between supported Indic languages |
-| `POST` | `/api/photo/coach` | Person 2 | Multimodal inspection of product photo (Base64) |
-| `POST` | `/api/photo/upload` | Person 2 | Direct photo upload endpoint |
-| `POST` | `/api/listing/generate` | Person 2 | AI copy generation for Amazon, Flipkart, Meesho |
+| `POST` | `/api/photo` | Person 2 | Multimodal inspection of product photo (Base64) |
+| `POST` | `/api/listing` | Person 2 | AI copy generation for Amazon, Flipkart, Meesho, Generic |
 | `POST` | `/api/publish` | Person 2 | Simulated one-tap marketplace publication |
-| `GET` | `/api/insights/summary` | Person 3 | 30-day sales metrics, best-seller, and AI tips |
-| `POST` | `/api/insights/query` | Person 3 | Natural language seller business Q&A |
+| `GET` | `/api/insights` | Person 3 | 30-day sales metrics, best-seller, and AI tips |
 
 ---
 
@@ -446,7 +452,7 @@ The backend exposes a unified REST API on port `3000`.
 </details>
 
 <details>
-<summary><b>2. <code>POST /api/photo/coach</code></b> — Inspects image quality using multimodal vision.</summary>
+<summary><b>2. <code>POST /api/photo</code></b> — Inspects image quality using multimodal vision.</summary>
 
 <br>
 
@@ -475,7 +481,7 @@ The backend exposes a unified REST API on port `3000`.
 </details>
 
 <details>
-<summary><b>3. <code>POST /api/listing/generate</code></b> — Generates formatted marketplace listings and social captions.</summary>
+<summary><b>3. <code>POST /api/listing</code></b> — Generates formatted marketplace listings and social captions.</summary>
 
 <br>
 
@@ -540,7 +546,7 @@ The backend exposes a unified REST API on port `3000`.
 </details>
 
 <details>
-<summary><b>5. <code>GET /api/insights/summary</code></b> — Returns aggregate performance statistics, best-seller analysis, and AI recommendations.</summary>
+<summary><b>5. <code>GET /api/insights</code></b> — Returns aggregate performance statistics, best-seller analysis, and AI recommendations.</summary>
 
 <br>
 
@@ -582,8 +588,8 @@ The backend exposes a unified REST API on port `3000`.
 
 ```bash
 # Clone the repository
-git clone https://github.com/Tharnikaa/speak2sell.git
-cd speak2sell
+git clone https://github.com/Tharnikaa/Speak2Sell.git
+cd Speak2Sell
 
 # Install root & server dependencies
 npm install
@@ -605,8 +611,8 @@ Open `.env` and set your Gemini API key:
 ```env
 # Speak_2_Sell Environment Configuration
 GEMINI_API_KEY=your_actual_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash
-PORT=3000
+GEMINI_MODEL=gemini-2.5-flash
+PORT=3001
 ```
 
 
@@ -620,8 +626,8 @@ npm run dev
 
 | Service | URL | Details |
 | :--- | :--- | :--- |
-| **Frontend** | `http://localhost:5173` | Vite dev server with automatic proxy to `/api` |
-| **Backend** | `http://localhost:3000` | Express server |
+| **Frontend** | `http://localhost:5173` | Vite dev server with automatic proxy to `/api` (`localhost:3001`) |
+| **Backend** | `http://localhost:3001` | Express server |
 
 ### 4️⃣ Running Individual Components
 
@@ -752,7 +758,7 @@ Built with dedication for the **Wispr Flow Hackathon**:
 | Member | Focus Area | Core Responsibilities |
 | :--- | :--- | :--- |
 | **Person 1** | **Conversational Voice & LLM Backend** | • `VoiceChat.jsx` conversational module<br>• `server/gemini.js` shared API wrapper<br>• `/api/chat` conversational entity extraction<br>• `/api/translate` multilingual translation engine |
-| **Person 2** | **Vision Coach & Listing Engine** | • `PhotoCoach.jsx` camera interface & visual guidance<br>• `ListingCard.jsx` marketplace copy generation<br>• `/api/photo/coach` multimodal vision prompt engineering<br>• `/api/listing/generate` & `/api/publish` routes |
+| **Person 2** | **Vision Coach & Listing Engine** | • `PhotoCoach.jsx` camera interface & visual guidance<br>• `ListingCard.jsx` marketplace copy generation<br>• `/api/photo` multimodal vision prompt engineering<br>• `/api/listing` & `/api/publish` routes |
 | **Person 3** | **App Shell, Analytics & System Integration** | • Top-level navigation, theme & mobile PWA setup<br>• Centralised `AppState.jsx` shared context<br>• `Dashboard.jsx` Chart.js visual analytics & voice Q&A<br>• Express server routing, static PWA hosting & demo resilience |
 
 ---
