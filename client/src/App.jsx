@@ -153,44 +153,38 @@ export default function App() {
   };
 
   return (
-    <div className="h-[100dvh] w-full bg-[#E5DDD0] flex justify-center items-center p-0 sm:p-4 overflow-hidden selection:bg-[#F4B400]">
-      {/* Mobile-first App Shell Frame */}
-      <div className="w-full sm:max-w-[430px] h-full sm:h-[94vh] sm:max-h-[896px] bg-[#FAF7F2] sm:rounded-[38px] shadow-2xl flex flex-col overflow-hidden border-0 sm:border-[8px] sm:border-gray-800 relative">
-        {/* Mobile Speaker / Camera Notch (Desktop View) */}
-        <div className="hidden sm:flex justify-center items-center pt-2 pb-1 bg-white shrink-0 z-40 select-none">
-          <div className="w-24 h-3.5 bg-gray-900 rounded-full flex items-center justify-end px-2 gap-1.5 shadow-inner">
-            <div className="w-2 h-2 rounded-full bg-gray-800 border border-gray-700"></div>
-          </div>
-        </div>
+    <div className="h-[100dvh] w-full bg-[#FAF7F2] flex flex-col overflow-hidden selection:bg-[#F4B400]">
+      {/* Top Header */}
+      <div className="shrink-0 bg-white">
+        <Header onOpenWelcome={() => setShowWelcomeModal(true)} />
+      </div>
 
-        {/* Top Header */}
-        <div className="shrink-0">
-          <Header onOpenWelcome={() => setShowWelcomeModal(true)} />
-        </div>
-
-        {/* Offline Warning Banner */}
-        {isOffline && (
-          <div
-            role="status"
-            className="shrink-0 bg-red-600 text-white px-4 py-2 text-xs font-bold flex items-center justify-between shadow-xs z-30"
-          >
+      {/* Offline Warning Banner */}
+      {isOffline && (
+        <div
+          role="status"
+          className="shrink-0 bg-red-600 text-white px-4 py-2 text-xs sm:text-sm font-bold shadow-xs z-30"
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <span>📡</span>
               <span>{t.offline}</span>
             </span>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* PWA Installed Success Toast */}
-        {showInstalledToast && (
-          <div className="shrink-0 bg-[#2E7D32] text-white px-4 py-2 text-xs font-bold text-center z-30 shadow-xs">
-            {t.installedSuccess}
-          </div>
-        )}
+      {/* PWA Installed Success Toast */}
+      {showInstalledToast && (
+        <div className="shrink-0 bg-[#2E7D32] text-white px-4 py-2 text-xs sm:text-sm font-bold text-center z-30 shadow-xs">
+          <div className="max-w-7xl mx-auto">{t.installedSuccess}</div>
+        </div>
+      )}
 
-        {/* Demo Mode Notice Banner if Active */}
-        {isDemoMode && (
-          <div className="shrink-0 bg-[#FFF8E1] border-b border-[#F4B400] px-4 py-1.5 flex items-center justify-between text-xs font-bold text-gray-800">
+      {/* Demo Mode Notice Banner if Active */}
+      {isDemoMode && (
+        <div className="shrink-0 bg-[#FFF8E1] border-b border-[#F4B400] px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold text-gray-800">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <span>🌾</span>
               <span>{t.demoMode}</span>
@@ -198,94 +192,106 @@ export default function App() {
             <button
               type="button"
               onClick={resetProduct}
-              className="text-[#2E7D32] hover:underline uppercase text-[11px] font-extrabold"
+              className="text-[#2E7D32] hover:underline uppercase text-[11px] sm:text-xs font-extrabold"
             >
               {t.exitDemo}
             </button>
           </div>
-        )}
-
-        {/* 4-Step Progress Indicator */}
-        <div className="shrink-0">
-          <StepProgress />
         </div>
+      )}
 
-        {/* Main Step Content Area wrapped in Error Boundary with internal scroll */}
-        <main className="flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain">
-          <ErrorBoundary key={step} onReset={() => setStep('voice')}>
-            {showWelcomeModal ? (
-              <WelcomeScreen onContinue={() => setShowWelcomeModal(false)} />
-            ) : (
-              <div className="flex-1 pb-6">
-                {step === 'voice' && (VoiceChat ? <VoiceChat /> : <VoicePlaceholder />)}
-                {step === 'photo' && <PhotoCoach />}
-                {step === 'listing' && <ListingCard />}
-                {step === 'dashboard' && <Dashboard />}
-              </div>
-            )}
-          </ErrorBoundary>
-        </main>
+      {/* 4-Step Progress Indicator */}
+      <div className="shrink-0 bg-[#FAF7F2]">
+        <StepProgress />
+      </div>
 
-        {/* PWA Install Banner (Bottom) */}
-        {installPrompt && (
-          <div className="shrink-0 bg-[#FFF8E1] border-t-2 border-[#F4B400] px-4 py-2 flex items-center justify-between z-20 shadow-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">📲</span>
-              <span className="text-xs font-bold text-gray-800">{t.installApp}</span>
+      {/* Main Step Content Area wrapped in Error Boundary with internal scroll */}
+      <main className="flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain">
+        <ErrorBoundary key={step} onReset={() => setStep('voice')}>
+          {showWelcomeModal ? (
+            <WelcomeScreen onContinue={() => setShowWelcomeModal(false)} />
+          ) : (
+            <div className="flex-1 flex flex-col min-h-0 pb-3 w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+              {step === 'voice' && (VoiceChat ? <VoiceChat /> : <VoicePlaceholder />)}
+              {step === 'photo' && <PhotoCoach />}
+              {step === 'listing' && <ListingCard />}
+              {step === 'dashboard' && <Dashboard />}
             </div>
-            <button
-              type="button"
-              onClick={handleInstallClick}
-              className="px-3 py-1.5 rounded-lg bg-[#2E7D32] text-white font-bold text-xs shadow-xs active:scale-95 transition"
-            >
-              {t.install}
-            </button>
-          </div>
-        )}
+          )}
+        </ErrorBoundary>
+      </main>
 
-        {/* Persistent Bottom Navigation & Controls */}
-        {!showWelcomeModal && (
-          <footer className="shrink-0 bg-white/95 backdrop-blur-xs border-t-2 border-amber-100 px-4 py-3 z-20 shadow-md">
-            <div className="flex items-center justify-between gap-3">
-              {/* Back Button */}
-              {step !== 'voice' ? (
-                <button
-                  type="button"
-                  onClick={handleBack}
-                  className="px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-gray-700 font-bold text-base min-h-[48px] flex items-center gap-1.5 active:scale-95 transition"
-                >
-                  <span>←</span>
-                  <span>{t.back}</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowWelcomeModal(true)}
-                  className="px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-[#FAF7F2] text-gray-700 font-bold text-sm min-h-[48px] flex items-center gap-1.5 active:scale-95 transition"
-                >
-                  <span>🌐</span>
-                  <span>{t.language}</span>
-                </button>
-              )}
-
-              {/* Step indicator pill */}
-              <div className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                {t.stepLabel}: <span className="text-[#2E7D32] font-black">{t.steps[step] || step}</span>
-              </div>
-
-              {/* Start New Product Button */}
+      {/* PWA Install Banner (Bottom) */}
+      {installPrompt && (
+        <div className="shrink-0 bg-[#FFF8E1] border-t-2 border-[#F4B400] px-4 sm:px-6 py-2 z-20 shadow-xs">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">📲</span>
+              <span className="text-xs sm:text-sm font-bold text-gray-800">{t.installApp}</span>
+            </div>
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={handleStartNew}
-                className="px-3.5 py-2.5 rounded-xl border-2 border-[#F4B400] bg-[#FFF8E1] text-gray-900 font-bold text-sm min-h-[48px] flex items-center gap-1 active:scale-95 transition"
+                onClick={handleInstallClick}
+                className="px-3.5 py-1.5 rounded-lg bg-[#2E7D32] text-white font-bold text-xs sm:text-sm shadow-xs active:scale-95 transition"
               >
-                <span>✨</span>
-                <span>{t.new}</span>
+                {t.install}
+              </button>
+              <button
+                type="button"
+                onClick={() => setInstallPrompt(null)}
+                aria-label="Dismiss banner"
+                className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-900 hover:bg-amber-200/60 font-bold text-sm transition"
+              >
+                ✕
               </button>
             </div>
-          </footer>
-        )}
-      </div>
+          </div>
+        </div>
+      )}
+
+      {/* Persistent Bottom Navigation & Controls */}
+      {!showWelcomeModal && (
+        <footer className="shrink-0 bg-white/95 backdrop-blur-xs border-t-2 border-amber-100 px-4 sm:px-6 py-3 z-20 shadow-md">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            {/* Back Button */}
+            {step !== 'voice' ? (
+              <button
+                type="button"
+                onClick={handleBack}
+                className="px-5 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-gray-700 font-bold text-base min-h-[48px] flex items-center gap-2 hover:bg-gray-50 active:scale-95 transition"
+              >
+                <span>←</span>
+                <span>{t.back}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowWelcomeModal(true)}
+                className="px-4 py-2.5 rounded-xl border-2 border-gray-200 bg-[#FAF7F2] text-gray-700 font-bold text-sm sm:text-base min-h-[48px] flex items-center gap-2 hover:bg-white active:scale-95 transition"
+              >
+                <span>🌐</span>
+                <span>{t.language}</span>
+              </button>
+            )}
+
+            {/* Step indicator pill */}
+            <div className="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-wide">
+              {t.stepLabel}: <span className="text-[#2E7D32] font-black">{t.steps[step] || step}</span>
+            </div>
+
+            {/* Start New Product Button */}
+            <button
+              type="button"
+              onClick={handleStartNew}
+              className="px-4 sm:px-5 py-2.5 rounded-xl border-2 border-[#F4B400] bg-[#FFF8E1] text-gray-900 font-bold text-sm sm:text-base min-h-[48px] flex items-center gap-1.5 hover:bg-[#ffefa8] active:scale-95 transition"
+            >
+              <span>✨</span>
+              <span>{t.new}</span>
+            </button>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

@@ -15,12 +15,14 @@ export const ALLOWED_CATEGORIES = [
 ];
 
 export const ALLOWED_COMMANDS = [
+  'take_photo',
+  'retake_photo',
   'caption',
   'translate',
   'make_listing',
   'publish',
   'insights',
-  'retake_photo',
+  'next',
 ];
 
 export const ALLOWED_MARKETPLACES = ['amazon', 'flipkart', 'meesho', 'generic'];
@@ -316,12 +318,12 @@ function dataFieldsChanged(previous, next) {
 }
 
 export function computeStatus(previous, next, { userConfirmed = false, history = [] } = {}) {
+  // Never move on until ALL fields are collected.
   if (!isComplete(next)) return 'collecting';
 
-  const changed = dataFieldsChanged(previous, next);
-  if (changed) return 'collecting';
+  // A field changed this turn -> assistant must read back again before confirming.
+  if (dataFieldsChanged(previous, next)) return 'collecting';
 
-  // Once confirmed, stay confirmed on follow-up commands/questions unless a data field changed.
   if (previous?.status === 'confirmed') return 'confirmed';
 
   const lastEntry = Array.isArray(history) && history.length > 0 ? history[history.length - 1] : null;
@@ -488,7 +490,13 @@ export function createChatRouter({ generateJSON = defaultGenerateJSON } = {}) {
         history,
       });
       const finalCard = { ...mergedCard, status };
-      const command = validateCommand(modelOutput.command);
+
+      // Navigation commands are only honoured once every field is collected and confirmed.
+      let command = validateCommand(modelOutput.command);
+      const navCommands = ['take_photo', 'retake_photo', 'next', 'caption', 'make_listing', 'publish'];
+      if (command && navCommands.includes(command.type) && status !== 'confirmed') {
+        command = null;
+      }
 
       return res.status(200).json({
         reply,

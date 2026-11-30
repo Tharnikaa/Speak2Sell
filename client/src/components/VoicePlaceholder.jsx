@@ -51,7 +51,7 @@ export default function VoicePlaceholder() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-4 text-gray-900 text-[16px]">
+    <div className="w-full max-w-3xl lg:max-w-4xl mx-auto p-4 sm:p-6 space-y-6 text-gray-900 text-[16px]">
       {/* Module 1 Status Banner */}
       <div className="p-4 rounded-2xl bg-[#FFF8E1] border-2 border-[#F4B400] space-y-2">
         <div className="flex items-center justify-between">

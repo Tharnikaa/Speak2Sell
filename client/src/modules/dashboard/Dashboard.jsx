@@ -459,7 +459,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-gray-900 text-[16px]">
+    <div className="w-full max-w-5xl lg:max-w-6xl mx-auto p-4 sm:p-6 space-y-6 text-gray-900 text-[16px]">
       {/* Header */}
       <div className="flex items-start justify-between gap-2 border-b border-gray-200 pb-3">
         <div>
@@ -590,31 +590,34 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Chart 1: Product Views vs Orders (Bar Chart) */}
-          <div className="p-4 rounded-2xl bg-white border-2 border-gray-200 shadow-sm space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-gray-900">
-                {t.barChartTitle}
-              </h3>
-              <span className="text-xs text-gray-500 font-semibold">5 Products</span>
+          {/* Charts Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Chart 1: Product Views vs Orders (Bar Chart) */}
+            <div className="p-4 rounded-2xl bg-white border-2 border-gray-200 shadow-sm space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-extrabold text-gray-900">
+                  {t.barChartTitle}
+                </h3>
+                <span className="text-xs text-gray-500 font-semibold">5 Products</span>
+              </div>
+              <div className="w-full h-64 relative">
+                <canvas ref={barChartRef} />
+              </div>
             </div>
-            <div className="w-full h-56 relative">
-              <canvas ref={barChartRef} />
-            </div>
-          </div>
 
-          {/* Chart 2: 30-Day Revenue Trend (Line Chart) */}
-          <div className="p-4 rounded-2xl bg-white border-2 border-gray-200 shadow-sm space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-gray-900">
-                {t.lineChartTitle}
-              </h3>
-              <span className="text-xs font-extrabold text-[#2E7D32]">
-                Total: ₹{data.summary?.totalRevenue?.toLocaleString('en-IN')}
-              </span>
-            </div>
-            <div className="w-full h-56 relative">
-              <canvas ref={lineChartRef} />
+            {/* Chart 2: 30-Day Revenue Trend (Line Chart) */}
+            <div className="p-4 rounded-2xl bg-white border-2 border-gray-200 shadow-sm space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-extrabold text-gray-900">
+                  {t.lineChartTitle}
+                </h3>
+                <span className="text-xs font-extrabold text-[#2E7D32]">
+                  Total: ₹{data.summary?.totalRevenue?.toLocaleString('en-IN')}
+                </span>
+              </div>
+              <div className="w-full h-64 relative">
+                <canvas ref={lineChartRef} />
+              </div>
             </div>
           </div>
 

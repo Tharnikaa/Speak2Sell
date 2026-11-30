@@ -491,8 +491,21 @@ export default function PhotoCoach() {
       }
       setCameraReady(true);
     } catch (err) {
-      setCameraError(true);
-      setCameraReady(false);
+      try {
+        const fallbackStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
+        streamRef.current = fallbackStream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = fallbackStream;
+          await videoRef.current.play().catch(() => {});
+        }
+        setCameraReady(true);
+      } catch (err2) {
+        setCameraError(true);
+        setCameraReady(false);
+      }
     }
   }, [stopCamera]);
 
@@ -530,38 +543,6 @@ export default function PhotoCoach() {
     [lang]
   );
 
-  const autoCaptureAndProceed = useCallback(
-    (frame = null) => {
-      if (hasAutoAdvancedRef.current) return;
-      hasAutoAdvancedRef.current = true;
-
-      const finalFrame = frame || extractFrameWithMetrics(1280, 0.85);
-      const dataUrl = finalFrame?.dataUrl || capturedImage || createFallbackProductPhoto(productName);
-
-      stopCamera();
-      setCapturedImage(dataUrl);
-      setPhotoUrl(dataUrl);
-      if (productCard && typeof setProductCard === 'function') {
-        setProductCard({
-          ...productCard,
-          photoUrl: dataUrl,
-        });
-      }
-      setIsGood(true);
-      setTip(t.localTips.good);
-      setAutoAdvanceCountdown(true);
-
-      // Speak confirmation tip
-      speakWithFallback(t.localTips.good, lang);
-
-      // Auto-advance to listing by default after 1.5 seconds
-      setTimeout(() => {
-        setStep('listing');
-      }, 1500);
-    },
-    [capturedImage, extractFrameWithMetrics, lang, productCard, productName, setPhotoUrl, setProductCard, setStep, stopCamera, t.localTips.good]
-  );
-
   const requestPhotoTip = useCallback(
     async (imageBase64, clientMetrics = null, { force = false } = {}) => {
       if (!imageBase64) return;
@@ -584,9 +565,10 @@ export default function PhotoCoach() {
           setChecks(clientMetrics.checks);
         }
         if (force) {
-          setIsGood(Boolean(clientMetrics.isGood));
+          // Never approve from local metrics alone; wait for AI subject verification.
+          setIsGood(false);
           setIssues(Array.isArray(clientMetrics.issues) ? clientMetrics.issues : []);
-          if (clientMetrics.tip) setTip(clientMetrics.tip);
+          if (clientMetrics.tip && !clientMetrics.isGood) setTip(clientMetrics.tip);
         }
       }
 
@@ -630,7 +612,7 @@ export default function PhotoCoach() {
         setChecks(nextChecks);
 
         if (nextIsGood) {
-          autoCaptureAndProceed();
+          setTip(nextTip || t.localTips.good);
           return;
         }
 
@@ -649,11 +631,12 @@ export default function PhotoCoach() {
         if (err?.name === 'AbortError' || seq !== requestSeqRef.current) return;
         // Fall back to deterministic client metrics so review never stalls or fails
         if (clientMetrics) {
-          setIsGood(Boolean(clientMetrics.isGood));
+          // AI unavailable: cannot verify the subject, so never mark as good.
+          setIsGood(false);
           setIssues(Array.isArray(clientMetrics.issues) ? clientMetrics.issues : []);
           if (clientMetrics.checks) setChecks(clientMetrics.checks);
           if (clientMetrics.isGood) {
-            autoCaptureAndProceed();
+            setTip('Could not verify the product right now. Make sure your product is clearly in frame.');
             return;
           }
           if (clientMetrics.tip) {
@@ -675,7 +658,7 @@ export default function PhotoCoach() {
         }
       }
     },
-    [abortPendingRequest, autoCaptureAndProceed, isVoiceActive, lang, productName, speakCoachingTip]
+    [abortPendingRequest, isVoiceActive, lang, productName, speakCoachingTip, t.localTips.good]
   );
 
   // Live camera coaching: let voice complete current sentence, then wait 5-10s gap before next comment
@@ -692,7 +675,7 @@ export default function PhotoCoach() {
     };
 
     const runCoachingCycle = async () => {
-      if (isCancelled || !cameraReady || capturedImage || hasAutoAdvancedRef.current) return;
+      if (isCancelled || !cameraReady || capturedImage) return;
 
       // 1. If voice is currently speaking, do NOT interrupt; let current sentence complete
       if (isVoiceActive()) {
@@ -713,14 +696,12 @@ export default function PhotoCoach() {
         return;
       }
 
-      // 3. Gap has passed: analyze frame and give the next comment if needed
-      if (!inFlightRef.current && !hasAutoAdvancedRef.current) {
+      // 3. Gap has passed: analyze frame and give guidance
+      if (!inFlightRef.current) {
         const extracted = extractFrameWithMetrics(640, 0.65);
         if (extracted) {
-          if (extracted.metrics?.isGood) {
-            autoCaptureAndProceed(extracted);
-            return;
-          }
+          // Local metrics only measure light/focus; they cannot tell a face from a product.
+          // Always ask the AI subject check before approving.
           await requestPhotoTip(extracted.dataUrl, extracted.metrics);
         }
       }
@@ -736,36 +717,7 @@ export default function PhotoCoach() {
       isCancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [cameraReady, capturedImage, extractFrameWithMetrics, isVoiceActive, requestPhotoTip, autoCaptureAndProceed]);
-
-  // Default auto-advance to listing: if camera doesn't reach perfect state within 3.5s, capture best frame and proceed
-  useEffect(() => {
-    if (capturedImage && !hasAutoAdvancedRef.current) {
-      const timer = setTimeout(() => {
-        if (!hasAutoAdvancedRef.current) {
-          hasAutoAdvancedRef.current = true;
-          setStep('listing');
-        }
-      }, 1200);
-      return () => clearTimeout(timer);
-    }
-
-    if (cameraError && !hasAutoAdvancedRef.current) {
-      const timer = setTimeout(() => {
-        autoCaptureAndProceed();
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-
-    if (cameraReady && !hasAutoAdvancedRef.current) {
-      const fallbackTimer = setTimeout(() => {
-        if (!hasAutoAdvancedRef.current) {
-          autoCaptureAndProceed();
-        }
-      }, 3500);
-      return () => clearTimeout(fallbackTimer);
-    }
-  }, [cameraReady, cameraError, capturedImage, autoCaptureAndProceed, setStep]);
+  }, [cameraReady, capturedImage, extractFrameWithMetrics, isVoiceActive, requestPhotoTip, t.localTips.good]);
 
   const handleReplayTip = async () => {
     if (!tip) return;
@@ -901,7 +853,7 @@ export default function PhotoCoach() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-4 text-[16px] text-gray-900">
+    <div className="w-full max-w-3xl lg:max-w-4xl mx-auto p-4 sm:p-6 space-y-5 text-[16px] text-gray-900">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -985,7 +937,7 @@ export default function PhotoCoach() {
 
       {/* Camera Viewport or Captured Preview */}
       {!capturedImage ? (
-        <div className="space-y-4">
+        <div className="space-y-4 max-w-2xl mx-auto w-full">
           <div className="relative w-full aspect-[4/3] bg-gray-900 rounded-2xl overflow-hidden border-4 border-[#F4B400] shadow-md flex items-center justify-center">
             {!cameraError ? (
               <>
@@ -1054,7 +1006,7 @@ export default function PhotoCoach() {
         </div>
       ) : (
         /* Preview & Review Mode */
-        <div className="space-y-4">
+        <div className="space-y-4 max-w-2xl mx-auto w-full">
           <div
             className={`relative w-full aspect-[4/3] bg-gray-100 rounded-2xl overflow-hidden border-4 shadow-md ${
               isGood ? 'border-[#2E7D32]' : 'border-[#F4B400]'

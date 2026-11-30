@@ -23,8 +23,8 @@ export default function StepProgress() {
   const currentIndex = STEP_DEFINITIONS.findIndex((s) => s.id === step);
 
   return (
-    <nav aria-label={labels.aria} className="w-full max-w-md mx-auto px-4 pt-3 pb-1 shrink-0">
-      <div className="grid grid-cols-4 gap-1.5 p-1.5 bg-white rounded-2xl border-2 border-amber-100 shadow-xs">
+    <nav aria-label={labels.aria} className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-3 pb-1 shrink-0">
+      <div className="grid grid-cols-4 gap-2 sm:gap-3 p-1.5 sm:p-2 bg-white rounded-2xl border-2 border-amber-100 shadow-xs">
         {STEP_DEFINITIONS.map((s, index) => {
           const isActive = step === s.id;
           const isCompleted = index < currentIndex;
@@ -35,7 +35,7 @@ export default function StepProgress() {
               key={s.id}
               type="button"
               onClick={() => setStep(s.id)}
-              className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all min-h-[58px] ${
+              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl transition-all min-h-[58px] ${
                 isActive
                   ? 'bg-[#2E7D32] text-white shadow-xs font-bold scale-[1.02]'
                   : isCompleted
@@ -43,10 +43,10 @@ export default function StepProgress() {
                   : 'bg-transparent text-gray-600 font-medium hover:bg-gray-100'
               }`}
             >
-              <span className="text-xl leading-none mb-1">
+              <span className="text-xl sm:text-2xl leading-none">
                 {isCompleted && !isActive ? '✓' : s.icon}
               </span>
-              <span className="text-[12px] font-bold tracking-tight text-center leading-tight">
+              <span className="text-[12px] sm:text-sm font-bold tracking-tight text-center leading-tight">
                 {label}
               </span>
             </button>

@@ -47,32 +47,32 @@ export default function Header({ onOpenWelcome }) {
   const t = HEADER_TEXT[lang] || HEADER_TEXT.ta;
 
   return (
-    <header className="bg-white border-b-2 border-amber-100 px-4 py-3 shrink-0 z-30 shadow-xs">
-      <div className="max-w-md mx-auto flex items-center justify-between gap-2">
+    <header className="bg-white border-b-2 border-amber-100 px-4 sm:px-6 lg:px-8 py-3 shrink-0 z-30 shadow-xs">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Logo and Brand */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-[#2E7D32] flex items-center justify-center text-white text-xl shadow-xs shrink-0 border border-green-700">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#2E7D32] flex items-center justify-center text-white text-xl sm:text-2xl shadow-xs shrink-0 border border-green-700">
             🌾
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <h1 className="text-xl font-extrabold tracking-tight text-gray-900 leading-tight">
+            <div className="flex items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900 leading-tight">
                 Speak<span className="text-[#2E7D32]">_2_</span><span className="text-[#F4B400]">Sell</span>
               </h1>
               {isDemoMode && (
-                <span className="px-2 py-0.5 rounded-md bg-[#FFF8E1] border border-[#F4B400] text-gray-900 text-[11px] font-extrabold uppercase tracking-wide">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#FFF8E1] border border-[#F4B400] text-gray-900 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide">
                   {t.demo}
                 </span>
               )}
             </div>
-            <p className="text-[12px] font-medium text-gray-600 truncate max-w-[170px]">
+            <p className="text-[12px] sm:text-sm font-medium text-gray-600 truncate sm:overflow-visible max-w-[170px] sm:max-w-none">
               {t.subtitle}
             </p>
           </div>
         </div>
 
         {/* Right side controls: Language pill & Demo quick-toggle */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {/* Language Selector Dropdown / Pill */}
           <div className="relative">
             <button

@@ -5,7 +5,7 @@ export default function DashboardPlaceholder() {
   const { setStep, resetProduct } = useApp();
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-gray-900 text-[16px]">
+    <div className="w-full max-w-4xl lg:max-w-5xl mx-auto p-4 sm:p-6 space-y-6 text-gray-900 text-[16px]">
       {/* Demo Banner */}
       <div className="p-3.5 rounded-2xl bg-amber-50 border-2 border-[#F4B400] flex items-center justify-between">
         <span className="font-extrabold text-sm text-gray-900 flex items-center gap-2">

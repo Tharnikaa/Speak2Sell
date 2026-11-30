@@ -3,7 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 
 dotenv.config({ path: new URL('../.env', import.meta.url), quiet: true });
 
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const REQUEST_TIMEOUT_MS = 25000;
 const TRANSIENT_RETRY_DELAY_MS = 800;
 
@@ -39,7 +39,9 @@ function getClient() {
 function getModelName() {
   const configured = typeof process.env.GEMINI_MODEL === 'string'
     ? process.env.GEMINI_MODEL.trim()
-    : '';
+    : typeof process.env.GEMINI_MDEL === 'string'
+      ? process.env.GEMINI_MDEL.trim()
+      : '';
   return configured || DEFAULT_MODEL;
 }
 

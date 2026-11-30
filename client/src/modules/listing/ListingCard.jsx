@@ -737,7 +737,7 @@ export default function ListingCard() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-5 text-[16px] text-gray-900">
+    <div className="w-full max-w-3xl lg:max-w-4xl mx-auto p-4 sm:p-6 space-y-6 text-[16px] text-gray-900">
       {/* Marketplace Selector */}
       <div>
         <label className="block text-sm font-bold uppercase tracking-wide text-gray-600 mb-2">
@@ -971,7 +971,7 @@ export default function ListingCard() {
 
           {/* Product Photo */}
           {effectivePhoto && (
-            <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
+            <div className="w-full max-w-xl mx-auto aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
               <img
                 src={effectivePhoto}
                 alt={listing.title}

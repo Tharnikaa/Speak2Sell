@@ -102,43 +102,43 @@ export default function WelcomeScreen({ onContinue }) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-4 space-y-6 text-gray-900">
+    <div className="w-full max-w-3xl lg:max-w-4xl mx-auto p-4 sm:p-8 space-y-8 text-gray-900">
       {/* Hero Welcome Card */}
-      <div className="p-6 rounded-3xl bg-linear-to-b from-[#FFF8E1] to-white border-2 border-[#F4B400] shadow-sm text-center space-y-3">
-        <div className="w-16 h-16 mx-auto rounded-3xl bg-[#2E7D32] text-white flex items-center justify-center text-3xl shadow-sm border-2 border-green-700">
+      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-[#FFF8E1] to-white border-2 border-[#F4B400] shadow-sm text-center space-y-4">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-3xl bg-[#2E7D32] text-white flex items-center justify-center text-3xl sm:text-4xl shadow-sm border-2 border-green-700">
           🌾
         </div>
 
         <div className="space-y-1">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#2E7D32] text-white text-xs font-bold uppercase tracking-wider">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#2E7D32] text-white text-xs sm:text-sm font-bold uppercase tracking-wider">
             {t.badge}
           </span>
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Speak<span className="text-[#2E7D32]">_2_</span><span className="text-[#F4B400]">Sell</span>
           </h2>
         </div>
 
-        <p className="text-lg font-semibold text-gray-800 leading-snug">
+        <p className="text-lg sm:text-xl font-semibold text-gray-800 leading-snug max-w-2xl mx-auto">
           {currentLang.greeting} {currentLang.tagline}
         </p>
 
-        <p className="text-sm text-gray-600">
+        <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto">
           {t.desc}
         </p>
       </div>
 
       {/* Language Selection Grid */}
-      <div className="space-y-3">
+      <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-lg font-extrabold text-gray-900">
+          <h3 className="text-lg sm:text-xl font-extrabold text-gray-900">
             {t.chooseTitle}
           </h3>
-          <span className="text-xs font-bold text-[#2E7D32] bg-green-50 px-2 py-1 rounded-md border border-green-200">
+          <span className="text-xs sm:text-sm font-bold text-[#2E7D32] bg-green-50 px-3 py-1 rounded-md border border-green-200">
             {t.langCount}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {LANGUAGES.map((item) => {
             const isSelected = language === item.code;
             return (
@@ -146,21 +146,21 @@ export default function WelcomeScreen({ onContinue }) {
                 key={item.code}
                 type="button"
                 onClick={() => handleSelectLanguage(item.code)}
-                className={`p-4 rounded-2xl border-2 text-left transition-all active:scale-98 min-h-[90px] flex flex-col justify-between ${
+                className={`p-4 sm:p-5 rounded-2xl border-2 text-left transition-all active:scale-98 min-h-[90px] sm:min-h-[105px] flex flex-col justify-between ${
                   isSelected
                     ? 'bg-[#2E7D32] text-white border-[#1b5e20] shadow-md ring-2 ring-[#2E7D32]/30'
-                    : 'bg-white text-gray-900 border-gray-200 hover:border-[#F4B400] shadow-xs'
+                    : 'bg-white text-gray-900 border-gray-200 hover:border-[#F4B400] shadow-xs hover:shadow-md'
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
-                  <span className="text-2xl font-bold">{item.native}</span>
+                  <span className="text-2xl sm:text-3xl font-bold">{item.native}</span>
                   {isSelected && (
                     <span className="w-6 h-6 rounded-full bg-white text-[#2E7D32] flex items-center justify-center text-xs font-extrabold">
                       ✓
                     </span>
                   )}
                 </div>
-                <span className={`text-sm font-semibold ${isSelected ? 'text-green-100' : 'text-gray-600'}`}>
+                <span className={`text-sm sm:text-base font-semibold ${isSelected ? 'text-green-100' : 'text-gray-600'}`}>
                   {item.english}
                 </span>
               </button>
@@ -170,7 +170,7 @@ export default function WelcomeScreen({ onContinue }) {
       </div>
 
       {/* Primary Action Button */}
-      <div className="space-y-3 pt-2">
+      <div className="space-y-4 pt-2">
         <button
           type="button"
           onClick={handleStart}

@@ -316,7 +316,7 @@ function LanguageSwitcher({ currentLanguage, onSelect, ariaLabel }) {
     <div
       role="group"
       aria-label={ariaLabel}
-      className="grid grid-cols-2 gap-1.5 shrink-0"
+      className="flex flex-wrap items-center gap-1.5 shrink-0"
     >
       {SUPPORTED_LANGUAGES.map((lang) => {
         const active = currentLanguage === lang.code;
@@ -326,7 +326,7 @@ function LanguageSwitcher({ currentLanguage, onSelect, ariaLabel }) {
             type="button"
             onClick={() => onSelect(lang.code)}
             aria-pressed={active}
-            className={`min-h-[38px] px-2.5 py-1 rounded-xl text-xs sm:text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40 active:scale-95 text-center ${
+            className={`min-h-[34px] px-3 py-1 rounded-xl text-xs sm:text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40 active:scale-95 text-center ${
               active
                 ? 'bg-[#2E7D32] text-white shadow-xs'
                 : 'bg-[#F4B400]/20 text-gray-900 border border-[#F4B400] hover:bg-[#F4B400]/35'
@@ -950,16 +950,13 @@ function VoiceChat() {
     const cmd = data.command && typeof data.command === 'object' ? data.command : null;
     let navDest = null;
     let navCmd = null;
-    let gateBlocked = false;
+    const isConfirmed = nextCard.status === 'confirmed';
 
     if (cmd) {
-      const gated = ['caption', 'make_listing', 'publish', 'retake_photo'].includes(cmd.type);
-      if (gated && nextCard.status !== 'confirmed') {
-        gateBlocked = true;
-      } else if (cmd.type === 'retake_photo') {
+      if ((cmd.type === 'take_photo' || cmd.type === 'retake_photo' || cmd.type === 'next') && isConfirmed) {
         navDest = 'photo';
         navCmd = cmd;
-      } else if (cmd.type === 'caption' || cmd.type === 'make_listing' || cmd.type === 'publish') {
+      } else if ((cmd.type === 'caption' || cmd.type === 'make_listing' || cmd.type === 'publish') && isConfirmed) {
         navDest = 'listing';
         navCmd = cmd;
       } else if (cmd.type === 'insights') {
@@ -974,19 +971,8 @@ function VoiceChat() {
       }
     }
 
-    if (gateBlocked) {
-      await speechPromise;
-      if (mountedRef.current && seq === reqSeqRef.current) {
-        setMessages((prev) => [
-          ...prev,
-          { id: `gate-${Date.now()}`, role: 'assistant', text: strings.finishFirst, language },
-        ]);
-        await speakWithState(strings.finishFirst, language);
-      }
-      return;
-    }
-
-    if (!navDest && (newlyConfirmed || nextCard.status === 'confirmed')) {
+    // Only move to Photo after ALL details are collected and confirmed.
+    if (!navDest && (newlyConfirmed || isConfirmed)) {
       navDest = 'photo';
     }
 
@@ -1030,139 +1016,149 @@ function VoiceChat() {
   };
 
   return (
-    <div className="w-full flex-1 bg-[#FFFDF7] text-gray-900 flex flex-col">
-      <div className="w-full max-w-md mx-auto flex-1 flex flex-col px-2.5 sm:px-3 py-2.5 sm:py-3 gap-2.5">
-        <header className="flex items-center justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight">{strings.title}</h1>
-            <p className="text-sm sm:text-base text-gray-700 leading-snug mt-0.5">{strings.subtitle}</p>
-          </div>
-          <div className="shrink-0">
-            <LanguageSwitcher
-              currentLanguage={language}
-              onSelect={handleLanguageChange}
-              ariaLabel={strings.langGroupLabel}
-            />
-          </div>
-        </header>
-
-        <ProductSummary card={card} strings={strings} />
-
-        {card.status === 'confirmed' && (
-          <div className="rounded-2xl border-2 border-[#2E7D32] bg-[#2E7D32]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pulse">
-            <p className="text-lg font-bold text-[#2E7D32]">✓ {strings.confirmedBanner} — Moving to photo...</p>
-            <button
-              type="button"
-              onClick={handleNextPhotoNow}
-              className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40 shrink-0"
-            >
-              {strings.nextPhoto} →
-            </button>
-          </div>
-        )}
-
-        {voiceNotice && (
-          <div
-            role="status"
-            className="rounded-xl border border-[#F4B400] bg-[#F4B400]/20 px-4 py-3 text-base font-medium text-gray-900"
-          >
-            {voiceNotice}
-          </div>
-        )}
-
-        <main
-          aria-label={strings.chatLogLabel}
-          aria-live="polite"
-          className="flex-1 min-h-[110px] max-h-[38vh] overflow-y-auto rounded-2xl border border-gray-200 bg-[#FAF8F5] p-2.5 sm:p-3 space-y-2 shadow-inner"
-        >
-          <div className="w-full">
-            <div className="relative overflow-hidden w-full rounded-2xl bg-white border border-gray-200 pl-4 pr-3.5 py-3 text-base text-gray-900 shadow-xs space-y-2.5">
-              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2E7D32]" aria-hidden="true" />
-              <p className="whitespace-pre-wrap break-words leading-relaxed">{strings.greeting}</p>
-              {!hasStarted && messages.length === 0 && (
-                <button
-                  type="button"
-                  onClick={handleTapStart}
-                  className="w-full min-h-[44px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40 shadow-xs active:scale-95 transition flex items-center justify-center gap-2"
-                >
-                  <span>🔊</span>
-                  <span>{strings.tapToStart}</span>
-                </button>
-              )}
+    <div className="w-full flex-1 bg-transparent text-gray-900 flex flex-col min-h-0">
+      <div className="w-full max-w-6xl mx-auto flex-1 flex flex-col lg:flex-row gap-4 sm:gap-6 py-2 sm:py-3 min-h-0">
+        {/* Left Column: Product Summary & Info (Desktop: 5/12 width) */}
+        <div className="w-full lg:w-5/12 shrink-0 flex flex-col gap-3">
+          <header className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight">{strings.title}</h1>
+              <p className="text-sm sm:text-base text-gray-700 leading-snug mt-0.5">{strings.subtitle}</p>
             </div>
-          </div>
+            <div className="shrink-0">
+              <LanguageSwitcher
+                currentLanguage={language}
+                onSelect={handleLanguageChange}
+                ariaLabel={strings.langGroupLabel}
+              />
+            </div>
+          </header>
 
-          {messages.map((msg) => (
-            <MessageBubble
-              key={msg.id}
-              message={msg}
-              strings={strings}
-              copiedId={copiedId}
-              onCopy={handleCopy}
-              onRetry={(m) => sendMessage(m.retryText, m.id)}
-              onReplayTranslation={handleReplayTranslation}
-              disabled={uiStatus === 'thinking'}
-            />
-          ))}
+          <ProductSummary card={card} strings={strings} />
 
-          {uiStatus === 'thinking' && (
-            <div className="flex justify-start items-center">
-              <div className="rounded-2xl bg-gray-100 px-4 py-2.5 text-base font-medium text-gray-700 flex items-center gap-2">
-                <span className="inline-flex gap-1" aria-hidden="true">
-                  <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
-                  <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
-                  <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
-                </span>
-                <span>{strings.thinking}</span>
-              </div>
+          {card.status === 'confirmed' && (
+            <div className="rounded-2xl border-2 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition border-[#2E7D32] bg-[#2E7D32]/10 animate-pulse">
+              <p className="text-sm sm:text-base font-bold text-[#2E7D32]">
+                ✓ {strings.confirmedBanner} — Moving to photo...
+              </p>
+              <button
+                type="button"
+                onClick={handleNextPhotoNow}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#2E7D32] text-white text-sm sm:text-base font-bold hover:bg-[#256628] shadow-xs active:scale-95 transition shrink-0 flex items-center justify-center gap-2"
+              >
+                <span>📷</span>
+                <span>{strings.nextPhoto || 'Next: Photo'} →</span>
+              </button>
             </div>
           )}
 
-          <div ref={logEndRef} />
-        </main>
-
-        <SpeakingBar
-          uiStatus={uiStatus}
-          hasReplayable={Boolean(lastSpeakableMsg)}
-          strings={strings}
-          onStop={handleStopSpeaking}
-          onReplay={handleReplayLast}
-        />
-
-        <ChipRow
-          card={card}
-          strings={strings}
-          disabled={uiStatus === 'thinking'}
-          onChipSend={(text) => sendMessage(text)}
-        />
-
-        <section className="rounded-2xl border-2 border-[#F4B400] bg-white p-2.5 sm:p-3 shadow-xs space-y-1.5">
-          <p className="text-sm sm:text-base font-bold text-gray-900">{strings.wisprHint}</p>
-          <p className="text-xs sm:text-sm text-gray-600">{strings.wisprSubhint}</p>
-
-          <div className="flex flex-col sm:flex-row gap-2 items-stretch">
-            <textarea
-              ref={inputRef}
-              autoFocus
-              rows={2}
-              value={input}
-              onChange={handleInputChange}
-              onKeyDown={handleKeyDown}
-              placeholder={strings.inputPlaceholder}
-              aria-label={strings.inputLabel}
-              className="flex-1 min-h-[48px] w-full resize-none rounded-xl border-2 border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-none focus-visible:border-[#2E7D32] focus-visible:ring-2 focus-visible:ring-[#2E7D32]/30"
-            />
-            <button
-              type="button"
-              disabled={uiStatus === 'thinking' || !input.trim()}
-              onClick={() => sendMessage()}
-              aria-label={strings.send}
-              className="min-h-[48px] sm:min-w-[100px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] disabled:bg-gray-300 disabled:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40 active:scale-95 transition"
+          {voiceNotice && (
+            <div
+              role="status"
+              className="rounded-xl border border-[#F4B400] bg-[#F4B400]/20 px-3.5 py-2.5 text-sm sm:text-base font-medium text-gray-900"
             >
-              {uiStatus === 'thinking' ? strings.sending : strings.send}
-            </button>
-          </div>
-        </section>
+              {voiceNotice}
+            </div>
+          )}
+        </div>
+
+        {/* Right Column: Conversation Log & Pinned Wispr Input (Desktop: 7/12 width, flexes to fill available height) */}
+        <div className="w-full lg:w-7/12 flex-1 flex flex-col gap-2.5 min-h-[400px] lg:min-h-0">
+          <main
+            aria-label={strings.chatLogLabel}
+            aria-live="polite"
+            className="flex-1 min-h-[160px] max-h-[38vh] lg:max-h-none overflow-y-auto rounded-2xl border border-gray-200 bg-[#FAF8F5] p-3 sm:p-4 space-y-2.5 shadow-inner"
+          >
+            <div className="w-full">
+              <div className="relative overflow-hidden w-full rounded-2xl bg-white border border-gray-200 pl-4 pr-3.5 py-3 text-base text-gray-900 shadow-xs space-y-2.5">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#2E7D32]" aria-hidden="true" />
+                <p className="whitespace-pre-wrap break-words leading-relaxed">{strings.greeting}</p>
+                {!hasStarted && messages.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={handleTapStart}
+                    className="w-full min-h-[44px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2E7D32]/40 shadow-xs active:scale-95 transition flex items-center justify-center gap-2"
+                  >
+                    <span>🔊</span>
+                    <span>{strings.tapToStart}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {messages.map((msg) => (
+              <MessageBubble
+                key={msg.id}
+                message={msg}
+                strings={strings}
+                copiedId={copiedId}
+                onCopy={handleCopy}
+                onRetry={(m) => sendMessage(m.retryText, m.id)}
+                onReplayTranslation={handleReplayTranslation}
+                disabled={uiStatus === 'thinking'}
+              />
+            ))}
+
+            {uiStatus === 'thinking' && (
+              <div className="flex justify-start items-center">
+                <div className="rounded-2xl bg-gray-100 px-4 py-2.5 text-base font-medium text-gray-700 flex items-center gap-2">
+                  <span className="inline-flex gap-1" aria-hidden="true">
+                    <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-[#2E7D32] animate-bounce" />
+                  </span>
+                  <span>{strings.thinking}</span>
+                </div>
+              </div>
+            )}
+
+            <div ref={logEndRef} />
+          </main>
+
+          <SpeakingBar
+            uiStatus={uiStatus}
+            hasReplayable={Boolean(lastSpeakableMsg)}
+            strings={strings}
+            onStop={handleStopSpeaking}
+            onReplay={handleReplayLast}
+          />
+
+          <ChipRow
+            card={card}
+            strings={strings}
+            disabled={uiStatus === 'thinking'}
+            onChipSend={(text) => sendMessage(text)}
+          />
+
+          {/* Wispr Input Section pinned at bottom */}
+          <section className="shrink-0 rounded-2xl border-2 border-[#F4B400] bg-white p-2.5 sm:p-3 shadow-xs space-y-1.5">
+            <p className="text-sm sm:text-base font-bold text-gray-900">{strings.wisprHint}</p>
+            <p className="text-xs sm:text-sm text-gray-600">{strings.wisprSubhint}</p>
+
+            <div className="flex flex-col sm:flex-row gap-2 items-stretch">
+              <textarea
+                ref={inputRef}
+                autoFocus
+                rows={2}
+                value={input}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
+                placeholder={strings.inputPlaceholder}
+                aria-label={strings.inputLabel}
+                className="flex-1 min-h-[48px] w-full resize-none rounded-xl border-2 border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-none focus-visible:border-[#2E7D32] focus-visible:ring-2 focus-visible:ring-[#2E7D32]/30"
+              />
+              <button
+                type="button"
+                disabled={uiStatus === 'thinking' || !input.trim()}
+                onClick={() => sendMessage()}
+                aria-label={strings.send}
+                className="min-h-[48px] sm:min-w-[100px] px-5 py-2 rounded-xl bg-[#2E7D32] text-white text-base font-bold hover:bg-[#256628] disabled:bg-gray-300 disabled:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]/40 active:scale-95 transition shrink-0"
+              >
+                {uiStatus === 'thinking' ? strings.sending : strings.send}
+              </button>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );

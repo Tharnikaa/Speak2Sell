@@ -25,7 +25,7 @@ async function callGeminiJSON({ systemInstruction, userParts, schemaHint }) {
 
   const { GoogleGenAI } = await import('@google/genai');
   const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || process.env.GEMINI_MDEL || 'gemini-3.5-flash-lite';
 
   const contents = [{ role: 'user', parts: userParts }];
   const response = await ai.models.generateContent({

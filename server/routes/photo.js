@@ -11,6 +11,7 @@ const FALLBACK_TIPS = {
     blurry: 'படம் மங்கலாக உள்ளது. போனை அசைக்காமல் பிடித்து மீண்டும் எடுக்கவும்.',
     low_contrast: 'பொருள் தெளிவாகத் தெரியவில்லை. எளிய பின்னணியில் பொருளை வைக்கவும்.',
     framing: 'பொருளை கேமராவின் நடுவில் தெளிவாகத் தெரியும்படி வைக்கவும்.',
+    face_detected: 'உங்கள் முகத்திற்கு பதிலாக தயாரிப்பை கேமராவில் காட்டவும்.',
   },
   hi: {
     good: 'फोटो बहुत अच्छी और साफ है, अब फोटो ले लें!',
@@ -20,6 +21,7 @@ const FALLBACK_TIPS = {
     blurry: 'फोटो धुंधली है। फोन को सीधा और स्थिर पकड़कर फोटो लें।',
     low_contrast: 'उत्पाद साफ नहीं दिख रहा। पीछे सादा बैकग्राउंड रखें।',
     framing: 'उत्पाद को कैमरे के बीच में थोड़ा पास रखें।',
+    face_detected: 'कृपया अपना चेहरा नहीं, उत्पाद को कैमरे के सामने रखें।',
   },
   te: {
     good: 'ఫోటో చాలా బాగుంది, ఇప్పుడే తీయండి!',
@@ -29,6 +31,7 @@ const FALLBACK_TIPS = {
     blurry: 'ఫోటో మసకగా ఉంది. ఫోన్‌ను కదలకుండా పట్టుకుని తీయండి.',
     low_contrast: 'ఉత్పత్తి స్పష్టంగా కనిపించడం లేదు. సాధారణ బ్యాక్‌గ్రౌండ్‌లో ఉంచండి.',
     framing: 'ఉత్పత్తిని కెమెరా మధ్యలో స్పష్టంగా కనిపించేలా ఉంచండి.',
+    face_detected: 'దయచేసి ముఖం కాకుండా ఉత్పత్తిని కెమెరా ముందు ఉంచండి.',
   },
   en: {
     good: 'Great lighting and clear focus — this photo looks ready!',
@@ -38,6 +41,7 @@ const FALLBACK_TIPS = {
     blurry: 'Image looks a bit blurry. Hold your phone steady and tap to focus.',
     low_contrast: 'Product blends into the background. Place it on a plain contrasting surface.',
     framing: 'Center the product so it fills most of the frame clearly.',
+    face_detected: 'Please point the camera at your product, not your face.',
   },
 };
 
@@ -47,6 +51,7 @@ const ISSUE_LABELS = {
   blurry: 'Slightly blurry',
   low_contrast: 'Low contrast background',
   framing: 'Center product in frame',
+  face_detected: 'Face detected (point at product)',
 };
 
 /**
@@ -139,7 +144,7 @@ async function callGeminiJSON({ systemInstruction, userParts, schemaHint }) {
 
   const { GoogleGenAI } = await import('@google/genai');
   const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || process.env.GEMINI_MDEL || 'gemini-3.5-flash-lite';
 
   const contents = [{ role: 'user', parts: userParts }];
   const response = await ai.models.generateContent({
@@ -209,14 +214,30 @@ async function handlePhotoTip(req, res) {
     ? `Measured frame stats: brightness=${Math.round(clientMetrics.brightness)}/255 (good is 55-235), contrast=${Math.round(clientMetrics.contrast)} (good is >=18), sharpness=${Number(clientMetrics.sharpness).toFixed(1)} (good is >=7).`
     : '';
 
-  const systemInstruction = `You are a friendly product photography coach for a first-time seller in India photographing '${productName}' with a phone. Look at the image and give ONE short, specific tip in the language '${lang}' (ta=Tamil, hi=Hindi, te=Telugu, en=English), simple words, max 15 words.
-${metricsContext}
-Check in this order:
-1. Lighting (only flag if genuinely dark or harsh glare)
-2. Background & framing (product clearly visible and centered)
-3. Focus/blur (product sharp enough to see)
-If the product is clearly visible with decent lighting and focus, set isGood=true and encourage the seller to take/use the photo.
-Return JSON only: {"tip": string, "isGood": boolean, "issues": string[]}.`;
+  const systemInstruction = `You are an AI product photography assistant for Speak_2_Sell in India helping a seller take a photo of their product: '${productName}'.
+Analyze the image and respond in JSON only:
+{"tip": string, "isGood": boolean, "isProduct": boolean, "issues": string[], "checks": {"lighting": "ok"|"warn"|"bad", "sharpness": "ok"|"warn"|"bad", "framing": "ok"|"warn"|"bad"}}
+
+MANDATORY SUBJECT VALIDATION RULES:
+1. FACE / PERSON / NON-PRODUCT CHECK:
+   - Does this photo show a human face, selfie, person, body part, ceiling, bare wall, or an empty room without the product ('${productName}')?
+   - If a human face, selfie, or person is the main subject in the photo:
+     - You MUST set isGood: false
+     - You MUST set isProduct: false
+     - Set checks: {"lighting": "ok", "sharpness": "ok", "framing": "bad"}
+     - Set issues: ["face_detected"]
+     - Set tip: In language '${lang}', say: "Please point the camera at your product (${productName}), not your face." (Tamil: "தயவுசெய்து உங்கள் முகத்திற்கு பதிலாக ${productName} பொருளைக் காட்டுங்கள்.", Hindi: "कृपया अपना चेहरा नहीं, ${productName} को कैमरे के सामने रखें।", Telugu: "దయచేసి మీ ముఖం కాకుండా ${productName} ను కెమెరా ముందు ఉంచండి.")
+     - Do NOT approve a human face as a valid product photo.
+   - If no product is visible at all (empty wall, floor, blur):
+     - You MUST set isGood: false
+     - You MUST set isProduct: false
+     - Set issues: ["no_product"]
+     - Set tip: In language '${lang}', tell them to place '${productName}' clearly in the camera.
+2. PRODUCT QUALITY (ONLY if the actual product '${productName}' or goods for sale are shown):
+   - Set isProduct: true
+   - If lighting and focus are acceptable for selling online, set isGood: true, issues: [], checks: {"lighting": "ok", "sharpness": "ok", "framing": "ok"}, tip: Encourage them to use this photo.
+   - If too dark or blurry, set isGood: false and advise how to fix it.
+Language: '${lang}' (ta=Tamil, hi=Hindi, te=Telugu, en=English). Short tip, max 15 words.`;
 
   try {
     const result = await callGeminiJSON({
@@ -229,18 +250,25 @@ Return JSON only: {"tip": string, "isGood": boolean, "issues": string[]}.`;
           },
         },
         {
-          text: `Evaluate this product photo for '${productName}' and respond in language '${lang}' with JSON {tip, isGood, issues}.`,
+          text: `Evaluate this product photo for '${productName}' and respond in language '${lang}' with JSON {tip, isGood, isProduct, issues, checks}.`,
         },
       ],
     });
 
-    const isGood = Boolean(result?.isGood);
+    const issueList = Array.isArray(result?.issues) ? result.issues.map((i) => String(i).toLowerCase()) : [];
+    // Require explicit confirmation that the product (not a face/person) is shown.
+    const isProduct =
+      result?.isProduct === true &&
+      !issueList.some((i) => i.includes('face') || i.includes('person') || i.includes('no_product'));
+    const isGood = Boolean(result?.isGood) && isProduct;
     const tip =
-      typeof result?.tip === 'string' && result.tip.trim()
-        ? result.tip.trim()
-        : isGood
-          ? FALLBACK_TIPS[lang].good
-          : deterministic.tip;
+      !isProduct && issueList.some((i) => i.includes('face') || i.includes('person'))
+        ? FALLBACK_TIPS[lang].face_detected
+        : typeof result?.tip === 'string' && result.tip.trim()
+          ? result.tip.trim()
+          : isGood
+            ? FALLBACK_TIPS[lang].good
+            : deterministic.tip;
     const rawIssues = Array.isArray(result?.issues)
       ? result.issues.filter((i) => typeof i === 'string' && i.trim())
       : [];
@@ -248,12 +276,21 @@ Return JSON only: {"tip": string, "isGood": boolean, "issues": string[]}.`;
 
     const checks = isGood
       ? { lighting: 'ok', sharpness: 'ok', framing: 'ok' }
-      : deterministic.checks;
+      : result?.checks && typeof result.checks === 'object'
+        ? result.checks
+        : deterministic.checks;
 
     return res.json({ tip, isGood, issues, checks });
   } catch (error) {
     console.error('[/api/photo/tip] Error, using deterministic image review:', error.message);
-    return res.json(deterministic);
+    // Without AI we cannot verify the subject, so never approve.
+    return res.json({
+      ...deterministic,
+      isGood: false,
+      tip: deterministic.isGood
+        ? 'Could not verify the product right now. Make sure your product is clearly in frame.'
+        : deterministic.tip,
+    });
   }
 }
 
