@@ -1,0 +1,22 @@
+# Secrets and environment files (never copy into Docker image)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build artifacts
+node_modules
+**/node_modules
+dist
+client/dist
+
+# Version control and local scratch/docs
+.git
+.gitignore
+.module1-scratch
+DOCKER_SETUP.md
+
+# OS and log files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

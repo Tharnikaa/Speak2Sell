@@ -25,6 +25,10 @@ const UI_TEXT = {
     replayTipBtn: 'Hear Tip Again',
     cameraDenied: 'Camera access was denied or unavailable. Please upload a photo below.',
     analyzing: 'Reviewing photo quality...',
+    invalidFileType: 'Please select a valid image file (JPG, PNG, WEBP, GIF, BMP, or AVIF).',
+    fileTooLarge: 'Image file is too large (max 10 MB). Please choose a smaller photo.',
+    imageLoadError: 'Could not load that image file. Please try another photo.',
+    uploadApiError: 'Photo coach server is unavailable; showing local quality check.',
     lightingLabel: 'Lighting',
     sharpnessLabel: 'Focus',
     framingLabel: 'Framing',
@@ -52,6 +56,10 @@ const UI_TEXT = {
     replayTipBtn: 'மீண்டும் கேள்',
     cameraDenied: 'கேமரா அனுமதி இல்லை. கீழே படத்தை பதிவேற்றவும்.',
     analyzing: 'படத்தின் தரத்தை பரிசோதிக்கிறது...',
+    invalidFileType: 'சரியான படக் கோப்பைத் தேர்ந்தெடுக்கவும் (JPG, PNG, WEBP, GIF).',
+    fileTooLarge: 'படம் மிகப் பெரியது (அதிகபட்சம் 10 MB). சிறிய படத்தைத் தேர்ந்தெடுக்கவும்.',
+    imageLoadError: 'இந்தப் படக் கோப்பைப் படிக்க முடியவில்லை. வேறு படத்தைத் தேர்ந்தெடுக்கவும்.',
+    uploadApiError: 'AI வழிகாட்டி கிடைக்கவில்லை; உள்ளூர் தரச் சரிபார்ப்பு காட்டப்படுகிறது.',
     lightingLabel: 'வெளிச்சம்',
     sharpnessLabel: 'தெளிவு',
     framingLabel: 'அமைப்பு',
@@ -79,6 +87,10 @@ const UI_TEXT = {
     replayTipBtn: 'सुझाव फिर से सुनें',
     cameraDenied: 'कैमरा उपलब्ध नहीं है। कृपया नीचे फोटो अपलोड करें।',
     analyzing: 'फोटो की जाँच हो रही है...',
+    invalidFileType: 'कृपया एक मान्य इमेज फ़ाइल चुनें (JPG, PNG, WEBP, GIF)।',
+    fileTooLarge: 'फ़ाइल बहुत बड़ी है (अधिकतम 10 MB)। कृपया छोटी फ़ोटो चुनें।',
+    imageLoadError: 'यह इमेज फ़ाइल पढ़ी नहीं जा सकी। कृपया दूसरी फ़ोटो चुनें।',
+    uploadApiError: 'AI फोटो कोच उपलब्ध नहीं है; स्थानीय गुणवत्ता जांच दिखाई जा रही है।',
     lightingLabel: 'रोशनी',
     sharpnessLabel: 'साफ़/फ़ोकस',
     framingLabel: 'फ़्रेमिंग',
@@ -106,6 +118,10 @@ const UI_TEXT = {
     replayTipBtn: 'సూచన మళ్ళీ వినండి',
     cameraDenied: 'కెమెరా అందుబాటులో లేదు. దయచేసి ఫోటోను అప్‌లోడ్ చేయండి.',
     analyzing: 'ఫోటో నాణ్యతను పరిశీలిస్తోంది...',
+    invalidFileType: 'దయచేసి సరైన ఇమేజ్ ఫైల్‌ను ఎంచుకోండి (JPG, PNG, WEBP, GIF).',
+    fileTooLarge: 'ఇమేజ్ చాలా పెద్దదిగా ఉంది (గరిష్టంగా 10 MB). చిన్న ఫోటోను ఎంచుకోండి.',
+    imageLoadError: 'ఈ ఇమేజ్ ఫైల్‌ను చదవలేకపోయాము. దయచేసి వేరే ఫోటో ఎంచుకోండి.',
+    uploadApiError: 'AI ఫోటో కోచ్ అందుబాటులో లేదు; స్థానిక నాణ్యత తనిఖీ చూపబడుతోంది.',
     lightingLabel: 'వెలుతురు',
     sharpnessLabel: 'స్పష్టత',
     framingLabel: 'ఫ్రేమింగ్',
@@ -233,6 +249,18 @@ function analyzeCanvasMetrics(sourceCanvas, lang = 'en') {
   }
 }
 
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB limit matching server JSON payload limit
+const MAX_BASE64_LENGTH = 8 * 1024 * 1024;
+const ALLOWED_IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
+const PHOTO_TIP_TIMEOUT_MS = 12000;
+
+function isMobileBrowser() {
+  if (typeof navigator === 'undefined') return false;
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent || ''
+  );
+}
+
 function pickBestVoice(language = 'en') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
@@ -358,6 +386,7 @@ export default function PhotoCoach() {
   const lastSpokenTipRef = useRef('');
   const lastMetricsRef = useRef(null);
   const fileInputRef = useRef(null);
+  const mobileCameraInputRef = useRef(null);
   const isSpeakingRef = useRef(false);
   const speechEndTimeRef = useRef(0);
 
@@ -396,6 +425,7 @@ export default function PhotoCoach() {
   });
   const [isChecking, setIsChecking] = useState(false);
   const [capturedImage, setCapturedImage] = useState(photoUrl || null);
+  const [uploadError, setUploadError] = useState('');
 
   const abortPendingRequest = useCallback(() => {
     if (abortControllerRef.current) {
@@ -450,13 +480,21 @@ export default function PhotoCoach() {
   useEffect(() => {
     if (!capturedImage) {
       startCamera();
+      return () => {
+        stopCamera();
+      };
     }
+    stopCamera();
+    return undefined;
+  }, [capturedImage, startCamera, stopCamera]);
+
+  useEffect(() => {
     return () => {
       abortPendingRequest();
       stopCamera();
       stopSpeakingWithFallback();
     };
-  }, [capturedImage, startCamera, stopCamera, abortPendingRequest]);
+  }, [abortPendingRequest, stopCamera]);
 
   const extractFrameWithMetrics = useCallback(
     (maxDim = 640, quality = 0.65) => {
@@ -496,6 +534,12 @@ export default function PhotoCoach() {
       inFlightRef.current = true;
       setIsChecking(true);
 
+      let timedOut = false;
+      const timeoutId = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, PHOTO_TIP_TIMEOUT_MS);
+
       // Apply instant local check feedback right away so UI feels responsive
       if (clientMetrics) {
         lastMetricsRef.current = clientMetrics;
@@ -530,6 +574,10 @@ export default function PhotoCoach() {
         });
 
         if (seq !== requestSeqRef.current) return;
+        if (res.status === 413) {
+          setUploadError(t.fileTooLarge);
+          throw new Error('HTTP 413');
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (seq !== requestSeqRef.current) return;
@@ -547,20 +595,23 @@ export default function PhotoCoach() {
         setIsGood(nextIsGood);
         setIssues(nextIssues);
         setChecks(nextChecks);
+        setIsChecking(false);
 
-        if (nextTip) {
-          setTip(nextTip);
+        const resolvedTip = nextTip || (nextIsGood ? t.localTips.good : '');
+        if (resolvedTip) {
+          setTip(resolvedTip);
           const timeSinceSpeech = Date.now() - speechEndTimeRef.current;
           const outsideCooldown = speechEndTimeRef.current === 0 || timeSinceSpeech >= COACHING_SPEECH_GAP_MS;
-          const shouldSpeak = force || (nextTip !== lastSpokenTipRef.current && !isVoiceActive() && outsideCooldown);
+          const shouldSpeak = force || (resolvedTip !== lastSpokenTipRef.current && !isVoiceActive() && outsideCooldown);
 
           if (shouldSpeak) {
-            lastSpokenTipRef.current = nextTip;
-            await speakCoachingTip(nextTip, lang);
+            lastSpokenTipRef.current = resolvedTip;
+            await speakCoachingTip(resolvedTip, lang);
           }
         }
       } catch (err) {
-        if (err?.name === 'AbortError' || seq !== requestSeqRef.current) return;
+        if ((err?.name === 'AbortError' && !timedOut) || seq !== requestSeqRef.current) return;
+        setIsChecking(false);
         // Fall back to deterministic client metrics so review never stalls or fails
         if (clientMetrics) {
           setIsGood(Boolean(clientMetrics.isGood));
@@ -577,15 +628,18 @@ export default function PhotoCoach() {
               await speakCoachingTip(clientMetrics.tip, lang);
             }
           }
+        } else if (force) {
+          setTip((prev) => prev || t.uploadApiError);
         }
       } finally {
+        clearTimeout(timeoutId);
         if (seq === requestSeqRef.current) {
           inFlightRef.current = false;
           setIsChecking(false);
         }
       }
     },
-    [abortPendingRequest, isVoiceActive, lang, productName, speakCoachingTip]
+    [abortPendingRequest, isVoiceActive, lang, productName, speakCoachingTip, t.fileTooLarge, t.localTips.good, t.uploadApiError]
   );
 
   // Live camera coaching: let voice complete current sentence, then wait 5-10s gap before next comment
@@ -657,46 +711,102 @@ export default function PhotoCoach() {
     stopSpeakingWithFallback();
     isSpeakingRef.current = false;
     speechEndTimeRef.current = 0;
+    setUploadError('');
     const extracted = extractFrameWithMetrics(1280, 0.85);
     if (extracted?.dataUrl) {
       stopCamera();
       setCapturedImage(extracted.dataUrl);
       requestPhotoTip(extracted.dataUrl, extracted.metrics, { force: true });
+    } else if (isMobileBrowser() && mobileCameraInputRef.current) {
+      mobileCameraInputRef.current.click();
     } else if (fileInputRef.current) {
       fileInputRef.current.click();
     }
   };
 
   const handleFileUpload = (e) => {
-    const file = e.target.files?.[0];
+    const inputEl = e.target;
+    const file = inputEl?.files?.[0];
+    if (inputEl) {
+      inputEl.value = '';
+    }
     if (!file) return;
 
+    const mime = (file.type || '').toLowerCase();
+    const hasValidMime = mime.startsWith('image/') && mime !== 'image/svg+xml';
+    const hasValidExt = ALLOWED_IMAGE_EXT_RE.test(file.name || '');
+
+    if ((mime && !hasValidMime) || (!mime && !hasValidExt)) {
+      setUploadError(t.invalidFileType);
+      return;
+    }
+
+    if (file.size === 0) {
+      setUploadError(t.imageLoadError);
+      return;
+    }
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUploadError(t.fileTooLarge);
+      return;
+    }
+
+    setUploadError('');
     abortPendingRequest();
     stopSpeakingWithFallback();
     isSpeakingRef.current = false;
     speechEndTimeRef.current = 0;
 
     const reader = new FileReader();
+    reader.onerror = () => {
+      setUploadError(t.imageLoadError);
+    };
     reader.onload = () => {
       const img = new Image();
+      img.onerror = () => {
+        setUploadError(t.imageLoadError);
+      };
       img.onload = () => {
-        const maxDim = 1280;
-        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-        const metrics = analyzeCanvasMetrics(canvas, lang);
-        stopCamera();
-        setCapturedImage(dataUrl);
-        requestPhotoTip(dataUrl, metrics, { force: true });
+        try {
+          if (!img.width || !img.height) {
+            setUploadError(t.imageLoadError);
+            return;
+          }
+          const maxDim = 1280;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            setUploadError(t.imageLoadError);
+            return;
+          }
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          let dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          if (dataUrl.length > MAX_BASE64_LENGTH) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          }
+          if (!dataUrl || dataUrl === 'data:,' || dataUrl.length > MAX_BASE64_LENGTH) {
+            setUploadError(t.fileTooLarge);
+            return;
+          }
+
+          const metrics = analyzeCanvasMetrics(canvas, lang);
+          stopCamera();
+          setUploadError('');
+          setCapturedImage(dataUrl);
+          requestPhotoTip(dataUrl, metrics, { force: true });
+        } catch {
+          setUploadError(t.imageLoadError);
+        }
       };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
-    e.target.value = '';
   };
 
   const handleRecheckCaptured = () => {
@@ -719,6 +829,7 @@ export default function PhotoCoach() {
   };
 
   const handleUsePhoto = () => {
+    if (!capturedImage || isChecking) return;
     abortPendingRequest();
     stopSpeakingWithFallback();
     isSpeakingRef.current = false;
@@ -739,6 +850,7 @@ export default function PhotoCoach() {
     isSpeakingRef.current = false;
     speechEndTimeRef.current = 0;
     lastSpokenTipRef.current = '';
+    setUploadError('');
     setCapturedImage(null);
     setIsGood(false);
     setIssues([]);
@@ -851,6 +963,17 @@ export default function PhotoCoach() {
         )}
       </div>
 
+      {/* Upload / Validation Error Alert */}
+      {uploadError && (
+        <div
+          role="alert"
+          className="p-3.5 rounded-2xl bg-red-50 border-2 border-red-400 text-red-900 text-sm font-bold flex items-start gap-2 shadow-xs"
+        >
+          <span>⚠️</span>
+          <span>{uploadError}</span>
+        </div>
+      )}
+
       {/* Camera Viewport or Captured Preview */}
       {!capturedImage ? (
         <div className="space-y-4">
@@ -906,13 +1029,23 @@ export default function PhotoCoach() {
               ref={fileInputRef}
               type="file"
               accept="image/*"
+              onChange={handleFileUpload}
+              className="hidden"
+            />
+            <input
+              ref={mobileCameraInputRef}
+              type="file"
+              accept="image/*"
               capture="environment"
               onChange={handleFileUpload}
               className="hidden"
             />
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                setUploadError('');
+                fileInputRef.current?.click();
+              }}
               className="w-full py-3.5 px-5 rounded-2xl border-2 border-[#2E7D32] bg-white text-[#2E7D32] font-bold text-lg min-h-[54px] flex items-center justify-center gap-2 active:scale-98 transition"
             >
               <span>📁</span>
@@ -944,10 +1077,11 @@ export default function PhotoCoach() {
             <button
               type="button"
               onClick={handleUsePhoto}
-              className="w-full py-4 px-6 rounded-2xl bg-[#2E7D32] text-white font-bold text-xl shadow-md min-h-[60px] flex items-center justify-center gap-2 active:scale-98 transition"
+              disabled={isChecking}
+              className="w-full py-4 px-6 rounded-2xl bg-[#2E7D32] text-white font-bold text-xl shadow-md min-h-[60px] flex items-center justify-center gap-2 active:scale-98 transition disabled:opacity-60"
             >
               <span>✓</span>
-              <span>{t.usePhotoBtn}</span>
+              <span>{isChecking ? t.analyzing : t.usePhotoBtn}</span>
             </button>
 
             <div className="grid grid-cols-2 gap-3">
